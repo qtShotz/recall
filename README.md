@@ -39,8 +39,8 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | `/people/[id]/nudge` | Reach out: suggested messages (or give-first help for an upcoming life event), Send in Messages / Snooze / Done (full screen) |
 | `/notifications` | Bell list: due reach-outs, upcoming and recent life events, general reminders |
 | `/settings/reminders` | Default cadence, cadence by closeness (reschedules everyone), idea/digest/quiet-hours toggles, live preview |
-| `/recap`       | Pre-meeting recap — placeholder                                          |
-| `/gather`      | Plan something (full screen) — placeholder                               |
+| `/recap`       | "Heads up" before you run into someone: demo event (MOCK), quick recap, open loops, easy openers, also-likely-there, and the Show recaps setting |
+| `/gather`      | Plan something: prompt → people who'd click (AI-ranked with reasons), Mixes N circles, group size, Send N invites → shareable message (MOCK, full screen) |
 | `/add-me`      | QR / add-me link (full screen) — placeholder                             |
 
 The bottom tab bar is hidden on full-screen flows; the list is `FULL_SCREEN_ROUTES` in `src/config.ts`. Placeholders render a "Coming next" page so nothing is a dead click.

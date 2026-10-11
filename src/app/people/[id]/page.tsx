@@ -12,6 +12,7 @@ import {
   InterestsCard,
   NextReachOutCard,
   NotesCard,
+  OpenLoopsCard,
   OwnWordsCard,
 } from "@/components/profile/ProfileCards";
 import {
@@ -21,6 +22,7 @@ import {
   EditPersonSheet,
   LifeEventSheet,
   MoreSheet,
+  OpenLoopSheet,
   type SheetKind,
 } from "@/components/profile/ProfileSheets";
 import { relativePast } from "@/domain/dates";
@@ -110,6 +112,7 @@ function PersonScreen() {
       </div>
 
       <NextReachOutCard person={person} opener={nudges[0]?.text} now={p.now} />
+      <OpenLoopsCard loops={person.openLoops ?? []} onClose={(id) => void p.closeOpenLoop(id)} />
       {selfAdded && person.bio && <OwnWordsCard bio={person.bio} />}
       {selfAdded && person.links && <FindThemCard name={person.name} links={person.links} />}
       <HowYouMetCard person={person} introducedBy={p.introducedBy} />
@@ -126,6 +129,7 @@ function PersonScreen() {
         <CadenceSheet open current={person.cadenceDays} onClose={close} onSave={p.setCadence} />
       )}
       {sheet === "event" && <LifeEventSheet open onClose={close} onSave={p.addLifeEvent} />}
+      <OpenLoopSheet open={sheet === "loop"} onClose={close} onSave={p.addOpenLoop} />
       <DeleteSheet
         open={sheet === "delete"}
         name={person.name.split(" ")[0]}
