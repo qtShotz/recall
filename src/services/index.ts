@@ -1,0 +1,96 @@
+/**
+ * Composition root. The ONLY place that decides which implementation backs
+ * each service. Screens and hooks import from "@/services" and nothing else.
+ *
+ * Selected by NEXT_PUBLIC_DATA_MODE (see .env.example):
+ *
+ *   "local"    — default. localStorage repositories + mock AI/notifications.
+ *
+ * To add a real backend later, register it here and nowhere else:
+ *
+ *   case "supabase":
+ *     store         = new SupabaseStore(createClient(url, anonKey))   // src/services/supabase/
+ *     ai            = new ClaudeAiService(apiKey)                     // src/services/claude/
+ *     notifications = new PushNotificationService(store.people)
+ *     share         = new HostedShareService(store.people)
+ *     ...
+ *
+ * Each implementation must satisfy the interfaces in repositories.ts,
+ * location.ts, voice.ts, ai.ts, notifications.ts and share.ts.
+ */
+
+import { MockAiService, type AiService } from "./ai";
+import { LocalStore } from "./local/repositories";
+import { BrowserLocationService, type LocationService } from "./location";
+import { InAppNotificationService, type NotificationService } from "./notifications";
+import type {
+  ChangeSource,
+  GatheringRepository,
+  IntroRepository,
+  PeopleRepository,
+  Seedable,
+  SettingsRepository,
+} from "./repositories";
+import { ME } from "./seed";
+import { LocalShareService, type ShareService } from "./share";
+import { BrowserVoiceService, type VoiceService } from "./voice";
+
+export type DataMode = "local"; // | "supabase"
+
+export interface Services {
+  mode: DataMode;
+  people: PeopleRepository;
+  intros: IntroRepository;
+  gatherings: GatheringRepository;
+  settings: SettingsRepository;
+  /** Fires after any repository write. */
+  changes: ChangeSource;
+  /** Demo-data controls (seed/reset); undefined for backends that don't support it. */
+  demo?: Seedable;
+  location: LocationService;
+  voice: VoiceService;
+  ai: AiService;
+  notifications: NotificationService;
+  share: ShareService;
+}
+
+function resolveMode(): DataMode {
+  const raw = process.env.NEXT_PUBLIC_DATA_MODE ?? "local";
+  if (raw !== "local") {
+    console.warn(`Unknown NEXT_PUBLIC_DATA_MODE "${raw}", falling back to "local".`);
+  }
+  return "local";
+}
+
+export function createServices(mode: DataMode = resolveMode()): Services {
+  switch (mode) {
+    case "local": {
+      const store = new LocalStore();
+      return {
+        mode,
+        people: store.people,
+        intros: store.intros,
+        gatherings: store.gatherings,
+        settings: store.settings,
+        changes: store,
+        demo: store,
+        location: new BrowserLocationService(),
+        voice: new BrowserVoiceService(),
+        ai: new MockAiService(),
+        notifications: new InAppNotificationService(store.people),
+        share: new LocalShareService(store.people),
+      };
+    }
+  }
+}
+
+/** The active services for this app instance. */
+export const services: Services = createServices();
+
+export { ME };
+export type * from "./ai";
+export type * from "./location";
+export type * from "./notifications";
+export type * from "./repositories";
+export type * from "./share";
+export type * from "./voice";
