@@ -11,7 +11,7 @@ const SHOTS: { name: string; path: string; prepare?: (page: Page) => Promise<voi
   { name: "capture", path: "/capture" },
   { name: "nudge", path: "/people/p_jake/nudge" },
   { name: "map", path: "/map", prepare: (p) => p.waitForTimeout(1500) },
-  { name: "timeline", path: "/timeline" },
+  { name: "timeline", path: "/timeline", prepare: (p) => p.getByRole("radio", { name: "Month" }).click() },
   { name: "network", path: "/network" },
   { name: "intro", path: "/intro/p_priya/p_marcus" },
   { name: "recap", path: "/recap" },
