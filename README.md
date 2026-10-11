@@ -32,8 +32,8 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | `/capture`     | Capture someone (full screen, no tab bar) — placeholder                  |
 | `/timeline`    | Timeline — placeholder                                                   |
 | `/network`     | Network — placeholder                                                    |
-| `/person/[id]` | Person profile — placeholder                                             |
-| `/nudge/[id]`  | Reach out to one person (full screen) — placeholder                      |
+| `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
+| `/people/[id]/nudge` | Reach out to one person (full screen) — placeholder                |
 | `/recap`       | Pre-meeting recap — placeholder                                          |
 | `/gather`      | Plan something (full screen) — placeholder                               |
 | `/add-me`      | QR / add-me link (full screen) — placeholder                             |
