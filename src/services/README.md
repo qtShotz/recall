@@ -4,12 +4,14 @@ Every capability that will later need a real service is defined here as a TypeSc
 
 | File               | Interface(s)                                                                   | Today's implementation                                                         |
 | ------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `repositories.ts`  | `PeopleRepository`, `IntroRepository`, `GatheringRepository`, `SettingsRepository` | `local/repositories.ts` — localStorage under `recall.v1`, with `seed()`/`reset()` |
+| `repositories.ts`  | `PeopleRepository`, `IntroRepository`, `GatheringRepository`, `SettingsRepository` | `local/repositories.ts` — localStorage under `recall.v1`, with `seed()`/`reset()`/`clear()` |
 | `location.ts`      | `LocationService`                                                              | `navigator.geolocation`, falls back to the demo Student Union; MOCK reverse-geocode |
 | `voice.ts`         | `VoiceService`                                                                 | Web Speech API; `isSupported=false` when absent                                 |
 | `ai.ts`            | `AiService`                                                                    | MOCK rule-based parse / nudges / intros / guests (no network)                   |
 | `notifications.ts` | `NotificationService`                                                          | MOCK in-app reminders derived from `nextReachOutAt`                             |
 | `share.ts`         | `ShareService`                                                                 | MOCK local `/add/<handle>` link; writes to the same repository                  |
+| `messaging.ts`     | `MessagingService`                                                             | `sms:` links, clipboard, Web Share with copy fallback                           |
+| `backup.ts`        | `BackupService`                                                                | Export everything as JSON; browser download via a Blob URL                      |
 | `seed.ts`          | —                                                                              | Demo data for "Abe" and six contacts; dates relative to now                     |
 
 Rules:

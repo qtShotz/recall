@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { Suspense, useState } from "react";
 import { Avatar } from "@/components/Avatar";
-import { BottomSheet, inputClass, primaryButton, secondaryButton } from "@/components/BottomSheet";
+import { BottomSheet, dangerButton, inputClass, secondaryButton } from "@/components/BottomSheet";
 import { MockBadge } from "@/components/MockBadge";
 import { DeleteSheet } from "@/components/profile/ProfileSheets";
 import { Switch } from "@/components/Switch";
@@ -154,7 +154,7 @@ function PrivacyScreen() {
         ) : (
           <p className="mb-4 text-base text-muted">There&apos;s no one in your notebook.</p>
         )}
-        <button type="button" onClick={() => setStage("everything")} className={`${primaryButton} bg-[#B42318]`}>
+        <button type="button" onClick={() => setStage("everything")} className={dangerButton}>
           Delete everything
         </button>
       </BottomSheet>
@@ -193,7 +193,7 @@ function PrivacyScreen() {
             type="button"
             disabled={!confirmsDeleteEverything(typed) || busy}
             onClick={() => void deleteEverything()}
-            className={`${primaryButton} bg-[#B42318]`}
+            className={dangerButton}
           >
             Delete everything
           </button>

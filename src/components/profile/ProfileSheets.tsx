@@ -6,7 +6,7 @@ import { useState } from "react";
 import { addDays, formatLongDate } from "@/domain/dates";
 import { CADENCE_OPTIONS } from "@/domain/profile";
 import type { Patch, Person } from "@/domain/types";
-import { BottomSheet, inputClass, primaryButton, secondaryButton } from "../BottomSheet";
+import { BottomSheet, dangerButton, inputClass, primaryButton, secondaryButton } from "../BottomSheet";
 
 export type SheetKind = "note" | "more" | "edit" | "cadence" | "event" | "loop" | "delete" | null;
 
@@ -307,7 +307,7 @@ export function DeleteSheet({
             setBusy(true);
             await onConfirm();
           }}
-          className={`${primaryButton} bg-[#B42318]`}
+          className={dangerButton}
         >
           Delete person
         </button>

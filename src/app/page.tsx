@@ -39,13 +39,15 @@ export default function PeoplePage() {
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-6">
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-2">
         <h1 className="text-4xl">People</h1>
         <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
-          <span className="whitespace-nowrap text-base text-muted">
-            {people.length + DEMO_MET_OFFSET} met <MockBadge what="the count is padded" />
-          </span>
+          {people.length > 0 && (
+            <span className="whitespace-nowrap text-sm text-muted">
+              {people.length + DEMO_MET_OFFSET} met <MockBadge compact what="the count is padded" />
+            </span>
+          )}
           <Link
             href="/notifications"
             aria-label={alerts > 0 ? `${alerts} notifications` : "Notifications"}
