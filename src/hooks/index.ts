@@ -8,3 +8,4 @@ export { useIntros } from "./useIntros";
 export { useMixer } from "./useMixer";
 export { useReminders } from "./useReminders";
 export { useRecap } from "./useRecap";
+export { useDemo } from "./useDemo";

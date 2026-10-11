@@ -32,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   faceLock: false,
   recapMode: "before-events",
   dismissedIntroPairs: [],
+  showMockBadges: false,
 };
 
 export function seedPeople(now: Date = new Date()): Person[] {
