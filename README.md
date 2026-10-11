@@ -31,6 +31,20 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 
 ## Configuration
 
-Copy `.env.example` to `.env.local`. The app name lives in `src/config.ts`. Anything that will later talk to a real service goes through an interface in `src/services/`.
+Copy `.env.example` to `.env.local`. The app name lives in `src/config.ts`.
+
+`NEXT_PUBLIC_DATA_MODE` selects the service implementations (default `local`). Only `local` exists today: seeded demo data in `localStorage` under the key `recall.v1`, with mock AI, in-app reminders and a local share link.
+
+## Architecture
+
+| Folder                  | What lives there                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `src/domain/`           | Types (`Person`, `Intro`, `Gathering`, `Settings`, `NudgeSuggestion`) and pure logic such as due-date helpers        |
+| `src/services/`         | One interface per concern (repositories, location, voice, AI, notifications, share) plus today's implementations     |
+| `src/services/index.ts` | The composition root. The only place that picks implementations; future `supabase` / `claude` backends register here |
+| `src/hooks/`            | `usePeople`, `usePerson`, `useSettings`, `useNudges`, `useIntros` — a zustand cache that re-renders on any write     |
+| `src/components/`       | Small UI pieces; `src/app/` holds one file per screen                                                                |
+
+Screens never call browser APIs or storage directly. Simulated behaviour is marked with a `MOCK:` comment. See `src/services/README.md` for the full table.
 
 Design references live in `design/`.
