@@ -15,9 +15,13 @@ export default function GatherPage() {
   const [guests, setGuests] = useState<{ forPrompt: string; list: Guest[] } | null>(null);
   const [selected, setSelected] = useState<Set<string> | null>(null);
   const [size, setSize] = useState(5);
-  const [sent, setSent] = useState<string | null>(null);
+  /** Captured at send time so later refreshes can't change the confirmation. */
+  const [sent, setSent] = useState<{ message: string; count: number; prompt: string } | null>(null);
 
-  // Re-rank after a short pause when the prompt changes.
+  // Re-rank after a short pause when the prompt changes (or when people are
+  // added/removed). Deliberately NOT on every store refresh or clock tick —
+  // that would throw away a hand-picked selection mid-flow.
+  const peopleCount = people.length;
   useEffect(() => {
     if (!loaded) return;
     let cancelled = false;
@@ -26,7 +30,7 @@ export default function GatherPage() {
         if (cancelled) return;
         const list = buildGuestList(s, people, now);
         setGuests({ forPrompt: prompt, list });
-        // First load (or a new prompt) preselects the suggested people up to the group size.
+        // A new prompt preselects the suggested people up to the group size.
         setSelected(new Set(list.filter((g) => g.suggested).slice(0, size - 1).map((g) => g.person.id)));
       });
     }, 400);
@@ -34,9 +38,9 @@ export default function GatherPage() {
       cancelled = true;
       clearTimeout(t);
     };
-    // size intentionally excluded: changing it shouldn't reset a hand-picked list
+    // people/now/size read at run time; only prompt, load and head-count re-run it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prompt, people, now, loaded]);
+  }, [prompt, loaded, peopleCount]);
 
   const list = useMemo(() => guests?.list ?? [], [guests]);
   const chosen = useMemo(
@@ -61,7 +65,7 @@ export default function GatherPage() {
   const send = async () => {
     await services.gatherings.create({ title: prompt.trim(), invitedPersonIds: chosen.map((p) => p.id) });
     // MOCK: nothing is actually sent; the user gets a message to share.
-    setSent(inviteMessage(prompt, ME.name, chosen));
+    setSent({ message: inviteMessage(prompt, ME.name, chosen), count: chosen.length, prompt: prompt.trim() });
   };
 
   if (sent) {
@@ -79,15 +83,15 @@ export default function GatherPage() {
             Invites ready
           </p>
           <p className="mt-1 text-base text-[#E3F6F1]">
-            {chosen.length} {chosen.length === 1 ? "person" : "people"} for &ldquo;{prompt.trim()}&rdquo;. Paste this into your group chat.
+            {sent.count} {sent.count === 1 ? "person" : "people"} for &ldquo;{sent.prompt}&rdquo;. Paste this into your group chat.
           </p>
         </section>
         <section className="rounded-card border border-line bg-card p-4">
-          <p className="text-lg leading-snug">&ldquo;{sent}&rdquo;</p>
+          <p className="text-lg leading-snug">&ldquo;{sent.message}&rdquo;</p>
           <button
             type="button"
             onClick={async () => {
-              const ok = await services.messaging.copy(sent);
+              const ok = await services.messaging.copy(sent.message);
               toast(ok ? "Copied — paste it anywhere" : "Couldn't copy on this device");
             }}
             className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-base font-medium text-white"

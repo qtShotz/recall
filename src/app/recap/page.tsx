@@ -22,10 +22,12 @@ export default function RecapPage() {
 
   if (!loaded) return <main className="flex-1" aria-busy="true" />;
 
-  const current = candidates[index];
-  const others = candidates.filter((_, i) => i !== index).map((c) => c.person);
+  // Clamp: the list can shrink (mode change, deletion) after the index was set.
+  const at = Math.min(index, Math.max(0, candidates.length - 1));
+  const current = candidates[at];
+  const others = candidates.filter((_, i) => i !== at).map((c) => c.person);
   const next = () => {
-    if (index + 1 < candidates.length) setIndex(index + 1);
+    if (at + 1 < candidates.length) setIndex(at + 1);
     else router.push("/");
   };
 
