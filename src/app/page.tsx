@@ -18,6 +18,9 @@ import { DEMO_MET_OFFSET } from "@/config";
 import { buildChips, filterPeople, sortByMetAt, type ChipId } from "@/domain/peopleFilters";
 import { useNotifications, usePeople, useRecap, useReminders } from "@/hooks";
 
+/** Cold-open cascade: index sets the stagger (globals.css, [data-opening] .reveal). */
+const reveal = (i: number) => `reveal [--i:${i}]`;
+
 const iconButton =
   "flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted";
 
@@ -39,7 +42,7 @@ export default function PeoplePage() {
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-6">
-      <header className="flex items-center justify-between gap-2">
+      <header className={`${reveal(0)} flex items-center justify-between gap-2`}>
         <h1 className="text-4xl">People</h1>
         <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
@@ -77,7 +80,7 @@ export default function PeoplePage() {
         <NoPeopleYet />
       ) : (
         <>
-          <label className="relative block">
+          <label className={`${reveal(1)} relative block`}>
             <span className="sr-only">Search people</span>
             <Search
               aria-hidden
@@ -92,7 +95,7 @@ export default function PeoplePage() {
             />
           </label>
 
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+          <div className={`${reveal(2)} -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]`}>
             {chips.map((c) => (
               <Chip key={c.id} label={c.label} active={chip === c.id} onClick={() => setChip(c.id)} />
             ))}
@@ -103,13 +106,19 @@ export default function PeoplePage() {
               {reminders.map((r) => (
                 <ReminderBanner key={r.id} reminder={r} onDismiss={() => void dismiss(r.id)} />
               ))}
-              <ReachOutBanner due={due} />
-              <HeadsUpCard person={recap.candidates[0]?.person} event={recap.event} />
-              <PlanSomethingCard />
+              <div className={`${reveal(3)} empty:hidden`}>
+                <ReachOutBanner due={due} />
+              </div>
+              <div className={`${reveal(4)} empty:hidden`}>
+                <HeadsUpCard person={recap.candidates[0]?.person} event={recap.event} />
+              </div>
+              <div className={reveal(5)}>
+                <PlanSomethingCard />
+              </div>
             </>
           )}
 
-          <section className="flex flex-col gap-2">
+          <section className={`${reveal(6)} flex flex-col gap-2`}>
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted">
               {filtering ? `${visible.length} ${visible.length === 1 ? "match" : "matches"}` : "Recently met"}
             </h2>

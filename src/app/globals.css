@@ -70,12 +70,55 @@ h3 {
   outline-color: #fff;
 }
 
-/* Honour the OS "reduce motion" setting: no sliding, pulsing or fading. */
+/* --- Opening animation (cold open only; see components/Splash.tsx) ---------
+   The splash: icon pops, wordmark and tagline rise, then the teal sweeps up.
+   While the frame carries [data-opening], `.reveal` children stagger in by
+   their --i index and the tab bar's + button springs in last. Everything is
+   transform/opacity only, one curve, about 2.2s end to end. */
+@keyframes splash-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-fly {
+  to { opacity: 0; transform: translateY(-40px) scale(0.7); }
+}
+@keyframes splash-sweep {
+  to { transform: translateY(-100%); }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-spring {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.splash { animation: splash-sweep 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.25s both; }
+.splash-icon { animation: splash-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both, splash-fly 0.3s ease-in 1.15s both; }
+.splash-wordmark { animation: splash-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
+.splash-tagline { animation: splash-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s both; }
+[data-opening] .reveal {
+  animation: reveal-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 1.4s);
+}
+[data-opening] .reveal-spring {
+  animation: reveal-spring 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 1.85s both;
+}
+
+/* Honour the OS "reduce motion" setting: no sliding, pulsing or fading.
+   Delays go too, so the splash is over before it is seen. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
