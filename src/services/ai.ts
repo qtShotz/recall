@@ -94,6 +94,14 @@ export class MockAiService implements AiService {
     const push = (kind: NudgeKind, label: string, text: string) =>
       out.push({ id: `n_${person.id}_${out.length + 1}`, personId: person.id, kind, label, text });
 
+    // Something they said they want to do is the best opener we have.
+    const intent = person.notes.match(
+      /\bwants? to (?:start|build|launch|make|run|open)?\s*(?:a|an|the)?\s*([^.;,\n]+)/i,
+    );
+    if (intent) {
+      push("generic", "Ask about it", `Ask how the ${intent[1].trim()} is going.`);
+    }
+
     const now = this.now();
     for (const ev of person.lifeEvents ?? []) {
       const d = daysUntil(ev.date, now);
