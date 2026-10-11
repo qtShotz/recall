@@ -33,10 +33,10 @@ describe("connectedPeople", () => {
 });
 
 describe("resolveLink", () => {
-  it("uses sms:/mailto: for phone and email", () => {
+  it("uses tel:/mailto: for phone and email", () => {
     expect(resolveLink({ kind: "phone", value: "(555) 014-2290" })).toMatchObject({
-      href: "sms:5550142290",
-      action: "Text",
+      href: "tel:5550142290",
+      action: "Call",
       external: false,
     });
     expect(resolveLink({ kind: "email", value: "a@b.co" })).toMatchObject({

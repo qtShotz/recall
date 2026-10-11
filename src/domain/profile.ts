@@ -53,7 +53,7 @@ export interface ResolvedLink {
   label: string;
   display: string;
   href: string;
-  action: "Open" | "Text" | "Email";
+  action: "Open" | "Call" | "Email";
   external: boolean;
 }
 
@@ -69,8 +69,8 @@ export function resolveLink(link: Link): ResolvedLink {
       return {
         label,
         display: v,
-        href: `sms:${v.replace(/[^\d+]/g, "")}`,
-        action: "Text",
+        href: `tel:${v.replace(/[^\d+]/g, "")}`,
+        action: "Call",
         external: false,
       };
     case "email":
