@@ -31,6 +31,7 @@ export const DEFAULT_SETTINGS: Settings = {
   quietHoursEnabled: false,
   faceLock: false,
   recapMode: "before-events",
+  dismissedIntroPairs: [],
 };
 
 export function seedPeople(now: Date = new Date()): Person[] {
@@ -153,9 +154,20 @@ export function seedIntros(now: Date = new Date()): Intro[] {
       personAId: "p_jake",
       personBId: "p_amir",
       reason: "Both into robotics; Jake wants podcast guests, Amir is building drones.",
+      message: "Abe thinks you two would get along. You both love robotics. Want an intro?",
       statusA: "yes",
       statusB: "pending",
       createdAt: daysAgo(2, now),
+    },
+    {
+      id: "i_dana_jake",
+      personAId: "p_dana",
+      personBId: "p_jake",
+      reason: "Both love boba.",
+      message: "Abe thinks you two would get along. You both love boba. Want an intro?",
+      statusA: "yes",
+      statusB: "yes",
+      createdAt: daysAgo(12, now),
     },
   ];
 }

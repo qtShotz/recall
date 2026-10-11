@@ -21,6 +21,7 @@ const settings: Settings = {
   quietHoursEnabled: false,
   faceLock: false,
   recapMode: "before-events",
+  dismissedIntroPairs: [],
 };
 
 describe("due-date logic", () => {

@@ -58,6 +58,8 @@ export interface Intro {
   personAId: string;
   personBId: string;
   reason: string;
+  /** The exact text each person is asked with. */
+  message?: string;
   statusA: IntroStatus;
   statusB: IntroStatus;
   createdAt: ISODate;
@@ -82,6 +84,8 @@ export interface Settings {
   quietHoursEnabled: boolean;
   faceLock: boolean;
   recapMode: RecapMode;
+  /** Suggested-intro pairs the user said "Not now" to, as sorted "idA|idB" keys. */
+  dismissedIntroPairs: string[];
 }
 
 export type NudgeKind = "podcast" | "activity" | "life-event" | "generic";

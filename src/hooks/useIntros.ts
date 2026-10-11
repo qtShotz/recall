@@ -1,51 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { Intro, IntroStatus, NewIntro } from "@/domain/types";
-import { services, type IntroCandidate } from "@/services";
+import { useEffect, useMemo } from "react";
+import {
+  buildGraph,
+  connectionStats,
+  introBetween,
+  isConnected,
+  isDeclined,
+  pairKey,
+  suggestedPairs,
+} from "@/domain/graph";
+import type { IntroStatus, NewIntro } from "@/domain/types";
+import { services } from "@/services";
 import { ensureStarted, useDataStore } from "./store";
 
 export function useIntros() {
   useEffect(ensureStarted, []);
   const intros = useDataStore((s) => s.intros);
   const people = useDataStore((s) => s.people);
+  const dismissed = useDataStore((s) => s.settings.dismissedIntroPairs);
   const loaded = useDataStore((s) => s.loaded);
-  const [candidates, setCandidates] = useState<IntroCandidate[]>([]);
 
-  // Suggest pairs that aren't already an intro.
-  useEffect(() => {
-    let cancelled = false;
-    void services.ai.suggestIntro(people).then((all) => {
-      if (cancelled) return;
-      const exists = (a: string, b: string) =>
-        intros.some(
-          (i) =>
-            (i.personAId === a && i.personBId === b) || (i.personAId === b && i.personBId === a),
-        );
-      setCandidates(all.filter((c) => !exists(c.personAId, c.personBId)));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [people, intros]);
-
-  const person = (id: string) => people.find((p) => p.id === id);
+  const suggestions = useMemo(
+    () => suggestedPairs(people, intros, dismissed),
+    [people, intros, dismissed],
+  );
+  const graph = useMemo(() => buildGraph(people, intros, suggestions), [people, intros, suggestions]);
 
   return {
     intros,
-    candidates,
+    people,
+    suggestions,
+    graph,
+    stats: connectionStats(intros),
     loaded,
-    person,
-    propose: (candidate: IntroCandidate) =>
-      services.intros.create({ ...candidate, statusA: "pending", statusB: "pending" } as NewIntro),
+    person: (id: string) => people.find((p) => p.id === id),
+    between: (a: string, b: string) => introBetween(intros, a, b),
+    /** Creates the double-opt-in request: both sides start pending. */
+    propose: (input: Omit<NewIntro, "statusA" | "statusB">) =>
+      services.intros.create({ ...input, statusA: "pending", statusB: "pending" }),
+    /** MOCK: in the demo, replies are simulated from the intro screen. */
     respond: (id: string, side: "A" | "B", status: IntroStatus) =>
       services.intros.update(id, side === "A" ? { statusA: status } : { statusB: status }),
     remove: (id: string) => services.intros.delete(id),
-    statusOf: (intro: Intro) =>
-      intro.statusA === "yes" && intro.statusB === "yes"
-        ? "connected"
-        : intro.statusA === "no" || intro.statusB === "no"
-          ? "declined"
-          : "pending",
+    /** "Not now": hide this suggested pair. */
+    dismiss: (a: string, b: string) =>
+      services.settings.update({
+        dismissedIntroPairs: Array.from(new Set([...dismissed, pairKey(a, b)])),
+      }),
+    isConnected,
+    isDeclined,
   };
 }
