@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   aiIdeasEnabled: true,
   weeklyDigest: true,
   quietHours: { start: "22:00", end: "08:00" },
+  quietHoursEnabled: false,
   faceLock: false,
   recapMode: "before-events",
 };

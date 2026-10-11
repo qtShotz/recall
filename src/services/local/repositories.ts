@@ -73,7 +73,12 @@ export class LocalStore implements ChangeSource, Seedable {
     if (!raw) return emptyDocument();
     try {
       const parsed = JSON.parse(raw) as Partial<Document>;
-      return { ...emptyDocument(), ...parsed };
+      // New settings keys get their defaults when loading an older document.
+      return {
+        ...emptyDocument(),
+        ...parsed,
+        settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+      };
     } catch {
       return emptyDocument();
     }

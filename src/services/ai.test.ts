@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { addDays } from "@/domain/dates";
 import { MockAiService } from "./ai";
 import { ME, seedPeople } from "./seed";
 
@@ -44,28 +45,47 @@ describe("MockAiService.parseNote", () => {
 });
 
 describe("MockAiService.suggestNudges", () => {
-  it("suggests a podcast episode for Jake and nothing more than four ideas", async () => {
+  it("gives Jake three openers: the podcast, boba and tennis", async () => {
     const nudges = await ai.suggestNudges(byId("p_jake"), ME);
-    expect(nudges.length).toBeGreaterThan(0);
-    expect(nudges.length).toBeLessThanOrEqual(4);
-    expect(nudges.some((n) => n.kind === "podcast")).toBe(true);
+    expect(nudges).toHaveLength(3);
+    expect(nudges[0].label).toBe("Ask about the podcast");
+    expect(nudges[0].text).toMatch(/campus startups podcast/);
+    expect(nudges.map((n) => n.label)).toEqual(
+      expect.arrayContaining(["Boba invite", "Shared interest: tennis"]),
+    );
     expect(nudges.every((n) => n.personId === "p_jake")).toBe(true);
   });
 
-  it("turns Sofia's upcoming interview into a life-event nudge", async () => {
-    const nudges = await ai.suggestNudges(byId("p_sofia"), ME);
-    const life = nudges.find((n) => n.kind === "life-event");
-    expect(life?.text).toMatch(/luck/i);
-    expect(life?.text).toMatch(/interview/i);
+  it("leads with a follow-up when a life event just happened", async () => {
+    const person = {
+      ...byId("p_marcus"),
+      notes: "",
+      lifeEvents: [{ id: "e", text: "Tennis final", date: addDays(now, -2).toISOString() }],
+    };
+    const nudges = await ai.suggestNudges(person, ME);
+    expect(nudges[0].kind).toBe("life-event");
+    expect(nudges[0].text).toMatch(/tennis final/i);
   });
 
   it("falls back to a generic check-in when nothing matches", async () => {
     const nudges = await ai.suggestNudges(
-      { ...byId("p_dana"), interests: ["knitting"], lifeEvents: [] },
+      { ...byId("p_dana"), notes: "", interests: [], lifeEvents: [] },
       ME,
     );
     expect(nudges).toHaveLength(1);
     expect(nudges[0].kind).toBe("generic");
+    expect(nudges[0].text).toMatch(/Dana/);
+  });
+});
+
+describe("MockAiService.suggestGiveFirst", () => {
+  it("offers good luck, practice and a follow-up for Sofia's interview", async () => {
+    const sofia = byId("p_sofia");
+    const event = sofia.lifeEvents![0];
+    const options = await ai.suggestGiveFirst(sofia, event);
+    expect(options.map((o) => o.label)).toEqual(["Good luck", "Offer practice", "Follow up after"]);
+    expect(options[0].text).toMatch(/Sofia/);
+    expect(options[1].text).toMatch(/investing|fintech/);
   });
 });
 
