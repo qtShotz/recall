@@ -35,7 +35,7 @@ export function Toasts() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none absolute inset-x-0 bottom-24 z-30 flex justify-center px-5"
+      className="pointer-events-none absolute inset-x-0 bottom-24 z-[1200] flex justify-center px-5"
     >
       <div className="flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white shadow-lg">
         <Check aria-hidden className="size-4 text-[#5ED1BE]" />

@@ -9,7 +9,7 @@ export function PlaceSheet({ pin, onClose }: { pin: PlacePin; onClose: () => voi
   return (
     <section
       aria-label={pin.label}
-      className="absolute inset-x-0 bottom-0 z-[500] rounded-t-[28px] bg-card px-5 pb-5 pt-3 shadow-[0_-10px_40px_-10px_rgba(17,24,39,0.3)]"
+      className="absolute inset-x-0 bottom-0 z-[1050] rounded-t-[28px] bg-card px-5 pb-5 pt-3 shadow-[0_-10px_40px_-10px_rgba(17,24,39,0.3)]"
     >
       <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden />
       <div className="flex items-start justify-between gap-3">

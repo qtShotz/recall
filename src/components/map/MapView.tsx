@@ -2,7 +2,7 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { initials, paletteIndex } from "@/components/Avatar";
 import type { PlacePin } from "@/domain/places";
@@ -21,14 +21,18 @@ function pinIcon(pin: PlacePin, selected: boolean) {
   const [bg, fg] = single ? AVATAR_COLORS[paletteIndex(pin.people[0].name)] : ["#0B7A6B", "#FFFFFF"];
   const label = single ? initials(pin.people[0].name) : String(pin.people.length);
   const size = single ? 44 : 48;
+  const style = [
+    `width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:${fg}`,
+    "display:flex;align-items:center;justify-content:center",
+    `font:700 ${single ? 15 : 18}px 'Bricolage Grotesque',sans-serif`,
+    "border:4px solid #fff;box-shadow:0 6px 16px -4px rgba(17,24,39,.35)",
+    selected ? "outline:3px solid #0B7A6B;outline-offset:2px" : "",
+  ].join(";");
   return L.divIcon({
     className: "recall-pin",
     iconSize: [size + 8, size + 8],
     iconAnchor: [(size + 8) / 2, (size + 8) / 2],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font:700 ${single ? 15 : 18}px 'Bricolage Grotesque',sans-serif;border:4px solid #fff;box-shadow:0 6px 16px -4px rgba(17,24,39,.35)${selected ? ";outline:3px solid #0B7A6B;outline-offset:2px" : ""}"></div>`.replace(
-      "></div>",
-      `>${label}</div>`,
-    ),
+    html: `<div style="${style}">${label}</div>`,
   });
 }
 
@@ -52,6 +56,12 @@ export default function MapView({
   selectedKey: string | null;
   onSelect: (key: string | null) => void;
 }) {
+  // Icons are rebuilt only when the pins or the selection change, not on
+  // every keystroke in the search box.
+  const icons = useMemo(
+    () => new Map(pins.map((pin) => [pin.key, pinIcon(pin, pin.key === selectedKey)])),
+    [pins, selectedKey],
+  );
   return (
     <MapContainer
       center={center}
@@ -70,7 +80,7 @@ export default function MapView({
         <Marker
           key={pin.key}
           position={[pin.lat, pin.lng]}
-          icon={pinIcon(pin, pin.key === selectedKey)}
+          icon={icons.get(pin.key)}
           keyboard
           title={`${pin.label}: ${pin.people.length} ${pin.people.length === 1 ? "person" : "people"}`}
           eventHandlers={{ click: () => onSelect(pin.key === selectedKey ? null : pin.key) }}

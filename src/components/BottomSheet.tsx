@@ -32,7 +32,8 @@ export function BottomSheet({
   if (!open) return null;
 
   return (
-    <div className="absolute inset-0 z-20 flex flex-col justify-end">
+    // z above Leaflet's panes (400) and controls (1000) so sheets work on the map too.
+    <div className="absolute inset-0 z-[1100] flex flex-col justify-end">
       <button
         type="button"
         aria-label="Close"
