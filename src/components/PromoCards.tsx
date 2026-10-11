@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Bell, ChevronRight, Plus } from "lucide-react";
-import type { Person } from "@/domain/types";
+import { Bell, ChevronRight, Clock, Plus, X } from "lucide-react";
+import type { AppReminder, Person } from "@/domain/types";
 import { firstName, joinNames } from "@/domain/peopleFilters";
 import { Avatar } from "./Avatar";
 
@@ -27,6 +27,34 @@ export function ReachOutBanner({ due }: { due: Person[] }) {
       </span>
       {chevron}
     </Link>
+  );
+}
+
+/** MOCK: a general in-app reminder, e.g. "Finish your mixer notes" at 9 PM. */
+export function ReminderBanner({
+  reminder,
+  onDismiss,
+}: {
+  reminder: AppReminder;
+  onDismiss: () => void;
+}) {
+  const when = new Date(reminder.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return (
+    <div className="flex items-center gap-3 rounded-card border border-line bg-card p-3 pl-4">
+      <Clock aria-hidden className="size-5 shrink-0 text-brand" />
+      <Link href={reminder.href ?? "/"} className="min-w-0 flex-1 text-sm">
+        <span className="font-bold">{reminder.title}</span>
+        <span className="text-muted"> · {when}</span>
+      </Link>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Dismiss reminder"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-background hover:text-ink"
+      >
+        <X aria-hidden className="size-4" />
+      </button>
+    </div>
   );
 }
 
