@@ -33,10 +33,17 @@ export function MicButton({
   const start = () => {
     if (listening) return;
     setState(true);
-    services.voice.startListening((text, final) => {
-      if (final) onFinal(text);
-      else onInterim?.(text);
-    });
+    services.voice.startListening(
+      (text, final) => {
+        if (final) onFinal(text);
+        else onInterim?.(text);
+      },
+      // Recognition can end on its own (silence, error); mirror that in the UI.
+      () => {
+        holding.current = false;
+        setState(false);
+      },
+    );
   };
 
   const stop = () => {

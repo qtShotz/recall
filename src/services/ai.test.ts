@@ -37,6 +37,13 @@ describe("MockAiService.parseNote", () => {
     expect(draft.interests).toContain("tennis");
   });
 
+  it("does not mistake 'great at tennis' for a place", async () => {
+    const draft = await ai.parseNote("Met Marcus Lee, he's great at tennis.");
+    expect(draft.name).toBe("Marcus Lee");
+    expect(draft.howMet).toBeUndefined();
+    expect(draft.interests).toContain("tennis");
+  });
+
   it("returns an empty draft for text with no signals", async () => {
     const draft = await ai.parseNote("nice weather today");
     expect(draft.name).toBeUndefined();

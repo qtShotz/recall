@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { NudgeSuggestion } from "@/domain/types";
+import type { NudgeSuggestion, Person } from "@/domain/types";
 import { ME, services } from "@/services";
 import { ensureStarted, useDataStore } from "./store";
 
@@ -18,19 +18,22 @@ export function useNudges(personId: string | undefined) {
   const enabled = useDataStore((s) => s.settings.aiIdeasEnabled);
   const [result, setResult] = useState<Result>({ key: null, nudges: [] });
 
-  // Anything about the person that changes should trigger a recompute.
+  // Anything about the person that changes should trigger a recompute — but
+  // only content changes, not the new object identity every store refresh
+  // produces. The key is the serialised person, so the effect depends on it
+  // alone and rebuilds the person from it.
   const key = person && enabled ? JSON.stringify(person) : null;
 
   useEffect(() => {
-    if (!person || !key) return;
+    if (!key) return;
     let cancelled = false;
-    void services.ai.suggestNudges(person, ME).then((nudges) => {
+    void services.ai.suggestNudges(JSON.parse(key) as Person, ME).then((nudges) => {
       if (!cancelled) setResult({ key, nudges });
     });
     return () => {
       cancelled = true;
     };
-  }, [person, key]);
+  }, [key]);
 
   const ready = result.key === key;
   return {

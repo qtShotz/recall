@@ -1,8 +1,12 @@
 export interface VoiceService {
   /** False when the platform has no speech recognition; UI shows typed input. */
   readonly isSupported: boolean;
-  /** Streams interim and final transcripts; `final` is true once per utterance. */
-  startListening(onText: (text: string, final: boolean) => void): void;
+  /**
+   * Streams interim and final transcripts; `final` is true once per
+   * utterance. `onEnd` fires when recognition stops for any reason,
+   * including on its own (silence, error), so the UI can reset.
+   */
+  startListening(onText: (text: string, final: boolean) => void, onEnd?: () => void): void;
   stop(): void;
 }
 
@@ -41,7 +45,7 @@ export class BrowserVoiceService implements VoiceService {
     return this.ctor !== undefined;
   }
 
-  startListening(onText: (text: string, final: boolean) => void) {
+  startListening(onText: (text: string, final: boolean) => void, onEnd?: () => void) {
     if (!this.ctor) return;
     this.stop();
     const rec = new this.ctor();
@@ -59,6 +63,7 @@ export class BrowserVoiceService implements VoiceService {
     };
     rec.onend = () => {
       if (this.active === rec) this.active = null;
+      onEnd?.();
     };
     this.active = rec;
     rec.start();

@@ -8,14 +8,16 @@ import { Switch } from "@/components/Switch";
 import { toast } from "@/components/Toast";
 import { cadenceLabel } from "@/domain/dates";
 import { previewNudge } from "@/domain/nudges";
-import { CADENCE_OPTIONS } from "@/domain/profile";
+import { CADENCE_OPTIONS, cadenceOption } from "@/domain/profile";
 import type { Closeness, Settings } from "@/domain/types";
 import { usePeople, useSettings } from "@/hooks";
 
+/** Segmented control: three presets from the shared list plus Custom. */
 const DEFAULT_CHOICES: { days: number | "custom"; label: string }[] = [
-  { days: 7, label: "Weekly" },
-  { days: 14, label: "2 weeks" },
-  { days: 30, label: "Monthly" },
+  ...CADENCE_OPTIONS.filter((o) => [7, 14, 30].includes(o.days)).map((o) => ({
+    days: o.days,
+    label: o.short,
+  })),
   { days: "custom", label: "Custom" },
 ];
 
@@ -25,14 +27,17 @@ const CLOSENESS: { key: Closeness; label: string }[] = [
   { key: "new", label: "Just met" },
 ];
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
 export default function ReminderSettingsPage() {
   const { settings, loaded, update, updateAndReschedule } = useSettings();
-  const { people, due, now } = usePeople();
+  const { people, due } = usePeople();
   const [closenessSheet, setClosenessSheet] = useState<Closeness | null>(null);
   const [customOpen, setCustomOpen] = useState(false);
-  const [customDays, setCustomDays] = useState(String(settings.defaultCadenceDays));
+  const [customDays, setCustomDays] = useState("");
+  const openCustom = () => {
+    // Read the stored value at open time, not at first render (before load).
+    setCustomDays(String(settings.defaultCadenceDays));
+    setCustomOpen(true);
+  };
 
   if (!loaded) return <main className="flex-1" aria-busy="true" />;
 
@@ -78,7 +83,7 @@ export default function ReminderSettingsPage() {
                 type="button"
                 role="radio"
                 aria-checked={active}
-                onClick={() => (c.days === "custom" ? setCustomOpen(true) : void setDefault(c.days))}
+                onClick={() => (c.days === "custom" ? openCustom() : void setDefault(c.days))}
                 className={`min-h-11 flex-1 rounded-xl text-sm font-medium transition-colors ${
                   active ? "bg-card font-bold text-ink shadow-sm" : "text-muted"
                 }`}
@@ -102,7 +107,8 @@ export default function ReminderSettingsPage() {
               >
                 <span>{c.label}</span>
                 <span className="inline-flex items-center gap-1 font-bold">
-                  {cap(cadenceLabel(settings.cadenceByCloseness[c.key]).replace(/^every (\d+ )?week$/, "weekly"))}
+                  {cadenceOption(settings.cadenceByCloseness[c.key])?.short ??
+                    cadenceLabel(settings.cadenceByCloseness[c.key])}
                   <ChevronRight aria-hidden className="size-4" />
                 </span>
               </button>
@@ -135,7 +141,7 @@ export default function ReminderSettingsPage() {
       <section className="rounded-card bg-amber-tint p-4" aria-live="polite">
         <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-amber-text">Preview</h2>
         <p className="text-base leading-snug">
-          <strong>Recall:</strong> {previewNudge(sample, settings, now).replace(/^Recall: /, "")}
+          <strong>Recall:</strong> {previewNudge(sample, settings).replace(/^Recall: /, "")}
         </p>
       </section>
 

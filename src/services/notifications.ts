@@ -19,6 +19,8 @@ export interface NotificationService {
   remind(title: string, at: ISODate, href?: string): Promise<AppReminder>;
   listReminders(): Promise<AppReminder[]>;
   dismissReminder(id: string): Promise<void>;
+  /** Remove every reminder matching the predicate (e.g. all for one href). */
+  dismissWhere(predicate: (r: AppReminder) => boolean): Promise<void>;
 }
 
 /**
@@ -54,11 +56,16 @@ export class InAppNotificationService implements NotificationService {
   }
 
   async remind(title: string, at: ISODate, href?: string) {
-    // One reminder per title: re-scheduling replaces the old one.
-    for (const r of await this.reminders.list()) {
-      if (r.title === title) await this.reminders.delete(r.id);
-    }
+    // One reminder per (title, destination): re-scheduling replaces the old
+    // one, but two people with the same first name don't collide.
+    await this.dismissWhere((r) => r.title === title && r.href === href);
     return this.reminders.create({ title, at, href });
+  }
+
+  async dismissWhere(predicate: (r: AppReminder) => boolean) {
+    for (const r of await this.reminders.list()) {
+      if (predicate(r)) await this.reminders.delete(r.id);
+    }
   }
 
   listReminders() {

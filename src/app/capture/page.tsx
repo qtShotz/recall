@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MicButton } from "@/components/MicButton";
 import { CaptureForm, type CaptureValues } from "@/components/capture/CaptureForm";
 import { toast } from "@/components/Toast";
-import { addDays } from "@/domain/dates";
+import { newPersonFromCapture } from "@/domain/person";
 import type { Person, Settings } from "@/domain/types";
 import { usePeople, useSettings } from "@/hooks";
 import { services } from "@/services";
@@ -93,6 +93,8 @@ function CaptureScreen({
       const introducer = draft.introducerName
         ? people.find((p) => p.name.toLowerCase().startsWith(draft.introducerName!.toLowerCase()))
         : undefined;
+      const foundSomething =
+        !!draft.name || !!draft.howMet || !!introducer || draft.interests.length > 0 || !!draft.intent;
       setValues((v) => {
         const t = touched.current;
         return {
@@ -110,7 +112,7 @@ function CaptureScreen({
             : [draft.intent ? `Wants to ${draft.intent}.` : "", text].filter(Boolean).join("\n"),
         };
       });
-      setParsed(true);
+      setParsed(foundSomething);
     },
     [people],
   );
@@ -125,19 +127,7 @@ function CaptureScreen({
   const save = async () => {
     if (!values.name.trim()) return;
     setSaving(true);
-    const person = await services.people.create({
-      name: values.name.trim(),
-      metAt: values.metAt,
-      place: values.place.label ? values.place : { label: "Somewhere" },
-      howMet: values.howMet.trim() || "Just met",
-      introducedById: values.introducedById,
-      interests: values.interests,
-      notes: values.notes.trim(),
-      source: "me",
-      closeness: "new",
-      cadenceDays: values.cadenceDays,
-      nextReachOutAt: addDays(new Date(), values.cadenceDays).toISOString(),
-    });
+    const person = await services.people.create(newPersonFromCapture(values, new Date()));
     toast(`Saved ${person.name.split(" ")[0]}`);
     router.push(`/people/${person.id}`);
   };

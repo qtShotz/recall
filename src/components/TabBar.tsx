@@ -35,7 +35,11 @@ export function TabBar() {
   const pathname = usePathname();
   if (isFullScreenRoute(pathname)) return null;
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  // People owns the home route and everything that hangs off it.
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/" || /^\/(people|notifications|settings)(\/|$)/.test(pathname)
+      : pathname.startsWith(href);
   const [people, map, timeline, network] = TABS;
 
   return (

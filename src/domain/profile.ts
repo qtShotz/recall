@@ -118,11 +118,16 @@ export function resolveLink(link: Link): ResolvedLink {
   }
 }
 
-/** Preset cadences offered in the "Set reminder cadence" sheet. */
-export const CADENCE_OPTIONS: { days: number; label: string }[] = [
-  { days: 7, label: "Every week" },
-  { days: 14, label: "Every 2 weeks" },
-  { days: 21, label: "Every 3 weeks" },
-  { days: 30, label: "Every month" },
-  { days: 60, label: "Every 2 months" },
+/**
+ * The one list of cadence presets. `label` reads as a sentence
+ * ("Every 2 weeks"), `short` fits a segmented control ("2 weeks").
+ */
+export const CADENCE_OPTIONS: { days: number; label: string; short: string }[] = [
+  { days: 7, label: "Every week", short: "Weekly" },
+  { days: 14, label: "Every 2 weeks", short: "2 weeks" },
+  { days: 21, label: "Every 3 weeks", short: "3 weeks" },
+  { days: 30, label: "Every month", short: "Monthly" },
+  { days: 60, label: "Every 2 months", short: "2 months" },
 ];
+
+export const cadenceOption = (days: number) => CADENCE_OPTIONS.find((o) => o.days === days);

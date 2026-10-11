@@ -1,4 +1,5 @@
 import { daysUntil } from "@/domain/dates";
+import { extractIntent } from "@/domain/nudges";
 import type { Intro, LifeEvent, Me, NudgeKind, NudgeSuggestion, Person } from "@/domain/types";
 
 /** What parseNote() can pull out of a free-text capture. */
@@ -78,9 +79,13 @@ export class MockAiService implements AiService {
       ) ?? t.match(new RegExp(`^${NAME}\\b`));
     if (name && name[1] !== draft.introducerName) draft.name = name[1];
 
-    // "met at the robotics mixer" → "Robotics mixer"; stops at punctuation
-    // or a clause break so "at the mixer. Priya introduced us" stays clean.
-    const where = t.match(/\b(?:met|was|were)?\s*at\s+(?:the\s+)?([^.,;!?]+?)(?=\s+(?:and|with|through|via|who)\b|[.,;!?]|$)/i);
+    // "met at the robotics mixer" → "Robotics mixer". Only a meeting verb or
+    // "at the" counts, so "great at tennis" is not mistaken for a place. Stops
+    // at punctuation or a clause break so "at the mixer. Priya introduced us"
+    // stays clean.
+    const where = t.match(
+      /\b(?:(?:met|meet|was|were|ran into \w+|bumped into \w+)\s+at|at the)\s+(?:the\s+)?([^.,;!?]+?)(?=\s+(?:and|with|through|via|who)\b|[.,;!?]|$)/i,
+    );
     if (where) {
       const w = where[1].trim();
       draft.howMet = w.charAt(0).toUpperCase() + w.slice(1);
@@ -104,11 +109,9 @@ export class MockAiService implements AiService {
       out.push({ id: `n_${person.id}_${out.length + 1}`, personId: person.id, kind, label, text });
 
     // Something they said they want to do is the best opener we have.
-    const intent = person.notes.match(
-      /\bwants? to (?:start|build|launch|make|run|open)?\s*(?:a|an|the)?\s*([^.;,\n]+)/i,
-    );
+    const intent = extractIntent(person.notes);
     if (intent) {
-      const thing = intent[1].trim();
+      const thing = intent.thing;
       const noun = thing.split(/\s+/).at(-1) ?? "project";
       push(
         "generic",
