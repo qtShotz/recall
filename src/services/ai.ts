@@ -59,6 +59,12 @@ const INTEREST_KEYWORDS: [RegExp, string][] = [
 
 const NAME = "([A-Z][a-z]+(?:\\s[A-Z][a-z]+)?)";
 
+const PROMPT_STOPWORDS = new Set([
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+  "today", "tonight", "tomorrow", "weekend", "week", "morning", "afternoon", "evening", "night",
+  "after", "before", "class", "session", "this", "that", "with", "and", "the", "for", "some", "lets",
+]);
+
 export class MockAiService implements AiService {
   constructor(private now: () => Date = () => new Date()) {}
 
@@ -205,10 +211,12 @@ export class MockAiService implements AiService {
   }
 
   async suggestGuests(prompt: string, people: Person[]): Promise<GuestSuggestion[]> {
+    // Day and time words say when, not who: "Film night Friday" should not
+    // pull in everyone whose notes mention a night or a Friday.
     const words = prompt
       .toLowerCase()
       .split(/[^a-z]+/)
-      .filter((w) => w.length > 2);
+      .filter((w) => w.length > 2 && !PROMPT_STOPWORDS.has(w));
     const promptInterests = INTEREST_KEYWORDS.filter(([re]) => re.test(prompt)).map(([, i]) => i);
 
     return people
