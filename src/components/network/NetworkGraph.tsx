@@ -63,8 +63,8 @@ export function NetworkGraph({
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      role="img"
-      aria-label="Your network"
+      role="group"
+      aria-label="Your network. Nodes are buttons; drag to pan."
       className="h-auto w-full touch-none select-none"
       onPointerDown={down}
       onPointerMove={move}
@@ -77,7 +77,7 @@ export function NetworkGraph({
           const b = pos(l.target);
           const suggested = l.kind === "suggested";
           const connected = l.kind === "connected";
-          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const mid = labelPoint(a, b);
           return (
             <g key={i}>
               <line
@@ -141,6 +141,21 @@ export function NetworkGraph({
       </g>
     </svg>
   );
+}
+
+/**
+ * Where to put an edge label: the midpoint, unless that would sit on top
+ * of "You" in the centre, in which case slide it along the edge.
+ */
+function labelPoint(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const cx = W / 2;
+  const cy = H / 2 - 20;
+  const at = (t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+  for (const t of [0.5, 0.3, 0.7, 0.2, 0.8]) {
+    const p = at(t);
+    if (Math.hypot(p.x - cx, p.y - cy) > R.you + 22) return p;
+  }
+  return at(0.5);
 }
 
 /** Runs the simulation to rest synchronously and returns positioned copies. */
