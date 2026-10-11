@@ -19,6 +19,16 @@ describe("MockAiService.parseNote", () => {
     expect(draft.intent).toBe("start a campus startups podcast");
   });
 
+  it("parses the capture design's example sentence", async () => {
+    const draft = await ai.parseNote(
+      "Jake Moreno, met at the robotics mixer. Priya introduced us. Into boba, podcasts and tennis. Wants to start a campus startups podcast.",
+    );
+    expect(draft.name).toBe("Jake Moreno");
+    expect(draft.howMet).toBe("Robotics mixer");
+    expect(draft.introducerName).toBe("Priya");
+    expect(draft.interests).toEqual(expect.arrayContaining(["boba", "podcasts", "tennis", "robotics"]));
+  });
+
   it("does not mistake the introducer for the person", async () => {
     const draft = await ai.parseNote("Through Priya I met Marcus at the Tennis Courts, plays tennis.");
     expect(draft.introducerName).toBe("Priya");

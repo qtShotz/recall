@@ -93,6 +93,37 @@ export interface NudgeSuggestion {
   text: string;
 }
 
+/** One quick utterance captured during a mixer, waiting to be reviewed. */
+export interface MixerQueueItem {
+  id: string;
+  /** Undefined when no name could be heard → "Fix name". */
+  name?: string;
+  /** The one thing remembered about them, e.g. "drums in band". */
+  fact: string;
+  /** Raw transcript, kept for re-parsing in review. */
+  transcript: string;
+  createdAt: ISODate;
+}
+
+export interface MixerSession {
+  id: string;
+  title: string;
+  place: Place;
+  startedAt: ISODate;
+  queue: MixerQueueItem[];
+  /** People already saved from this session. */
+  savedCount: number;
+}
+
+/** A general in-app reminder not tied to one person. */
+export interface AppReminder {
+  id: string;
+  title: string;
+  at: ISODate;
+  /** Where tapping the reminder goes. */
+  href?: string;
+}
+
 /** The app owner. There is exactly one. */
 export interface Me {
   name: string;

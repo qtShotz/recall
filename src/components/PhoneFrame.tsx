@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PHONE_HEIGHT, PHONE_WIDTH } from "@/config";
+import { Toasts } from "./Toast";
 
 /**
  * On narrow screens the app fills the viewport. From the `md` breakpoint up
@@ -15,6 +16,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
         data-phone-frame
       >
         {children}
+        <Toasts />
       </div>
     </div>
   );

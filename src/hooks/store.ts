@@ -1,7 +1,14 @@
 "use client";
 
 import { create } from "zustand";
-import type { Gathering, Intro, Person, Settings } from "@/domain/types";
+import type {
+  AppReminder,
+  Gathering,
+  Intro,
+  MixerSession,
+  Person,
+  Settings,
+} from "@/domain/types";
 import { services } from "@/services";
 import { DEFAULT_SETTINGS } from "@/services/seed";
 
@@ -22,6 +29,8 @@ interface DataState {
   intros: Intro[];
   gatherings: Gathering[];
   settings: Settings;
+  reminders: AppReminder[];
+  mixer?: MixerSession;
   refresh: () => Promise<void>;
 }
 
@@ -32,14 +41,27 @@ export const useDataStore = create<DataState>((set) => ({
   intros: [],
   gatherings: [],
   settings: DEFAULT_SETTINGS,
+  reminders: [],
+  mixer: undefined,
   refresh: async () => {
-    const [people, intros, gatherings, settings] = await Promise.all([
+    const [people, intros, gatherings, settings, reminders, mixer] = await Promise.all([
       services.people.list(),
       services.intros.list(),
       services.gatherings.list(),
       services.settings.get(),
+      services.reminders.list(),
+      services.mixer.get(),
     ]);
-    set({ loaded: true, now: new Date(), people, intros, gatherings, settings });
+    set({
+      loaded: true,
+      now: new Date(),
+      people,
+      intros,
+      gatherings,
+      settings,
+      reminders,
+      mixer,
+    });
   },
 }));
 

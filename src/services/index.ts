@@ -27,7 +27,9 @@ import type {
   ChangeSource,
   GatheringRepository,
   IntroRepository,
+  MixerRepository,
   PeopleRepository,
+  ReminderRepository,
   Seedable,
   SettingsRepository,
 } from "./repositories";
@@ -43,6 +45,8 @@ export interface Services {
   intros: IntroRepository;
   gatherings: GatheringRepository;
   settings: SettingsRepository;
+  mixer: MixerRepository;
+  reminders: ReminderRepository;
   /** Fires after any repository write. */
   changes: ChangeSource;
   /** Demo-data controls (seed/reset); undefined for backends that don't support it. */
@@ -72,12 +76,14 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         intros: store.intros,
         gatherings: store.gatherings,
         settings: store.settings,
+        mixer: store.mixer,
+        reminders: store.reminders,
         changes: store,
         demo: store,
         location: new BrowserLocationService(),
         voice: new BrowserVoiceService(),
         ai: new MockAiService(),
-        notifications: new InAppNotificationService(store.people),
+        notifications: new InAppNotificationService(store.people, store.reminders),
         share: new LocalShareService(store.people),
       };
     }

@@ -64,9 +64,9 @@ export class MockAiService implements AiService {
 
     // Verbs are matched case-insensitively by hand; NAME itself must stay
     // case-sensitive so we only capture Capitalized words.
-    const intro = t.match(
-      new RegExp(`(?:[Ii]ntroduced (?:to me )?by|[Tt]hrough|[Vv]ia)\\s+${NAME}`),
-    );
+    const intro =
+      t.match(new RegExp(`(?:[Ii]ntroduced (?:to me )?by|[Tt]hrough|[Vv]ia)\\s+${NAME}`)) ??
+      t.match(new RegExp(`${NAME} introduced (?:us|me)`));
     if (intro) draft.introducerName = intro[1];
 
     const name =
@@ -75,8 +75,13 @@ export class MockAiService implements AiService {
       ) ?? t.match(new RegExp(`^${NAME}\\b`));
     if (name && name[1] !== draft.introducerName) draft.name = name[1];
 
-    const where = t.match(/\b(?:at|in)\s+(?:the\s+)?([A-Z][\w']*(?:\s[A-Z][\w']*){0,3})/);
-    if (where) draft.howMet = `Met at the ${where[1]}`;
+    // "met at the robotics mixer" → "Robotics mixer"; stops at punctuation
+    // or a clause break so "at the mixer. Priya introduced us" stays clean.
+    const where = t.match(/\b(?:met|was|were)?\s*at\s+(?:the\s+)?([^.,;!?]+?)(?=\s+(?:and|with|through|via|who)\b|[.,;!?]|$)/i);
+    if (where) {
+      const w = where[1].trim();
+      draft.howMet = w.charAt(0).toUpperCase() + w.slice(1);
+    }
 
     const intent = t.match(/\b(?:wants? to|planning to|trying to|hoping to)\s+([^.;,]+)/i);
     if (intent) draft.intent = intent[1].trim();

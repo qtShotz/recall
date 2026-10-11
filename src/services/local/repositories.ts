@@ -1,7 +1,9 @@
 import { isDue } from "@/domain/dates";
 import type {
+  AppReminder,
   Gathering,
   Intro,
+  MixerSession,
   NewGathering,
   NewIntro,
   NewPerson,
@@ -14,8 +16,10 @@ import type {
   ChangeSource,
   GatheringRepository,
   IntroRepository,
+  MixerRepository,
   PeopleRepository,
   PeopleSearchFilters,
+  ReminderRepository,
   Seedable,
   SettingsRepository,
 } from "../repositories";
@@ -29,10 +33,18 @@ interface Document {
   intros: Intro[];
   gatherings: Gathering[];
   settings: Settings;
+  reminders: AppReminder[];
+  mixer?: MixerSession;
 }
 
 function emptyDocument(): Document {
-  return { people: [], intros: [], gatherings: [], settings: { ...DEFAULT_SETTINGS } };
+  return {
+    people: [],
+    intros: [],
+    gatherings: [],
+    settings: { ...DEFAULT_SETTINGS },
+    reminders: [],
+  };
 }
 
 function newId(prefix: string): string {
@@ -93,6 +105,7 @@ export class LocalStore implements ChangeSource, Seedable {
       intros: seedIntros(now),
       gatherings: seedGatherings(now),
       settings: { ...DEFAULT_SETTINGS },
+      reminders: [],
     };
     this.commit();
   }
@@ -197,6 +210,33 @@ export class LocalStore implements ChangeSource, Seedable {
     },
     delete: async (id) => {
       this.doc.gatherings = this.doc.gatherings.filter((g) => g.id !== id);
+      this.commit();
+    },
+  };
+
+  readonly mixer: MixerRepository = {
+    get: async () => this.doc.mixer,
+    save: async (session) => {
+      this.doc.mixer = session;
+      this.commit();
+      return session;
+    },
+    clear: async () => {
+      delete this.doc.mixer;
+      this.commit();
+    },
+  };
+
+  readonly reminders: ReminderRepository = {
+    list: async () => [...this.doc.reminders],
+    create: async (input) => {
+      const reminder: AppReminder = { ...input, id: newId("r") };
+      this.doc.reminders.push(reminder);
+      this.commit();
+      return reminder;
+    },
+    delete: async (id) => {
+      this.doc.reminders = this.doc.reminders.filter((r) => r.id !== id);
       this.commit();
     },
   };

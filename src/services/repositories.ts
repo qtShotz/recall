@@ -1,6 +1,8 @@
 import type {
+  AppReminder,
   Closeness,
   Gathering,
+  MixerSession,
   Intro,
   NewGathering,
   NewIntro,
@@ -52,6 +54,19 @@ export interface GatheringRepository {
 export interface SettingsRepository {
   get(): Promise<Settings>;
   update(patch: Partial<Settings>): Promise<Settings>;
+}
+
+/** The one in-progress mixer session (or none). */
+export interface MixerRepository {
+  get(): Promise<MixerSession | undefined>;
+  save(session: MixerSession): Promise<MixerSession>;
+  clear(): Promise<void>;
+}
+
+export interface ReminderRepository {
+  list(): Promise<AppReminder[]>;
+  create(input: Omit<AppReminder, "id">): Promise<AppReminder>;
+  delete(id: string): Promise<void>;
 }
 
 /** Lets hooks re-render when any repository changes. */

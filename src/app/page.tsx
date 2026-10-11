@@ -6,13 +6,19 @@ import { useMemo, useState } from "react";
 import { Chip } from "@/components/Chip";
 import { NoPeopleYet, NoResults } from "@/components/EmptyState";
 import { PersonRow } from "@/components/PersonRow";
-import { HeadsUpCard, PlanSomethingCard, ReachOutBanner } from "@/components/PromoCards";
+import {
+  HeadsUpCard,
+  PlanSomethingCard,
+  ReachOutBanner,
+  ReminderBanner,
+} from "@/components/PromoCards";
 import { DEMO_MET_OFFSET } from "@/config";
 import { buildChips, filterPeople, sortByMetAt, type ChipId } from "@/domain/peopleFilters";
-import { usePeople } from "@/hooks";
+import { usePeople, useReminders } from "@/hooks";
 
 export default function PeoplePage() {
   const { people, due, loaded, now } = usePeople();
+  const { reminders, dismiss } = useReminders();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState<ChipId>("all");
 
@@ -67,6 +73,9 @@ export default function PeoplePage() {
 
           {!filtering && (
             <>
+              {reminders.map((r) => (
+                <ReminderBanner key={r.id} reminder={r} onDismiss={() => void dismiss(r.id)} />
+              ))}
               <ReachOutBanner due={due} />
               <HeadsUpCard person={due[0]} />
               <PlanSomethingCard />

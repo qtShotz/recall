@@ -14,10 +14,11 @@ export function daysAgo(days: number, now: Date = new Date()): ISODate {
 
 /**
  * Whole days from `now` until `date`; negative when `date` is in the past.
- * Truncates toward zero so "1.2 days ago" is 1 day, not 2.
+ * Rounded to the nearest day so a 21-day cadence set moments ago reads
+ * "in 21 days", and "1.2 days ago" is 1 day, not 2.
  */
 export function daysUntil(date: ISODate, now: Date = new Date()): number {
-  return Math.trunc((new Date(date).getTime() - now.getTime()) / DAY_MS);
+  return Math.round((new Date(date).getTime() - now.getTime()) / DAY_MS);
 }
 
 /** Whole days since `date`; negative when `date` is in the future. */
