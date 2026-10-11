@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Clock, MapPin, Plus, Share2, User } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const TABS: { href: string; label: string; icon: Icon }[] = [
+  { href: "/", label: "People", icon: User },
+  { href: "/map", label: "Map", icon: MapPin },
+  { href: "/timeline", label: "Timeline", icon: Clock },
+  { href: "/network", label: "Network", icon: Share2 },
+];
+
+function TabLink({ href, label, icon: Icon, active }: (typeof TABS)[number] & { active: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs ${
+        active ? "font-bold text-brand" : "font-medium text-muted hover:text-ink"
+      }`}
+    >
+      <Icon aria-hidden className="size-6" strokeWidth={active ? 2.25 : 1.75} />
+      {label}
+    </Link>
+  );
+}
+
+export function TabBar() {
+  const pathname = usePathname();
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const [people, map, timeline, network] = TABS;
+
+  return (
+    <nav
+      aria-label="Main"
+      className="sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
+    >
+      <TabLink {...people} active={isActive(people.href)} />
+      <TabLink {...map} active={isActive(map.href)} />
+      <Link
+        href="/capture"
+        aria-label="Capture someone you just met"
+        className="-mt-7 mx-1 flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_20px_-6px_rgba(11,122,107,0.6)] hover:bg-brand-dark"
+      >
+        <Plus aria-hidden className="size-7" strokeWidth={2.5} />
+      </Link>
+      <TabLink {...timeline} active={isActive(timeline.href)} />
+      <TabLink {...network} active={isActive(network.href)} />
+    </nav>
+  );
+}

@@ -10,16 +10,11 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-full md:flex md:min-h-screen md:items-center md:justify-center md:bg-desk md:py-8">
       <div
-        className="relative flex min-h-screen w-full flex-col overflow-hidden bg-background md:min-h-0 md:rounded-[44px] md:border md:border-line md:shadow-[0_30px_80px_-20px_rgba(17,24,39,0.35)]"
-        style={{ maxWidth: PHONE_WIDTH }}
+        className="relative flex w-full flex-col overflow-hidden bg-background md:rounded-[44px] md:border md:border-line md:shadow-[0_30px_80px_-20px_rgba(17,24,39,0.35)]"
+        style={{ maxWidth: PHONE_WIDTH, height: `min(100dvh, ${PHONE_HEIGHT}px)` }}
         data-phone-frame
       >
-        <div
-          className="flex w-full flex-col overflow-y-auto"
-          style={{ height: `min(100dvh, ${PHONE_HEIGHT}px)` }}
-        >
-          {children}
-        </div>
+        {children}
       </div>
     </div>
   );
