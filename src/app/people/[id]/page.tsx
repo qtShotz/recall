@@ -1,0 +1,140 @@
+"use client";
+
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { ChevronLeft, MoreHorizontal } from "lucide-react";
+import { Suspense, useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import {
+  AlsoConnected,
+  FindThemCard,
+  HowYouMetCard,
+  InterestsCard,
+  NextReachOutCard,
+  NotesCard,
+  OwnWordsCard,
+} from "@/components/profile/ProfileCards";
+import {
+  AddNoteSheet,
+  CadenceSheet,
+  DeleteSheet,
+  EditPersonSheet,
+  LifeEventSheet,
+  MoreSheet,
+  type SheetKind,
+} from "@/components/profile/ProfileSheets";
+import { relativePast } from "@/domain/dates";
+import { useNudges, usePerson } from "@/hooks";
+
+/** useParams() must sit inside Suspense so Next can prerender the route shell. */
+export default function PersonPage() {
+  return (
+    <Suspense fallback={<main className="flex-1" aria-busy="true" />}>
+      <PersonScreen />
+    </Suspense>
+  );
+}
+
+function PersonScreen() {
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const p = usePerson(id);
+  const { nudges } = useNudges(id);
+  const [sheet, setSheet] = useState<SheetKind>(null);
+  const close = () => setSheet(null);
+
+  if (!p.loaded) return <main className="flex-1" aria-busy="true" />;
+
+  if (!p.person) {
+    return (
+      <main className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+        <h1 className="text-2xl">Person not found</h1>
+        <p className="text-sm text-muted">They may have been deleted.</p>
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-white">
+          Back to People
+        </Link>
+      </main>
+    );
+  }
+
+  const person = p.person;
+  const selfAdded = person.source === "self-added";
+  const metLine = `${selfAdded ? "Added themselves" : "Met"} ${relativePast(person.metAt, p.now)} · ${person.place.label}`;
+
+  return (
+    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
+      <Link
+        href="/"
+        aria-label="Back to People"
+        className="-ml-2 flex size-11 items-center justify-center rounded-full text-ink hover:bg-card"
+      >
+        <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
+      </Link>
+
+      <header className="flex flex-col items-center gap-3 text-center">
+        <Avatar name={person.name} size="xl" />
+        <div>
+          <h1 className="text-[32px] leading-tight">{person.name}</h1>
+          {selfAdded ? (
+            <p className="mt-2 inline-block rounded-full bg-brand-tint px-3 py-1 text-sm font-bold text-brand-dark">
+              {metLine}
+            </p>
+          ) : (
+            <p className="mt-1 text-base text-muted">{metLine}</p>
+          )}
+        </div>
+      </header>
+
+      <div className="flex gap-2">
+        <Link
+          href={`/people/${person.id}/nudge`}
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-ink px-5 text-base font-medium text-white"
+        >
+          Reach out
+        </Link>
+        <button
+          type="button"
+          onClick={() => setSheet("note")}
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line bg-card px-5 text-base font-medium text-ink"
+        >
+          Add note
+        </button>
+        <button
+          type="button"
+          aria-label="More actions"
+          onClick={() => setSheet("more")}
+          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink"
+        >
+          <MoreHorizontal aria-hidden className="size-5" />
+        </button>
+      </div>
+
+      <NextReachOutCard person={person} opener={nudges[0]?.text} now={p.now} />
+      {selfAdded && person.bio && <OwnWordsCard bio={person.bio} />}
+      {selfAdded && person.links && <FindThemCard name={person.name} links={person.links} />}
+      <HowYouMetCard person={person} introducedBy={p.introducedBy} />
+      <InterestsCard person={person} shared={p.shared} />
+      <NotesCard notes={person.notes} />
+      <AlsoConnected connections={p.connected} />
+
+      <AddNoteSheet open={sheet === "note"} onClose={close} onSave={p.addNote} />
+      <MoreSheet open={sheet === "more"} onClose={close} onPick={setSheet} />
+      {sheet === "edit" && (
+        <EditPersonSheet open person={person} onClose={close} onSave={p.update} />
+      )}
+      {sheet === "cadence" && (
+        <CadenceSheet open current={person.cadenceDays} onClose={close} onSave={p.setCadence} />
+      )}
+      {sheet === "event" && <LifeEventSheet open onClose={close} onSave={p.addLifeEvent} />}
+      <DeleteSheet
+        open={sheet === "delete"}
+        name={person.name.split(" ")[0]}
+        onClose={close}
+        onConfirm={async () => {
+          await p.remove();
+          router.push("/");
+        }}
+      />
+    </main>
+  );
+}

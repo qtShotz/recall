@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Plus, Share2, User } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
-import { FULL_SCREEN_ROUTES } from "@/config";
+import { isFullScreenRoute } from "@/config";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -33,7 +33,7 @@ function TabLink({ href, label, icon: Icon, active }: (typeof TABS)[number] & { 
 /** Hidden on full-screen flows (capture, nudge, …); see FULL_SCREEN_ROUTES. */
 export function TabBar() {
   const pathname = usePathname();
-  if (FULL_SCREEN_ROUTES.some((r) => pathname.startsWith(r))) return null;
+  if (isFullScreenRoute(pathname)) return null;
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const [people, map, timeline, network] = TABS;

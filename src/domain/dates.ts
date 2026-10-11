@@ -12,9 +12,12 @@ export function daysAgo(days: number, now: Date = new Date()): ISODate {
   return addDays(now, -days).toISOString();
 }
 
-/** Whole days from `now` until `date`; negative when `date` is in the past. */
+/**
+ * Whole days from `now` until `date`; negative when `date` is in the past.
+ * Truncates toward zero so "1.2 days ago" is 1 day, not 2.
+ */
 export function daysUntil(date: ISODate, now: Date = new Date()): number {
-  return Math.floor((new Date(date).getTime() - now.getTime()) / DAY_MS);
+  return Math.trunc((new Date(date).getTime() - now.getTime()) / DAY_MS);
 }
 
 /** Whole days since `date`; negative when `date` is in the future. */
@@ -59,6 +62,33 @@ export function sortByDue<T extends Pick<Person, "nextReachOutAt">>(people: T[])
 /** "Oct 4" style date for list rows. */
 export function formatShortDate(date: ISODate): string {
   return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+/** "Sat, Oct 4" style date. */
+export function formatLongDate(date: ISODate): string {
+  return new Date(date).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** "today", "yesterday", "5 days ago", "2 weeks ago", "3 months ago". */
+export function relativePast(date: ISODate, now: Date = new Date()): string {
+  const d = daysSince(date, now);
+  if (d <= 0) return "today";
+  if (d === 1) return "yesterday";
+  if (d < 14) return `${d} days ago`;
+  if (d < 60) return `${Math.round(d / 7)} weeks ago`;
+  return `${Math.round(d / 30)} months ago`;
+}
+
+/** "every week", "every 2 weeks", "every month", "every 45 days". */
+export function cadenceLabel(days: number): string {
+  if (days === 7) return "every week";
+  if (days % 7 === 0 && days <= 28) return `every ${days / 7} weeks`;
+  if (days === 30 || days === 31) return "every month";
+  return `every ${days} days`;
 }
 
 /** "Thu" style weekday. */

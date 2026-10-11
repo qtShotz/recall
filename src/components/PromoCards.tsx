@@ -11,7 +11,7 @@ export function ReachOutBanner({ due }: { due: Person[] }) {
   const names = joinNames(due.slice(0, 3).map((p) => firstName(p.name)));
   return (
     <Link
-      href={`/nudge/${due[0].id}`}
+      href={`/people/${due[0].id}/nudge`}
       className="flex items-center gap-4 rounded-card bg-amber-tint p-4 text-amber-text hover:brightness-[0.98]"
     >
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-amber">
