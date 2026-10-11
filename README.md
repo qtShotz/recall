@@ -35,7 +35,9 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | `/timeline`    | Timeline — placeholder                                                   |
 | `/network`     | Network — placeholder                                                    |
 | `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
-| `/people/[id]/nudge` | Reach out to one person (full screen) — placeholder                |
+| `/people/[id]/nudge` | Reach out: suggested messages (or give-first help for an upcoming life event), Send in Messages / Snooze / Done (full screen) |
+| `/notifications` | Bell list: due reach-outs, upcoming and recent life events, general reminders |
+| `/settings/reminders` | Default cadence, cadence by closeness (reschedules everyone), idea/digest/quiet-hours toggles, live preview |
 | `/recap`       | Pre-meeting recap — placeholder                                          |
 | `/gather`      | Plan something (full screen) — placeholder                               |
 | `/add-me`      | QR / add-me link (full screen) — placeholder                             |
@@ -53,7 +55,7 @@ Copy `.env.example` to `.env.local`. The app name lives in `src/config.ts`.
 | Folder                  | What lives there                                                                                                     |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `src/domain/`           | Types (`Person`, `Intro`, `Gathering`, `Settings`, `NudgeSuggestion`) and pure logic such as due-date helpers        |
-| `src/services/`         | One interface per concern (repositories, location, voice, AI, notifications, share) plus today's implementations     |
+| `src/services/`         | One interface per concern (repositories, location, voice, AI, notifications, share, messaging) plus today's implementations |
 | `src/services/index.ts` | The composition root. The only place that picks implementations; future `supabase` / `claude` backends register here |
 | `src/hooks/`            | `usePeople`, `usePerson`, `useSettings`, `useNudges`, `useIntros` — a zustand cache that re-renders on any write     |
 | `src/components/`       | Small UI pieces; `src/app/` holds one file per screen                                                                |
