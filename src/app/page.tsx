@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, QrCode, Search } from "lucide-react";
+import { Bell, QrCode, Search, Settings } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Chip } from "@/components/Chip";
 import { NoPeopleYet, NoResults } from "@/components/EmptyState";
+import { MockBadge } from "@/components/MockBadge";
 import { PersonRow } from "@/components/PersonRow";
+import { SettingsSheet } from "@/components/SettingsSheet";
 import {
   HeadsUpCard,
   PlanSomethingCard,
@@ -16,6 +18,9 @@ import { DEMO_MET_OFFSET } from "@/config";
 import { buildChips, filterPeople, sortByMetAt, type ChipId } from "@/domain/peopleFilters";
 import { useNotifications, usePeople, useRecap, useReminders } from "@/hooks";
 
+const iconButton =
+  "flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted";
+
 export default function PeoplePage() {
   const { people, due, loaded, now } = usePeople();
   const { reminders, dismiss } = useReminders();
@@ -23,6 +28,7 @@ export default function PeoplePage() {
   const recap = useRecap();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState<ChipId>("all");
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const chips = useMemo(() => buildChips(people), [people]);
   const visible = useMemo(
@@ -33,15 +39,19 @@ export default function PeoplePage() {
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-6">
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-2">
         <h1 className="text-4xl">People</h1>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
-          <span className="text-base text-muted">{people.length + DEMO_MET_OFFSET} met</span>
+          {people.length > 0 && (
+            <span className="whitespace-nowrap text-sm text-muted">
+              {people.length + DEMO_MET_OFFSET} met <MockBadge compact what="the count is padded" />
+            </span>
+          )}
           <Link
             href="/notifications"
             aria-label={alerts > 0 ? `${alerts} notifications` : "Notifications"}
-            className="relative flex size-11 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted"
+            className={`relative ${iconButton}`}
           >
             <Bell aria-hidden className="size-5" />
             {alerts > 0 && (
@@ -53,15 +63,15 @@ export default function PeoplePage() {
               </span>
             )}
           </Link>
-          <Link
-            href="/add-me"
-            aria-label="Show my QR code so someone can add themselves"
-            className="flex size-11 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted"
-          >
+          <Link href="/add-me" aria-label="Show my QR code so someone can add themselves" className={iconButton}>
             <QrCode aria-hidden className="size-5" />
           </Link>
+          <button type="button" aria-label="Settings and demo menu" onClick={() => setSettingsOpen(true)} className={iconButton}>
+            <Settings aria-hidden className="size-5" />
+          </button>
         </div>
       </header>
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       {loaded && people.length === 0 ? (
         <NoPeopleYet />

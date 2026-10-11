@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PHONE_HEIGHT, PHONE_WIDTH } from "@/config";
+import { Overlays } from "./Overlays";
 import { Toasts } from "./Toast";
 
 /**
@@ -16,6 +17,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
         data-phone-frame
       >
         {children}
+        <Overlays />
         <Toasts />
       </div>
     </div>

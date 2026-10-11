@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { formatMetAt } from "@/domain/mixer";
 import { CADENCE_OPTIONS, cadenceOption } from "@/domain/profile";
 import type { ISODate, Person, Place } from "@/domain/types";
+import { MockBadge } from "../MockBadge";
 
 export interface CaptureValues {
   name: string;
@@ -101,7 +102,7 @@ export function CaptureForm({
       {autoFilled && (
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
           <Sparkles aria-hidden className="size-4 text-brand" />
-          Filled in for you · tap to edit
+          Filled in for you · tap to edit <MockBadge what="rule-based parsing stands in for AI" />
         </p>
       )}
 

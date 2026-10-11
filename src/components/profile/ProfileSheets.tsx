@@ -1,11 +1,12 @@
 "use client";
 
-import { CalendarPlus, Check, CircleDashed, Pencil, RefreshCw, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { CalendarPlus, Check, CircleDashed, Lock, Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { addDays, formatLongDate } from "@/domain/dates";
 import { CADENCE_OPTIONS } from "@/domain/profile";
 import type { Patch, Person } from "@/domain/types";
-import { BottomSheet, inputClass, primaryButton, secondaryButton } from "../BottomSheet";
+import { BottomSheet, dangerButton, inputClass, primaryButton, secondaryButton } from "../BottomSheet";
 
 export type SheetKind = "note" | "more" | "edit" | "cadence" | "event" | "loop" | "delete" | null;
 
@@ -91,39 +92,49 @@ export function OpenLoopSheet({
   );
 }
 
+const moreRow = "flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-base font-medium hover:bg-background";
+
 export function MoreSheet({
   open,
   onClose,
   onPick,
+  privacyHref,
 }: {
   open: boolean;
   onClose: () => void;
   onPick: (kind: Exclude<SheetKind, null | "note" | "more">) => void;
+  /** The Privacy screen, with a way back to this profile. */
+  privacyHref: string;
 }) {
   const items = [
     { kind: "edit" as const, icon: Pencil, label: "Edit person" },
     { kind: "cadence" as const, icon: RefreshCw, label: "Set reminder cadence" },
     { kind: "event" as const, icon: CalendarPlus, label: "Add a life event" },
     { kind: "loop" as const, icon: CircleDashed, label: "Add an open loop" },
-    { kind: "delete" as const, icon: Trash2, label: "Delete person", danger: true },
   ];
   return (
     <BottomSheet open={open} title="More" onClose={onClose}>
       <ul className="-mx-2">
-        {items.map(({ kind, icon: Icon, label, danger }) => (
+        {items.map(({ kind, icon: Icon, label }) => (
           <li key={kind}>
-            <button
-              type="button"
-              onClick={() => onPick(kind)}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-base font-medium hover:bg-background ${
-                danger ? "text-[#B42318]" : "text-ink"
-              }`}
-            >
+            <button type="button" onClick={() => onPick(kind)} className={`${moreRow} text-ink`}>
               <Icon aria-hidden className="size-5" />
               {label}
             </button>
           </li>
         ))}
+        <li>
+          <Link href={privacyHref} onClick={onClose} className={`${moreRow} text-ink`}>
+            <Lock aria-hidden className="size-5" />
+            Privacy
+          </Link>
+        </li>
+        <li>
+          <button type="button" onClick={() => onPick("delete")} className={`${moreRow} text-[#B42318]`}>
+            <Trash2 aria-hidden className="size-5" />
+            Delete person
+          </button>
+        </li>
       </ul>
     </BottomSheet>
   );
@@ -296,7 +307,7 @@ export function DeleteSheet({
             setBusy(true);
             await onConfirm();
           }}
-          className={`${primaryButton} bg-[#B42318]`}
+          className={dangerButton}
         >
           Delete person
         </button>

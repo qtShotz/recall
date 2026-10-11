@@ -22,6 +22,7 @@ const settings: Settings = {
   faceLock: false,
   recapMode: "before-events",
   dismissedIntroPairs: [],
+  showMockBadges: false,
 };
 
 describe("due-date logic", () => {

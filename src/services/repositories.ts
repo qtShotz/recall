@@ -82,4 +82,6 @@ export interface Seedable {
   seed(): Promise<void>;
   /** Wipe everything and reload demo data. */
   reset(): Promise<void>;
+  /** Wipe everything and leave the notebook empty (it stays empty on reload). */
+  clear(): Promise<void>;
 }

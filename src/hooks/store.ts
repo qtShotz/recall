@@ -31,6 +31,13 @@ interface DataState {
   settings: Settings;
   reminders: AppReminder[];
   mixer?: MixerSession;
+  /**
+   * MOCK: Face lock. True on open when settings.faceLock is set; the lock
+   * screen's Unlock button stands in for Face ID. Session only.
+   */
+  locked: boolean;
+  /** The first-run welcome is showing (first open, or replayed from the demo menu). */
+  welcomeOpen: boolean;
   refresh: () => Promise<void>;
 }
 
@@ -43,6 +50,8 @@ export const useDataStore = create<DataState>((set) => ({
   settings: DEFAULT_SETTINGS,
   reminders: [],
   mixer: undefined,
+  locked: false,
+  welcomeOpen: false,
   refresh: async () => {
     const [people, intros, gatherings, settings, reminders, mixer] = await Promise.all([
       services.people.list(),
@@ -74,6 +83,10 @@ export function ensureStarted() {
   const { refresh } = useDataStore.getState();
   void (async () => {
     await services.demo?.seed();
+    // Decided once per open, not on every refresh, and before any content
+    // renders so a locked notebook never flashes.
+    const settings = await services.settings.get();
+    useDataStore.setState({ locked: settings.faceLock, welcomeOpen: !settings.welcomeSeenAt });
     await refresh();
   })();
   services.changes.subscribe(() => void refresh());

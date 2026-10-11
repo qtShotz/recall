@@ -8,6 +8,7 @@ import { toast } from "@/components/Toast";
 import { DEFAULT_PROMPT, GROUP_SIZES, buildGuestList, circlesMixed, inviteMessage, type Guest } from "@/domain/gather";
 import { usePeople } from "@/hooks";
 import { ME, services } from "@/services";
+import { MockBadge } from "@/components/MockBadge";
 
 export default function GatherPage() {
   const { people, now, loaded } = usePeople();
@@ -80,7 +81,7 @@ export default function GatherPage() {
         <section className="rounded-card bg-brand p-5 text-white">
           <p className="flex items-center gap-2 font-heading text-xl font-bold">
             <Check aria-hidden className="size-6" />
-            Invites ready
+            Invites ready <MockBadge what="nothing is sent; you get a message to paste" className="text-ink" />
           </p>
           <p className="mt-1 text-base text-[#E3F6F1]">
             {sent.count} {sent.count === 1 ? "person" : "people"} for &ldquo;{sent.prompt}&rdquo;. Paste this into your group chat.

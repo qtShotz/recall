@@ -13,13 +13,15 @@
  *     ai            = new ClaudeAiService(apiKey)                     // src/services/claude/
  *     notifications = new PushNotificationService(store.people)
  *     share         = new HostedShareService(store.people)
+ *     backup        = new BrowserBackupService({ me, ...store })        // repository-agnostic
  *     ...
  *
  * Each implementation must satisfy the interfaces in repositories.ts,
- * location.ts, voice.ts, ai.ts, notifications.ts and share.ts.
+ * location.ts, voice.ts, ai.ts, notifications.ts, share.ts and backup.ts.
  */
 
 import { MockAiService, type AiService } from "./ai";
+import { BrowserBackupService, type BackupService } from "./backup";
 import { LocalStore } from "./local/repositories";
 import { BrowserLocationService, type LocationService } from "./location";
 import { BrowserMessagingService, type MessagingService } from "./messaging";
@@ -58,6 +60,7 @@ export interface Services {
   notifications: NotificationService;
   share: ShareService;
   messaging: MessagingService;
+  backup: BackupService;
 }
 
 function resolveMode(): DataMode {
@@ -89,6 +92,7 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         notifications: new InAppNotificationService(store.people, store.reminders),
         share: new LocalShareService(store.people, location),
         messaging: new BrowserMessagingService(),
+        backup: new BrowserBackupService({ me: ME, ...store }),
       };
     }
   }
@@ -99,6 +103,7 @@ export const services: Services = createServices();
 
 export { ME };
 export type * from "./ai";
+export type * from "./backup";
 export type * from "./location";
 export type * from "./messaging";
 export type * from "./notifications";

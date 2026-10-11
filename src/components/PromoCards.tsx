@@ -3,6 +3,7 @@ import { Bell, ChevronRight, Clock, Plus, X } from "lucide-react";
 import type { AppReminder, Person } from "@/domain/types";
 import { firstName, joinNames } from "@/domain/peopleFilters";
 import { Avatar } from "./Avatar";
+import { MockBadge } from "./MockBadge";
 
 const chevron = <ChevronRight aria-hidden className="size-5 shrink-0 opacity-70" />;
 
@@ -75,7 +76,7 @@ export function HeadsUpCard({
       <Avatar name={person.name} size="lg" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-bold uppercase tracking-wider text-[#5ED1BE]">
-          Heads up · in {event.minutesAway} min
+          Heads up · in {event.minutesAway} min <MockBadge what="a fixed demo calendar event" />
         </span>
         <span className="block font-heading text-lg font-bold leading-tight">
           {firstName(person.name)} is likely at {event.title.toLowerCase()}

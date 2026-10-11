@@ -91,10 +91,28 @@ export interface Settings {
   /** 24h "HH:MM" local times. */
   quietHours: { start: string; end: string };
   quietHoursEnabled: boolean;
+  /** MOCK: no biometrics; the app shows a lock screen on reopen instead. */
   faceLock: boolean;
   recapMode: RecapMode;
   /** Suggested-intro pairs the user said "Not now" to, as sorted "idA|idB" keys. */
   dismissedIntroPairs: string[];
+  /** Demo: label simulated features in the UI. */
+  showMockBadges: boolean;
+  /** Set once the first-run welcome has been seen or skipped. */
+  welcomeSeenAt?: ISODate;
+}
+
+/** Everything the owner can export; see services/backup.ts. */
+export interface Backup {
+  app: string;
+  version: 1;
+  exportedAt: ISODate;
+  me: Me;
+  people: Person[];
+  intros: Intro[];
+  gatherings: Gathering[];
+  settings: Settings;
+  reminders: AppReminder[];
 }
 
 export type NudgeKind = "podcast" | "activity" | "life-event" | "generic";

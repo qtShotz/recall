@@ -111,14 +111,25 @@ export class LocalStore implements ChangeSource, Seedable {
   async reset() {
     const now = this.now();
     this.doc = {
+      ...emptyDocument(),
       seeded: true,
       people: seedPeople(now),
       intros: seedIntros(now),
       gatherings: seedGatherings(now),
-      settings: { ...DEFAULT_SETTINGS },
-      reminders: [],
+      settings: this.freshSettings(),
     };
     this.commit();
+  }
+
+  async clear() {
+    this.doc = { ...emptyDocument(), seeded: true, settings: this.freshSettings() };
+    this.commit();
+  }
+
+  /** Defaults, keeping the demo preferences that aren't "data". */
+  private freshSettings(): Settings {
+    const { showMockBadges, welcomeSeenAt } = this.doc.settings;
+    return { ...DEFAULT_SETTINGS, showMockBadges, welcomeSeenAt };
   }
 
   // --- repositories ------------------------------------------------------
