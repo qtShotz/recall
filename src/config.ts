@@ -10,15 +10,19 @@ export const APP_TAGLINE = "A private notebook for the people you meet.";
 export const DEMO_MET_OFFSET = 41;
 
 /** Routes that take over the whole screen: no bottom tab bar. */
-export const FULL_SCREEN_ROUTES = [
-  "/capture",
-  "/nudge",
-  "/privacy",
-  "/add-me",
-  "/mixer",
-  "/gather",
-  "/intro",
-] as const;
+export const FULL_SCREEN_ROUTES: RegExp[] = [
+  /^\/capture/,
+  /\/nudge(\/|$)/, // /people/[id]/nudge
+  /^\/privacy/,
+  /^\/add-me/,
+  /^\/mixer/,
+  /^\/gather/,
+  /^\/intro/,
+];
+
+export function isFullScreenRoute(pathname: string): boolean {
+  return FULL_SCREEN_ROUTES.some((re) => re.test(pathname));
+}
 
 /** Phone viewport the UI is designed for (and framed to on desktop). */
 export const PHONE_WIDTH = 390;
