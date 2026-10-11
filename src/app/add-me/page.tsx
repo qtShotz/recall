@@ -5,10 +5,31 @@ import { ChevronLeft, ChevronRight, Copy, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "@/components/Toast";
-import { daysSince, relativePast } from "@/domain/dates";
+import { relativePast } from "@/domain/dates";
 import { displayLink, sharedSummary } from "@/domain/selfAdd";
 import { usePeople } from "@/hooks";
 import { ME, services } from "@/services";
+
+/** One self-added person: name · what they shared → their profile. */
+function Row({ id, name, detail }: { id: string; name: string; detail: string }) {
+  return (
+    <li>
+      <Link
+        href={`/people/${id}`}
+        className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-card px-4 py-3 hover:border-muted"
+      >
+        <span className="min-w-0 flex-1 text-base">
+          <span className="font-heading font-bold">{name}</span>
+          <span className="text-ink"> · {detail}</span>
+        </span>
+        <span className="inline-flex items-center gap-0.5 font-bold text-brand">
+          View
+          <ChevronRight aria-hidden className="size-4" />
+        </span>
+      </Link>
+    </li>
+  );
+}
 
 export default function AddMePage() {
   const { people, now, loaded } = usePeople();
@@ -31,8 +52,10 @@ export default function AddMePage() {
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
     [people],
   );
-  const today = selfAdded.filter((p) => daysSince(p.createdAt, now) < 1);
-  const earlier = selfAdded.filter((p) => daysSince(p.createdAt, now) >= 1).slice(0, 3);
+  // Calendar day, not a rounded 24h window: 13 hours ago is still "today".
+  const isToday = (iso: string) => new Date(iso).toDateString() === now.toDateString();
+  const today = selfAdded.filter((p) => isToday(p.createdAt));
+  const earlier = selfAdded.filter((p) => !isToday(p.createdAt)).slice(0, 3);
 
   const copy = async () => {
     if (!link) return;
@@ -47,27 +70,6 @@ export default function AddMePage() {
     });
     toast(r === "shared" ? "Shared" : r === "copied" ? "No share sheet here — link copied" : "Couldn't share");
   };
-
-  const Row = ({ id, name, detail, right }: { id: string; name: string; detail: string; right: React.ReactNode }) => (
-    <li>
-      <Link
-        href={`/people/${id}`}
-        className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-card px-4 py-3 hover:border-muted"
-      >
-        <span className="min-w-0 flex-1 text-base">
-          <span className="font-heading font-bold">{name}</span>
-          <span className="text-ink"> · {detail}</span>
-        </span>
-        {right}
-      </Link>
-    </li>
-  );
-  const view = (
-    <span className="inline-flex items-center gap-0.5 font-bold text-brand">
-      View
-      <ChevronRight aria-hidden className="size-4" />
-    </span>
-  );
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
@@ -147,7 +149,7 @@ export default function AddMePage() {
         ) : (
           <ul className="flex flex-col gap-2">
             {today.map((p) => (
-              <Row key={p.id} id={p.id} name={p.name} detail={sharedSummary(p)} right={view} />
+              <Row key={p.id} id={p.id} name={p.name} detail={sharedSummary(p)} />
             ))}
           </ul>
         )}
@@ -161,7 +163,6 @@ export default function AddMePage() {
                   id={p.id}
                   name={p.name}
                   detail={`${sharedSummary(p)} · ${relativePast(p.createdAt, now)}`}
-                  right={view}
                 />
               ))}
             </ul>

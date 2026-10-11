@@ -4,7 +4,6 @@ import { useParams } from "next/navigation";
 import { Check } from "lucide-react";
 import { Suspense, useState } from "react";
 import { SelfAddForm, emptyValues, toPayload, type SelfAddValues } from "@/components/addme/SelfAddForm";
-import { toast } from "@/components/Toast";
 import { firstName } from "@/domain/peopleFilters";
 import type { Person } from "@/domain/types";
 import { ME, services } from "@/services";
@@ -148,9 +147,6 @@ function PublicScreen() {
         <button
           type="submit"
           disabled={!values.name.trim() || busy}
-          onClick={() => {
-            if (!values.name.trim()) toast("Your name is the one thing we need");
-          }}
           className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
         >
           {editingId ? "Save changes" : `Share with ${firstName(host.name)}`}
