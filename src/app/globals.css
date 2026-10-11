@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Design tokens — see CLAUDE.md "Visual style". Use these via Tailwind
+   utilities (bg-brand, text-muted, border-line, …) rather than raw hex. */
+@theme {
+  --color-ink: #111827;
+  --color-muted: #5b6475;
+  --color-background: #f4f6fa;
+  --color-card: #ffffff;
+  --color-line: #e3e7ef;
+
+  --color-brand: #0b7a6b;
+  --color-brand-tint: #ddf3ef;
+  --color-brand-dark: #064e44;
+
+  --color-amber: #f4b740;
+  --color-amber-tint: #fff4da;
+  --color-amber-text: #7a5200;
+
+  /* Avatar pastels (bg / text), picked by hashing the person's name. */
+  --color-avatar-1: #c9e4f7;
+  --color-avatar-1-text: #0b3b5e;
+  --color-avatar-2: #f7d6d6;
+  --color-avatar-2-text: #5e1b1b;
+  --color-avatar-3: #e2d9f5;
+  --color-avatar-3-text: #2f1b5e;
+  --color-avatar-4: #d6f0d9;
+  --color-avatar-4-text: #14461b;
+  --color-avatar-5: #fbe5c8;
+  --color-avatar-5-text: #5e3a0b;
+
+  /* Desktop backdrop behind the phone frame. */
+  --color-desk: #e9ecf2;
+
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus everywhere; the inner shadow keeps the ring readable on teal. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
