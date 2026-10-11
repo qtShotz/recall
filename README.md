@@ -33,7 +33,8 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | `/mixer`       | Mixer mode: event session, live timer, quick "Name, one thing" queue (full screen) |
 | `/mixer/review` | Walks the mixer queue one person at a time and saves each (full screen) |
 | `/timeline`    | Week / Month / Semester timeline grouped by day and place; `?place=` pre-filters (linked from the map) |
-| `/network`     | Network — placeholder                                                    |
+| `/network`     | d3-force SVG graph: You in the centre, people coloured by cluster, met/connected edges, dashed "never met" suggestions, possible-intro card |
+| `/intro/[a]/[b]` | Double opt-in intro: why, how it works, editable message, Send to both, status pills, connected / passed states; demo-only "Simulate replies" (full screen) |
 | `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
 | `/people/[id]/nudge` | Reach out: suggested messages (or give-first help for an upcoming life event), Send in Messages / Snooze / Done (full screen) |
 | `/notifications` | Bell list: due reach-outs, upcoming and recent life events, general reminders |
