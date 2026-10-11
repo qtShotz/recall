@@ -30,7 +30,8 @@ export default defineConfig({
   },
   projects: [
     { name: "smoke", testMatch: /smoke\.spec\.ts/ },
-    { name: "screenshots", testMatch: /screenshots\.spec\.ts/ },
+    // No cold-open splash in the screenshots: reduced motion zeroes it.
+    { name: "screenshots", testMatch: /screenshots\.spec\.ts/, use: { contextOptions: { reducedMotion: "reduce" } } },
   ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,

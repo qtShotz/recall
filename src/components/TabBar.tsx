@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Plus, Share2, User } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, CSSProperties, SVGProps } from "react";
 import { isFullScreenRoute } from "@/config";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -45,14 +45,15 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
+      style={{ "--i": 8 } as CSSProperties}
+      className="reveal sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
     >
       <TabLink {...people} active={isActive(people.href)} />
       <TabLink {...map} active={isActive(map.href)} />
       <Link
         href="/capture"
         aria-label="Capture someone you just met"
-        className="-mt-7 mx-1 flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_20px_-6px_rgba(11,122,107,0.6)] hover:bg-brand-dark"
+        className="reveal-spring -mt-7 mx-1 flex size-14 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_20px_-6px_rgba(11,122,107,0.6)] hover:bg-brand-dark"
       >
         <Plus aria-hidden className="size-7" strokeWidth={2.5} />
       </Link>
