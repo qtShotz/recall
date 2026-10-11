@@ -25,9 +25,20 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 
 ## Routes
 
-| Route | Screen                                 |
-| ----- | -------------------------------------- |
-| `/`   | Placeholder home (People screen later) |
+| Route          | Screen                                                                   |
+| -------------- | ------------------------------------------------------------------------ |
+| `/`            | People (home): search, chips, reach-out banner, heads-up, recently met   |
+| `/map`         | Map — placeholder                                                        |
+| `/capture`     | Capture someone (full screen, no tab bar) — placeholder                  |
+| `/timeline`    | Timeline — placeholder                                                   |
+| `/network`     | Network — placeholder                                                    |
+| `/person/[id]` | Person profile — placeholder                                             |
+| `/nudge/[id]`  | Reach out to one person (full screen) — placeholder                      |
+| `/recap`       | Pre-meeting recap — placeholder                                          |
+| `/gather`      | Plan something (full screen) — placeholder                               |
+| `/add-me`      | QR / add-me link (full screen) — placeholder                             |
+
+The bottom tab bar is hidden on full-screen flows; the list is `FULL_SCREEN_ROUTES` in `src/config.ts`. Placeholders render a "Coming next" page so nothing is a dead click.
 
 ## Configuration
 
