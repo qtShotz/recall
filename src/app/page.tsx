@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { QrCode, Search } from "lucide-react";
+import { Bell, QrCode, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Chip } from "@/components/Chip";
 import { NoPeopleYet, NoResults } from "@/components/EmptyState";
@@ -14,11 +14,12 @@ import {
 } from "@/components/PromoCards";
 import { DEMO_MET_OFFSET } from "@/config";
 import { buildChips, filterPeople, sortByMetAt, type ChipId } from "@/domain/peopleFilters";
-import { usePeople, useReminders } from "@/hooks";
+import { useNotifications, usePeople, useReminders } from "@/hooks";
 
 export default function PeoplePage() {
   const { people, due, loaded, now } = usePeople();
   const { reminders, dismiss } = useReminders();
+  const { count: alerts } = useNotifications();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState<ChipId>("all");
 
@@ -36,6 +37,21 @@ export default function PeoplePage() {
         <div className="flex items-center gap-3">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
           <span className="text-base text-muted">{people.length + DEMO_MET_OFFSET} met</span>
+          <Link
+            href="/notifications"
+            aria-label={alerts > 0 ? `${alerts} notifications` : "Notifications"}
+            className="relative flex size-11 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted"
+          >
+            <Bell aria-hidden className="size-5" />
+            {alerts > 0 && (
+              <span
+                aria-hidden
+                className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1 text-[11px] font-bold text-amber-text"
+              >
+                {alerts}
+              </span>
+            )}
+          </Link>
           <Link
             href="/add-me"
             aria-label="Show my QR code so someone can add themselves"
