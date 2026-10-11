@@ -29,6 +29,14 @@ export interface LifeEvent {
   date: ISODate;
 }
 
+/** Something you promised or meant to follow up on with this person. */
+export interface OpenLoop {
+  id: string;
+  text: string;
+  createdAt: ISODate;
+  doneAt?: ISODate;
+}
+
 export interface Person {
   id: string;
   name: string;
@@ -48,6 +56,7 @@ export interface Person {
   cadenceDays: number;
   nextReachOutAt: ISODate;
   lifeEvents?: LifeEvent[];
+  openLoops?: OpenLoop[];
   createdAt: ISODate;
 }
 

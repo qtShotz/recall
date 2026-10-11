@@ -73,6 +73,9 @@ export function seedPeople(now: Date = new Date()): Person[] {
           date: daysAgo(10, now),
         },
       ],
+      openLoops: [
+        { id: "ol_jake_1", text: "You said you'd send him the robotics club link.", createdAt: daysAgo(13, now) },
+      ],
       createdAt: daysAgo(14, now),
     },
     {
