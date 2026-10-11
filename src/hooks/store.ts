@@ -12,6 +12,12 @@ import { DEFAULT_SETTINGS } from "@/services/seed";
  */
 interface DataState {
   loaded: boolean;
+  /**
+   * "Now" as seen by the screens. Set on the client in refresh(); the epoch
+   * placeholder keeps the server prerender deterministic (Next.js forbids
+   * `new Date()` during prerender of client components).
+   */
+  now: Date;
   people: Person[];
   intros: Intro[];
   gatherings: Gathering[];
@@ -21,6 +27,7 @@ interface DataState {
 
 export const useDataStore = create<DataState>((set) => ({
   loaded: false,
+  now: new Date(0),
   people: [],
   intros: [],
   gatherings: [],
@@ -32,7 +39,7 @@ export const useDataStore = create<DataState>((set) => ({
       services.gatherings.list(),
       services.settings.get(),
     ]);
-    set({ loaded: true, people, intros, gatherings, settings });
+    set({ loaded: true, now: new Date(), people, intros, gatherings, settings });
   },
 }));
 

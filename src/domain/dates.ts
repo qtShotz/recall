@@ -56,6 +56,16 @@ export function sortByDue<T extends Pick<Person, "nextReachOutAt">>(people: T[])
   );
 }
 
+/** "Oct 4" style date for list rows. */
+export function formatShortDate(date: ISODate): string {
+  return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+/** "Thu" style weekday. */
+export function formatWeekday(date: ISODate): string {
+  return new Date(date).toLocaleDateString("en-US", { weekday: "short" });
+}
+
 /** Human-readable relative label: "Due today", "3 days overdue", "Due in 5 days". */
 export function dueLabel(person: Pick<Person, "nextReachOutAt">, now: Date = new Date()): string {
   const d = daysUntil(person.nextReachOutAt, now);
