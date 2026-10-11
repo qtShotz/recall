@@ -54,14 +54,25 @@ export function existingFollowUp(
   return reminders.find((r) => r.title === title);
 }
 
-/** Hero copy for the nudge screen. Pronouns unknown, so "they". */
+/**
+ * Something the person said they want to do, from private notes.
+ * "Wants to start a campus startups podcast." → { verbPhrase: "start a campus
+ * startups podcast", thing: "campus startups podcast" }.
+ */
+export function extractIntent(notes: string): { verbPhrase: string; thing: string } | undefined {
+  const m = notes.match(
+    /\bwants? to ((?:start|build|launch|make|run|open|join|learn)?\s*(?:a|an|the)?\s*([^.;,\n]+))/i,
+  );
+  if (!m) return undefined;
+  return { verbPhrase: m[1].trim(), thing: m[2].trim() };
+}
+
+/** Hero copy for the nudge screen. Pronouns unknown, so names and "they". */
 export function heroBlurb(person: Person): string {
   const first = firstName(person.name);
   const likes = person.interests.length ? `${first} is into ${joinNames(person.interests)}` : "";
-  const intent = person.notes.match(
-    /\bwants? to ((?:start|build|launch|make|run|open)?\s*(?:a|an|the)?\s*[^.;,\n]+)/i,
-  )?.[1];
-  const parts = [likes, intent ? `${likes ? "and " : `${first} `}wants to ${intent.trim()}` : ""]
+  const intent = extractIntent(person.notes);
+  const parts = [likes, intent ? `${likes ? "and " : `${first} `}wants to ${intent.verbPhrase}` : ""]
     .filter(Boolean)
     .join(" ");
   return parts ? `${parts}. Here are three ways to open.` : "Here are three ways to open.";
@@ -91,13 +102,12 @@ export function applyCadenceRules(
 }
 
 /** The sample message shown in Settings, built from the current rules. */
-export function previewNudge(person: Person | undefined, settings: Settings, now: Date): string {
+export function previewNudge(person: Person | undefined, settings: Settings): string {
   if (!person) return "Recall: It's been a while since you met someone new. Say hi to whoever's due.";
   const first = firstName(person.name);
   const gap = cadenceFor(person.closeness, settings);
   const weeks = Math.round(gap / 7);
   const since = gap < 14 ? `${gap} days` : weeks === 4 ? "a month" : `${weeks} weeks`;
-  void now;
   if (!settings.aiIdeasEnabled || person.interests.length === 0) {
     return `Recall: It's been ${since} since you met ${first}. Want to say hi this week?`;
   }

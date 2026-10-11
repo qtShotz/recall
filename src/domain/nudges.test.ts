@@ -66,10 +66,10 @@ describe("applyCadenceRules", () => {
 describe("previewNudge", () => {
   it("uses interests when ideas are on, and a plain line when off", () => {
     const jake = { ...byId("p_jake"), interests: ["boba"] };
-    expect(previewNudge(jake, DEFAULT_SETTINGS, now)).toBe(
+    expect(previewNudge(jake, DEFAULT_SETTINGS)).toBe(
       "Recall: It's been 3 weeks since you met Jake. Jake is into boba. Want to grab some this week?",
     );
-    expect(previewNudge(jake, { ...DEFAULT_SETTINGS, aiIdeasEnabled: false }, now)).toBe(
+    expect(previewNudge(jake, { ...DEFAULT_SETTINGS, aiIdeasEnabled: false })).toBe(
       "Recall: It's been 3 weeks since you met Jake. Want to say hi this week?",
     );
   });

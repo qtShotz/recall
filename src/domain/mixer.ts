@@ -5,12 +5,23 @@ export interface Utterance {
   fact: string;
 }
 
-const CAP_NAME = /^([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\b/;
+/** Up to three name-like words. Speech transcripts are often lowercase. */
+const NAME_WORDS = /^([A-Za-z][a-z'-]+(?:\s[A-Za-z][a-z'-]+){0,2})\b/;
+/** Words that start a description rather than a name. */
+const NOT_A_NAME =
+  /^(tall|short|the|a|an|some|that|this|guy|girl|someone|person|one|two|new|my|her|his|their)$/i;
+
+const titleCase = (s: string) =>
+  s
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 
 /**
  * Splits a mixer utterance like "Dana, drums in band" into a name and the
- * one fact. A leading Capitalized word (or two) before a comma, dash or
- * "who"/"she"/"he" is the name; anything else is just a fact with no name.
+ * one fact. The head before a comma, dash or "who"/"she"/"he" is the name
+ * when it is one to three plain words (case doesn't matter — the Web Speech
+ * API often returns lowercase); anything else is a fact with no name.
  */
 export function parseUtterance(text: string): Utterance {
   const t = text.trim().replace(/[.!?]+$/, "");
@@ -20,14 +31,17 @@ export function parseUtterance(text: string): Utterance {
   if (split) {
     const head = split[1].trim();
     const rest = split[2].trim();
-    const name = head.match(CAP_NAME);
-    if (name && name[1].length === head.length) return { name: name[1], fact: rest };
+    const name = head.match(NAME_WORDS);
+    if (name && name[1].length === head.length && !NOT_A_NAME.test(head.split(/\s+/)[0])) {
+      return { name: titleCase(name[1]), fact: rest };
+    }
     return { fact: t };
   }
 
-  // No separator: "Dana plays drums" → name Dana, fact "plays drums".
-  const lead = t.match(CAP_NAME);
-  if (lead && lead[1].length < t.length && !/^(tall|short|the|a|an|some)$/i.test(lead[1])) {
+  // No separator: "Dana plays drums" → name Dana, fact "plays drums". Only a
+  // Capitalized lead word counts here; lowercase would swallow any sentence.
+  const lead = t.match(/^([A-Z][a-z'-]+(?:\s[A-Z][a-z'-]+)?)\b/);
+  if (lead && lead[1].length < t.length && !NOT_A_NAME.test(lead[1].split(/\s+/)[0])) {
     return { name: lead[1], fact: t.slice(lead[1].length).trim() };
   }
   return { fact: t };

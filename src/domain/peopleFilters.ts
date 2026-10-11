@@ -1,4 +1,5 @@
-import { daysSince, daysUntil, formatWeekday, isDue } from "./dates";
+import { daysSince, daysUntil, isDue } from "./dates";
+import { eventPhrase } from "./nudges";
 import type { Person } from "./types";
 
 export type ChipId = "all" | "this-week" | `interest:${string}` | `place:${string}`;
@@ -79,12 +80,7 @@ export function rowStatus(person: Person, now: Date = new Date()): RowStatus {
     .map((e) => ({ e, d: daysUntil(e.date, now) }))
     .filter(({ d }) => d >= 0 && d <= 7)
     .sort((a, b) => a.d - b.d)[0];
-  if (upcoming) {
-    const keyword =
-      upcoming.e.text.match(/\b(interview|birthday|exam|game|show|trip|move|recital)\b/i)?.[1] ??
-      "event";
-    return { kind: "event", label: `${keyword.toLowerCase()} ${formatWeekday(upcoming.e.date)}` };
-  }
+  if (upcoming) return { kind: "event", label: eventPhrase(upcoming.e) };
   return { kind: "in", days: Math.max(0, daysUntil(person.nextReachOutAt, now)) };
 }
 

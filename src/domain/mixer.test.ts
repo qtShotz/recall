@@ -10,6 +10,17 @@ describe("parseUtterance", () => {
     });
   });
 
+  it("accepts lowercase speech transcripts and three-word names", () => {
+    expect(parseUtterance("dana, drums in band")).toEqual({ name: "Dana", fact: "drums in band" });
+    expect(parseUtterance("Dana Kim Lee, drums in band")).toEqual({
+      name: "Dana Kim Lee",
+      fact: "drums in band",
+    });
+    expect(parseUtterance("the guy in red, drone team")).toEqual({
+      fact: "the guy in red, drone team",
+    });
+  });
+
   it("handles a name without a comma", () => {
     expect(parseUtterance("Dana plays drums")).toEqual({ name: "Dana", fact: "plays drums" });
     expect(parseUtterance("Priya who runs film club")).toEqual({
