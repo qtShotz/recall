@@ -9,6 +9,7 @@ import { BottomSheet, dangerButton, inputClass, secondaryButton } from "@/compon
 import { MockBadge } from "@/components/MockBadge";
 import { DeleteSheet } from "@/components/profile/ProfileSheets";
 import { Switch } from "@/components/Switch";
+import { Skeleton } from "@/components/Skeleton";
 import { toast } from "@/components/Toast";
 import { APP_NAME } from "@/config";
 import { firstName } from "@/domain/peopleFilters";
@@ -44,7 +45,7 @@ function PrivacyScreen() {
   const fromExists = !fromPersonId || people.some((p) => p.id === fromPersonId);
   const back = from && from.startsWith("/") && !from.startsWith("//") && fromExists ? from : "/";
 
-  if (!loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!loaded) return <Skeleton kind="page" />;
 
   const setFaceLock = async (next: boolean) => {
     await update({ faceLock: next });

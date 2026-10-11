@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Pencil, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Skeleton } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
 import { MicButton } from "@/components/MicButton";
 import { formatElapsed } from "@/domain/mixer";
@@ -42,7 +43,7 @@ export default function MixerPage() {
   }, [needsSession, start]);
 
   const session = m.session;
-  if (!session) return <main className="flex-1" aria-busy="true" />;
+  if (!session) return <Skeleton kind="page" />;
 
   const elapsed = clock ? formatElapsed(clock - new Date(session.startedAt).getTime()) : "0m";
   const captured = session.queue.length + session.savedCount;

@@ -6,6 +6,7 @@ import { useEffect, useMemo } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { initials, paletteIndex } from "@/components/Avatar";
 import type { PlacePin } from "@/domain/places";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const AVATAR_COLORS = [
   ["#C9E4F7", "#0B3B5E"],
@@ -28,20 +29,28 @@ function pinIcon(pin: PlacePin, selected: boolean) {
     "border:4px solid #fff;box-shadow:0 6px 16px -4px rgba(17,24,39,.35)",
     selected ? "outline:3px solid #0B7A6B;outline-offset:2px" : "",
   ].join(";");
+  const names = pin.people.map((p) => p.name).join(", ");
   return L.divIcon({
     className: "recall-pin",
     iconSize: [size + 8, size + 8],
     iconAnchor: [(size + 8) / 2, (size + 8) / 2],
-    html: `<div style="${style}">${label}</div>`,
+    // Leaflet gives the marker element role="button" and the title below;
+    // the inner label tells screen readers who is at the pin.
+    html: `<div role="img" aria-label="${escapeHtml(`${pin.label}: ${names}`)}" style="${style}">${label}</div>`,
   });
 }
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Moves the map whenever `center` changes (locate-me, place selection). */
 function Recenter({ center, zoom }: { center: [number, number]; zoom?: number }) {
   const map = useMap();
+  const reduceMotion = useReducedMotion();
   useEffect(() => {
-    map.flyTo(center, zoom ?? map.getZoom(), { duration: 0.6 });
-  }, [map, center, zoom]);
+    if (reduceMotion) map.setView(center, zoom ?? map.getZoom(), { animate: false });
+    else map.flyTo(center, zoom ?? map.getZoom(), { duration: 0.6 });
+  }, [map, center, zoom, reduceMotion]);
   return null;
 }
 

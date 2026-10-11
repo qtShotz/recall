@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { Suspense, useState } from "react";
+import { Skeleton } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
 import { Switch } from "@/components/Switch";
 import { MessageOption } from "@/components/nudge/MessageOption";
@@ -47,7 +48,7 @@ function NudgeScreen() {
   // Options arrive async; clamp the selection instead of syncing it in an effect.
   const selected = chosen < options.length ? chosen : 0;
 
-  if (!p.loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!p.loaded) return <Skeleton kind="page" />;
   if (!p.person) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">

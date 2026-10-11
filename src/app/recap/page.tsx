@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Avatar } from "@/components/Avatar";
 import { AvatarStack } from "@/components/AvatarStack";
 import { BottomSheet } from "@/components/BottomSheet";
+import { Skeleton } from "@/components/Skeleton";
 import { toast } from "@/components/Toast";
 import { firstName, joinNames } from "@/domain/peopleFilters";
 import { RECAP_MODES, easyOpeners, recapBullets, recapSubtitle } from "@/domain/recap";
@@ -21,7 +22,7 @@ export default function RecapPage() {
   const [index, setIndex] = useState(0);
   const [modeSheet, setModeSheet] = useState(false);
 
-  if (!loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!loaded) return <Skeleton kind="page" />;
 
   // Clamp: the list can shrink (mode change, deletion) after the index was set.
   const at = Math.min(index, Math.max(0, candidates.length - 1));

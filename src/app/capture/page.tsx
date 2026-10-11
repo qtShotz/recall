@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Skeleton } from "@/components/Skeleton";
 import { MicButton } from "@/components/MicButton";
 import { CaptureForm, type CaptureValues } from "@/components/capture/CaptureForm";
 import { toast } from "@/components/Toast";
@@ -19,7 +20,7 @@ const EXAMPLE =
 export default function CapturePage() {
   const { people, now, loaded } = usePeople();
   const { settings } = useSettings();
-  if (!loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!loaded) return <Skeleton kind="page" />;
   return <CaptureScreen people={people} now={now} settings={settings} />;
 }
 

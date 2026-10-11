@@ -25,8 +25,19 @@ import {
   OpenLoopSheet,
   type SheetKind,
 } from "@/components/profile/ProfileSheets";
+import { Skeleton } from "@/components/Skeleton";
+import { toast } from "@/components/Toast";
 import { relativePast } from "@/domain/dates";
 import { useNudges, usePerson } from "@/hooks";
+
+/** Wraps a save so it toasts once it lands. */
+const saved =
+  <A extends unknown[]>(message: string, fn: (...args: A) => Promise<unknown>) =>
+  async (...args: A) => {
+    const result = await fn(...args);
+    toast(message);
+    return result;
+  };
 
 /** useParams() must sit inside Suspense so Next can prerender the route shell. */
 export default function PersonPage() {
@@ -45,7 +56,7 @@ function PersonScreen() {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const close = () => setSheet(null);
 
-  if (!p.loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!p.loaded) return <Skeleton kind="profile" />;
 
   if (!p.person) {
     return (
@@ -62,6 +73,7 @@ function PersonScreen() {
   const person = p.person;
   const selfAdded = person.source === "self-added";
   const metLine = `${selfAdded ? "Added themselves" : "Met"} ${relativePast(person.metAt, p.now)} · ${person.place.label}`;
+  const firstName = person.name.split(" ")[0];
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
@@ -112,7 +124,7 @@ function PersonScreen() {
       </div>
 
       <NextReachOutCard person={person} opener={nudges[0]?.text} now={p.now} />
-      <OpenLoopsCard loops={person.openLoops ?? []} onClose={(id) => void p.closeOpenLoop(id)} />
+      <OpenLoopsCard loops={person.openLoops ?? []} onClose={(id) => void p.closeOpenLoop(id).then(() => toast("Loop closed"))} />
       {selfAdded && person.bio && <OwnWordsCard bio={person.bio} />}
       {selfAdded && person.links && <FindThemCard name={person.name} links={person.links} />}
       <HowYouMetCard person={person} introducedBy={p.introducedBy} />
@@ -120,7 +132,7 @@ function PersonScreen() {
       <NotesCard notes={person.notes} />
       <AlsoConnected connections={p.connected} />
 
-      <AddNoteSheet open={sheet === "note"} onClose={close} onSave={p.addNote} />
+      <AddNoteSheet open={sheet === "note"} onClose={close} onSave={saved("Note saved", p.addNote)} />
       <MoreSheet
         open={sheet === "more"}
         onClose={close}
@@ -128,19 +140,20 @@ function PersonScreen() {
         privacyHref={`/privacy?from=${encodeURIComponent(`/people/${person.id}`)}`}
       />
       {sheet === "edit" && (
-        <EditPersonSheet open person={person} onClose={close} onSave={p.update} />
+        <EditPersonSheet open person={person} onClose={close} onSave={saved("Saved", p.update)} />
       )}
       {sheet === "cadence" && (
-        <CadenceSheet open current={person.cadenceDays} onClose={close} onSave={p.setCadence} />
+        <CadenceSheet open current={person.cadenceDays} onClose={close} onSave={saved("Cadence updated", p.setCadence)} />
       )}
-      {sheet === "event" && <LifeEventSheet open onClose={close} onSave={p.addLifeEvent} />}
-      <OpenLoopSheet open={sheet === "loop"} onClose={close} onSave={p.addOpenLoop} />
+      {sheet === "event" && <LifeEventSheet open onClose={close} onSave={saved("Life event added", p.addLifeEvent)} />}
+      <OpenLoopSheet open={sheet === "loop"} onClose={close} onSave={saved("Open loop added", p.addOpenLoop)} />
       <DeleteSheet
         open={sheet === "delete"}
-        name={person.name.split(" ")[0]}
+        name={firstName}
         onClose={close}
         onConfirm={async () => {
           await p.remove();
+          toast(`${firstName} deleted`);
           router.push("/");
         }}
       />

@@ -1,7 +1,9 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select, [tabindex]:not([tabindex="-1"])';
 
 /**
  * A sheet that slides up inside the phone frame (the frame is
@@ -19,14 +21,39 @@ export function BottomSheet({
   children: ReactNode;
 }) {
   const titleId = useId();
+  const panel = useRef<HTMLDivElement>(null);
 
+  // Keyboard: Escape closes, Tab cycles inside the sheet, focus moves in on
+  // open and back to the opener on close.
   useEffect(() => {
     if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const el = panel.current;
+    const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
+    if (el && !el.contains(document.activeElement)) {
+      // Skip the close button so the first real control gets focus.
+      (focusables().find((f) => f.getAttribute("aria-label") !== "Close") ?? el).focus();
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !el) return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -41,10 +68,12 @@ export function BottomSheet({
         className="absolute inset-0 bg-ink/40"
       />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[85%] overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-[0_-10px_40px_-10px_rgba(17,24,39,0.3)]"
+        tabIndex={-1}
+        className="relative max-h-[85%] focus:outline-none overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-[0_-10px_40px_-10px_rgba(17,24,39,0.3)]"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden />
         <div className="mb-4 flex items-center justify-between">

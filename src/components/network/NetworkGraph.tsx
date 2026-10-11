@@ -37,6 +37,8 @@ export function NetworkGraph({
 }) {
   const { nodes, links } = useMemo(() => layout(graph), [graph]);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  // SVG groups can't show the CSS focus ring, so draw one.
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const drag = useRef<{ x: number; y: number; px: number; py: number; moved: boolean } | null>(null);
 
   const down = (e: PointerEvent<SVGSVGElement>) => {
@@ -114,6 +116,8 @@ export function NetworkGraph({
               aria-label={n.person ? n.person.name : "You"}
               aria-pressed={selected}
               className="cursor-pointer focus:outline-none"
+              onFocus={() => setFocusedId(n.id)}
+              onBlur={() => setFocusedId(null)}
               onPointerDown={(e) => e.stopPropagation()}
               onClick={() => onSelect(n.id === YOU_ID ? null : selected ? null : n.id)}
               onKeyDown={(e) => {
@@ -123,7 +127,9 @@ export function NetworkGraph({
                 }
               }}
             >
-              {selected && <circle r={r + 5} fill="none" stroke="#0B7A6B" strokeWidth={3} />}
+              {(selected || focusedId === n.id) && (
+                <circle r={r + 5} fill="none" stroke="#0B7A6B" strokeWidth={3} strokeDasharray={selected ? undefined : "4 4"} />
+              )}
               <circle r={r} fill={bg} stroke="#fff" strokeWidth={3} />
               <text
                 textAnchor="middle"

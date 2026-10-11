@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { Avatar } from "@/components/Avatar";
+import { toast } from "@/components/Toast";
 import { NetworkGraph } from "@/components/network/NetworkGraph";
 import { CLUSTERS, clusterOf } from "@/domain/graph";
 import { firstName } from "@/domain/peopleFilters";
@@ -92,7 +93,7 @@ export default function NetworkPage() {
             </Link>
             <button
               type="button"
-              onClick={() => void dismiss(top.a.id, top.b.id)}
+              onClick={() => void dismiss(top.a.id, top.b.id).then(() => toast("Hidden. You can suggest it from a profile later."))}
               className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
             >
               Not now
