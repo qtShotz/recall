@@ -9,6 +9,7 @@ import { relativePast } from "@/domain/dates";
 import { displayLink, sharedSummary } from "@/domain/selfAdd";
 import { usePeople } from "@/hooks";
 import { ME, services } from "@/services";
+import { MockBadge } from "@/components/MockBadge";
 
 /** One self-added person: name · what they shared → their profile. */
 function Row({ id, name, detail }: { id: string; name: string; detail: string }) {
@@ -102,6 +103,7 @@ export default function AddMePage() {
         <p className="font-heading text-2xl font-bold">{ME.name}</p>
         <div className="flex max-w-full items-center gap-2">
           <code className="truncate text-base text-muted">{link ? displayLink(link) : "…"}</code>
+          <MockBadge what="a local link; there is no hosted page" />
           <button
             type="button"
             onClick={copy}

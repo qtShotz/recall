@@ -12,6 +12,7 @@ import { firstName, joinNames } from "@/domain/peopleFilters";
 import { RECAP_MODES, easyOpeners, recapBullets, recapSubtitle } from "@/domain/recap";
 import { usePeople, useRecap } from "@/hooks";
 import { ME, services } from "@/services";
+import { MockBadge } from "@/components/MockBadge";
 
 export default function RecapPage() {
   const router = useRouter();
@@ -56,7 +57,7 @@ export default function RecapPage() {
           <section className="rounded-card bg-ink p-5 text-white">
             {/* MOCK: fixed demo calendar event. */}
             <p className="text-xs font-bold uppercase tracking-wider text-[#5ED1BE]">
-              {event.title} · {event.place} · in {event.minutesAway} min
+              {event.title} · {event.place} · in {event.minutesAway} min <MockBadge what="a fixed demo calendar event" />
             </p>
             <div className="mt-3 flex items-center gap-4">
               <Avatar name={current.person.name} size="lg" />

@@ -20,6 +20,7 @@ import { firstName } from "@/domain/peopleFilters";
 import type { NudgeSuggestion } from "@/domain/types";
 import { useGiveFirst, useNotifications, useNudges, usePerson, useReminders } from "@/hooks";
 import { services } from "@/services";
+import { MockBadge } from "@/components/MockBadge";
 
 export default function NudgePage() {
   return (
@@ -146,7 +147,7 @@ function NudgeScreen() {
 
       <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
         <Sparkles aria-hidden className="size-4 text-brand" />
-        {give.event ? "Ways to help" : "Suggested messages"}
+        {give.event ? "Ways to help" : "Suggested messages"} <MockBadge what="templated suggestions stand in for AI" />
       </h2>
 
       {options.length === 0 ? (

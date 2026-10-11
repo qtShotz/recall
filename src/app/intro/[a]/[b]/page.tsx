@@ -12,6 +12,7 @@ import { firstName } from "@/domain/peopleFilters";
 import type { Intro, IntroStatus, Person } from "@/domain/types";
 import { useIntros } from "@/hooks";
 import { ME, services } from "@/services";
+import { MockBadge } from "@/components/MockBadge";
 
 export default function IntroPage() {
   return (
@@ -231,7 +232,7 @@ function SimulateReplies({
     <section className="rounded-card border border-dashed border-amber bg-amber-tint/40 p-4">
       <h2 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-text">
         <FlaskConical aria-hidden className="size-4" />
-        Simulate replies · demo only
+        Simulate replies · demo only <MockBadge what="no messages go out; replies are simulated" />
       </h2>
       <div className="flex flex-col gap-2">
         {row("A", a, intro.statusA)}
