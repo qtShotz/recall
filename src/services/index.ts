@@ -72,6 +72,7 @@ export function createServices(mode: DataMode = resolveMode()): Services {
   switch (mode) {
     case "local": {
       const store = new LocalStore();
+      const location = new BrowserLocationService();
       return {
         mode,
         people: store.people,
@@ -82,11 +83,11 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         reminders: store.reminders,
         changes: store,
         demo: store,
-        location: new BrowserLocationService(),
+        location,
         voice: new BrowserVoiceService(),
         ai: new MockAiService(),
         notifications: new InAppNotificationService(store.people, store.reminders),
-        share: new LocalShareService(store.people),
+        share: new LocalShareService(store.people, location),
         messaging: new BrowserMessagingService(),
       };
     }

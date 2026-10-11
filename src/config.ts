@@ -15,6 +15,7 @@ export const FULL_SCREEN_ROUTES: RegExp[] = [
   /\/nudge(\/|$)/, // /people/[id]/nudge
   /^\/privacy/,
   /^\/add-me/,
+  /^\/add\//, // the other person's public page: no app chrome at all
   /^\/mixer/,
   /^\/gather/,
   /^\/intro/,
