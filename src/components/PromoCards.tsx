@@ -58,11 +58,15 @@ export function ReminderBanner({
   );
 }
 
-export function HeadsUpCard({ person }: { person: Person | undefined }) {
+/** MOCK: the event is the demo calendar entry from domain/recap. */
+export function HeadsUpCard({
+  person,
+  event,
+}: {
+  person: Person | undefined;
+  event: { title: string; minutesAway: number };
+}) {
   if (!person) return null;
-  // MOCK: a real recap would come from calendar + location. For the demo we
-  // guess the person is at a club tied to their first interest.
-  const where = person.interests[0] ? `${person.interests[0]} club` : "campus";
   return (
     <Link
       href="/recap"
@@ -71,10 +75,10 @@ export function HeadsUpCard({ person }: { person: Person | undefined }) {
       <Avatar name={person.name} size="lg" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-bold uppercase tracking-wider text-[#5ED1BE]">
-          Heads up · in 10 min
+          Heads up · in {event.minutesAway} min
         </span>
         <span className="block font-heading text-lg font-bold leading-tight">
-          {firstName(person.name)} is likely at {where}
+          {firstName(person.name)} is likely at {event.title.toLowerCase()}
         </span>
       </span>
       {chevron}

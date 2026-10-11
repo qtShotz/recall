@@ -14,12 +14,13 @@ import {
 } from "@/components/PromoCards";
 import { DEMO_MET_OFFSET } from "@/config";
 import { buildChips, filterPeople, sortByMetAt, type ChipId } from "@/domain/peopleFilters";
-import { useNotifications, usePeople, useReminders } from "@/hooks";
+import { useNotifications, usePeople, useRecap, useReminders } from "@/hooks";
 
 export default function PeoplePage() {
   const { people, due, loaded, now } = usePeople();
   const { reminders, dismiss } = useReminders();
   const { count: alerts } = useNotifications();
+  const recap = useRecap();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState<ChipId>("all");
 
@@ -93,7 +94,7 @@ export default function PeoplePage() {
                 <ReminderBanner key={r.id} reminder={r} onDismiss={() => void dismiss(r.id)} />
               ))}
               <ReachOutBanner due={due} />
-              <HeadsUpCard person={due[0]} />
+              <HeadsUpCard person={recap.candidates[0]?.person} event={recap.event} />
               <PlanSomethingCard />
             </>
           )}

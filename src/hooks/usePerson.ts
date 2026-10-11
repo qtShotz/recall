@@ -42,6 +42,18 @@ export function usePerson(id: string | undefined) {
       const notes = existing ? `${existing}\n\n${text.trim()}` : text.trim();
       return services.people.update(pid, { notes });
     },
+    addOpenLoop: (text: string) => {
+      const pid = requireId("addOpenLoop");
+      const loop = { id: `ol_${Date.now().toString(36)}`, text: text.trim(), createdAt: new Date().toISOString() };
+      return services.people.update(pid, { openLoops: [...(person?.openLoops ?? []), loop] });
+    },
+    closeOpenLoop: (loopId: string) => {
+      const pid = requireId("closeOpenLoop");
+      const doneAt = new Date().toISOString();
+      return services.people.update(pid, {
+        openLoops: (person?.openLoops ?? []).map((l) => (l.id === loopId ? { ...l, doneAt } : l)),
+      });
+    },
     addLifeEvent: (text: string, date: string) => {
       const pid = requireId("addLifeEvent");
       const event: LifeEvent = { id: `le_${Date.now().toString(36)}`, text: text.trim(), date };

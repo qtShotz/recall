@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ChevronRight, Lock } from "lucide-react";
+import { Check, ChevronRight, Lock } from "lucide-react";
 import { cadenceLabel, dueLabel, formatLongDate } from "@/domain/dates";
 import type { Connection } from "@/domain/profile";
 import { resolveLink } from "@/domain/profile";
-import type { Link as PersonLink, Person } from "@/domain/types";
+import type { Link as PersonLink, OpenLoop, Person } from "@/domain/types";
 import { Avatar } from "../Avatar";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -17,6 +17,42 @@ function Label({ children, className = "" }: { children: React.ReactNode; classN
     <h2 className={`mb-2 text-xs font-bold uppercase tracking-wider text-muted ${className}`}>
       {children}
     </h2>
+  );
+}
+
+/** Things you promised. Open ones are amber; tap the circle to close one. */
+export function OpenLoopsCard({
+  loops,
+  onClose,
+}: {
+  loops: OpenLoop[];
+  onClose: (id: string) => void;
+}) {
+  const open = loops.filter((l) => !l.doneAt);
+  if (open.length === 0) return null;
+  return (
+    <section className="rounded-card bg-amber-tint p-4">
+      <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-amber-text">
+        Open {open.length === 1 ? "loop" : "loops"}
+      </h2>
+      <ul className="flex flex-col gap-2">
+        {open.map((l) => (
+          <li key={l.id} className="flex items-start gap-3">
+            <button
+              type="button"
+              onClick={() => onClose(l.id)}
+              aria-label={`Mark done: ${l.text}`}
+              className="-my-1 -ml-1 flex size-11 shrink-0 items-center justify-center rounded-full text-amber-text hover:bg-amber/40"
+            >
+              <span className="flex size-6 items-center justify-center rounded-full border-2 border-amber-text">
+                <Check aria-hidden className="size-3.5 opacity-0 hover:opacity-100" />
+              </span>
+            </button>
+            <p className="text-base leading-snug">{l.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

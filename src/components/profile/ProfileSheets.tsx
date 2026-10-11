@@ -1,13 +1,13 @@
 "use client";
 
-import { CalendarPlus, Check, Pencil, RefreshCw, Trash2 } from "lucide-react";
+import { CalendarPlus, Check, CircleDashed, Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { addDays, formatLongDate } from "@/domain/dates";
 import { CADENCE_OPTIONS } from "@/domain/profile";
 import type { Patch, Person } from "@/domain/types";
 import { BottomSheet, inputClass, primaryButton, secondaryButton } from "../BottomSheet";
 
-export type SheetKind = "note" | "more" | "edit" | "cadence" | "event" | "delete" | null;
+export type SheetKind = "note" | "more" | "edit" | "cadence" | "event" | "loop" | "delete" | null;
 
 const field = "mb-1 block text-sm font-medium text-muted";
 
@@ -55,6 +55,42 @@ export function AddNoteSheet({
   );
 }
 
+/** "You said you'd send him the robotics club link." */
+export function OpenLoopSheet({
+  open,
+  onClose,
+  onSave,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSave: (text: string) => Promise<unknown>;
+}) {
+  const [text, setText] = useState("");
+  const submit = async () => {
+    await onSave(text);
+    setText("");
+    onClose();
+  };
+  return (
+    <BottomSheet open={open} title="Add an open loop" onClose={onClose}>
+      <label className={field} htmlFor="loop-text">
+        Something you promised or meant to follow up on
+      </label>
+      <input
+        id="loop-text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        autoFocus
+        placeholder='e.g. "Send him the robotics club link"'
+        className={inputClass}
+      />
+      <button type="button" onClick={submit} disabled={!text.trim()} className={`${primaryButton} mt-4`}>
+        Add open loop
+      </button>
+    </BottomSheet>
+  );
+}
+
 export function MoreSheet({
   open,
   onClose,
@@ -68,6 +104,7 @@ export function MoreSheet({
     { kind: "edit" as const, icon: Pencil, label: "Edit person" },
     { kind: "cadence" as const, icon: RefreshCw, label: "Set reminder cadence" },
     { kind: "event" as const, icon: CalendarPlus, label: "Add a life event" },
+    { kind: "loop" as const, icon: CircleDashed, label: "Add an open loop" },
     { kind: "delete" as const, icon: Trash2, label: "Delete person", danger: true },
   ];
   return (
