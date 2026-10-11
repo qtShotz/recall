@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Plus, Share2, User } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, CSSProperties, SVGProps } from "react";
 import { isFullScreenRoute } from "@/config";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -45,7 +45,8 @@ export function TabBar() {
   return (
     <nav
       aria-label="Main"
-      className="reveal [--i:8] sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
+      style={{ "--i": 8 } as CSSProperties}
+      className="reveal sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
     >
       <TabLink {...people} active={isActive(people.href)} />
       <TabLink {...map} active={isActive(map.href)} />
