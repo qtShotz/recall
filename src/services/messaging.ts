@@ -7,6 +7,8 @@ export interface MessagingService {
   openSms(phone: string, body: string): void;
   /** Copies text; resolves false when the clipboard is unavailable. */
   copy(text: string): Promise<boolean>;
+  /** Native share sheet when the platform has one, otherwise copies the URL. */
+  share(data: { title: string; text: string; url: string }): Promise<"shared" | "copied" | "failed">;
 }
 
 export class BrowserMessagingService implements MessagingService {
@@ -23,5 +25,17 @@ export class BrowserMessagingService implements MessagingService {
     } catch {
       return false;
     }
+  }
+
+  async share(data: { title: string; text: string; url: string }) {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share(data);
+        return "shared" as const;
+      } catch {
+        // User dismissed the sheet, or the platform refused: fall back to copying.
+      }
+    }
+    return (await this.copy(data.url)) ? ("copied" as const) : ("failed" as const);
   }
 }
