@@ -83,7 +83,7 @@ function PublicScreen() {
   if (stage.kind === "done") {
     const p = stage.person;
     return (
-      <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-8">
+      <main className="flex flex-1 flex-col gap-3 px-5 pb-8 pt-6">
         <section className="rounded-card bg-brand p-5 text-white">
           <p className="flex items-center gap-2 font-heading text-2xl font-bold">
             <Check aria-hidden className="size-7" />
@@ -126,12 +126,12 @@ function PublicScreen() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-5 px-5 pb-8 pt-8">
+    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-6">
       <header>
         <p className="text-xs font-bold uppercase tracking-wider text-brand">
           {editingId ? "Edit what you shared" : "What the other person sees"}
         </p>
-        <h1 className="mt-1 text-[32px] leading-tight">{firstName(host.name)} wants to remember you</h1>
+        <h1 className="mt-1 text-[28px] leading-tight">{firstName(host.name)} wants to remember you</h1>
         <p className="mt-2 text-base text-muted">Only your name is required. Everything else is up to you.</p>
       </header>
 
@@ -141,13 +141,13 @@ function PublicScreen() {
           e.preventDefault();
           void submit();
         }}
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
       >
         <SelfAddForm hostFirstName={firstName(host.name)} values={values} onChange={setValues} />
         <button
           type="submit"
           disabled={!values.name.trim() || busy}
-          className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+          className="inline-flex min-h-13 items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
         >
           {editingId ? "Save changes" : `Share with ${firstName(host.name)}`}
         </button>

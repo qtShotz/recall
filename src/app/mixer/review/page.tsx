@@ -128,7 +128,7 @@ export default function MixerReviewPage() {
   const step = saved + skipped.length + 1;
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center justify-between">
         <Link href="/mixer" aria-label="Back to mixer" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ArrowLeft aria-hidden className="size-6" />
@@ -157,7 +157,7 @@ export default function MixerReviewPage() {
           type="button"
           onClick={save}
           disabled={!values?.name.trim() || saving}
-          className="inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+          className="inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
         >
           {values?.name.trim() ? `Save ${values.name.trim().split(" ")[0]}` : "Save"}
           {remaining.length > 1 ? " & next" : ""}
@@ -165,7 +165,7 @@ export default function MixerReviewPage() {
         <button
           type="button"
           onClick={() => setSkipped((s) => [...s, current.id])}
-          className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
         >
           Skip
         </button>

@@ -34,12 +34,12 @@ export default function RecapPage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href="/" aria-label="Back to People" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Heads up</h1>
+        <h1 className="text-[28px]">Heads up</h1>
       </header>
 
       {!current ? (
@@ -55,30 +55,30 @@ export default function RecapPage() {
         </div>
       ) : (
         <>
-          <section className="rounded-card bg-ink p-5 text-white">
+          <section className="rounded-card bg-ink px-4 py-3.5 text-white">
             {/* MOCK: fixed demo calendar event. */}
             <p className="text-xs font-bold uppercase tracking-wider text-[#5ED1BE]">
               {event.title} · {event.place} · in {event.minutesAway} min <MockBadge what="a fixed demo calendar event" />
             </p>
-            <div className="mt-3 flex items-center gap-4">
+            <div className="mt-2 flex items-center gap-3">
               <Avatar name={current.person.name} size="lg" />
               <div className="min-w-0">
-                <h2 className="truncate text-[28px] leading-tight text-white">{current.person.name}</h2>
+                <h2 className="truncate text-2xl leading-tight text-white">{current.person.name}</h2>
                 <p className="text-base text-[#A9B2C3]">{recapSubtitle(current)}</p>
               </div>
             </div>
           </section>
 
-          <section className="rounded-card border border-line bg-card p-4">
-            <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Quick recap</h2>
-            <ul className="flex flex-col gap-2">
+          <section className="rounded-card border border-line bg-card px-4 py-3">
+            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">Quick recap</h2>
+            <ul className="flex flex-col gap-1.5">
               {recapBullets(
                 current.person,
                 people.find((p) => p.id === current.person.introducedById)?.name,
                 event,
               ).map((b) => (
-                <li key={b} className="flex gap-3 text-lg leading-snug">
-                  <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-brand" />
+                <li key={b} className="flex gap-3 text-base leading-snug">
+                  <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-brand" />
                   {b}
                 </li>
               ))}
@@ -86,15 +86,15 @@ export default function RecapPage() {
           </section>
 
           {current.person.openLoops?.filter((l) => !l.doneAt).map((loop) => (
-            <section key={loop.id} className="rounded-card bg-amber-tint p-4">
+            <section key={loop.id} className="rounded-card bg-amber-tint px-4 py-3">
               <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-amber-text">Open loop</h2>
-              <p className="text-lg leading-snug">{loop.text}</p>
+              <p className="text-base leading-snug">{loop.text}</p>
             </section>
           ))}
 
           <section>
-            <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Easy openers</h2>
-            <ul className="flex flex-wrap gap-2">
+            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">Easy openers</h2>
+            <ul className="fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none]">
               {easyOpeners(current.person, ME.interests, now).map((o) => (
                 <li key={o}>
                   <button
@@ -103,7 +103,7 @@ export default function RecapPage() {
                       const ok = await services.messaging.copy(o);
                       toast(ok ? "Copied" : "Couldn't copy on this device");
                     }}
-                    className="inline-flex min-h-11 items-center rounded-full bg-brand-tint px-4 text-base font-medium text-brand-dark"
+                    className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-brand-tint px-4 text-base font-medium text-brand-dark"
                   >
                     {o}
                   </button>
@@ -113,7 +113,7 @@ export default function RecapPage() {
           </section>
 
           {others.length > 0 && (
-            <section className="flex items-center gap-3 rounded-card border border-line bg-card p-3 pl-4">
+            <section className="flex items-center gap-3 rounded-card border border-line bg-card py-1.5 pl-4 pr-3">
               <AvatarStack names={others.map((p) => p.name)} max={2} size="sm" />
               <p className="min-w-0 flex-1 text-base text-muted">
                 Also likely there: {joinNames(others.map((p) => firstName(p.name)))}
@@ -125,17 +125,17 @@ export default function RecapPage() {
             </section>
           )}
 
-          <div className="mt-auto flex gap-2 pt-2">
+          <div className="mt-auto flex gap-2">
             <Link
               href={`/people/${current.person.id}`}
-              className="inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white"
+              className="inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white"
             >
               Open profile
             </Link>
             <button
               type="button"
               onClick={next}
-              className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
             >
               Got it
             </button>

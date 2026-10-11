@@ -65,31 +65,31 @@ function IntroScreen() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href="/network" aria-label="Back to Network" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Introduce friends</h1>
+        <h1 className="text-[28px]">Introduce friends</h1>
       </header>
 
-      <section className="flex flex-col items-center rounded-card border border-line bg-card p-5 text-center">
+      <section className="flex flex-col items-center rounded-card border border-line bg-card p-4 text-center">
         <div className="flex items-center gap-3">
-          <Avatar name={a.name} size="xl" />
+          <Avatar name={a.name} size="lg" />
           <span aria-hidden className={`h-1 w-14 rounded-full ${connected ? "bg-brand" : "border-t-4 border-dashed border-amber"}`} />
-          <Avatar name={b.name} size="xl" />
+          <Avatar name={b.name} size="lg" />
         </div>
-        <h2 className="mt-4 text-[28px] leading-tight">
+        <h2 className="mt-3 text-2xl leading-tight">
           {firstName(a.name)} and {firstName(b.name)}
         </h2>
-        <p className="mt-2 text-base text-muted">
+        <p className="mt-1 text-base text-muted">
           You know them from different places: {firstName(a.name)} from {placePhrase(a)}, {firstName(b.name)} from{" "}
           {placePhrase(b)}. Both love {interest}.
         </p>
       </section>
 
       {connected ? (
-        <section className="rounded-card bg-brand p-5 text-white">
+        <section className="rounded-card bg-brand p-4 text-white">
           <p className="flex items-center gap-2 font-heading text-xl font-bold">
             <Check aria-hidden className="size-6" />
             They&apos;re connected
@@ -102,21 +102,21 @@ function IntroScreen() {
           </Link>
         </section>
       ) : declined ? (
-        <section className="rounded-card bg-background p-5">
+        <section className="rounded-card bg-background p-4">
           <p className="font-heading text-xl font-bold">They passed, nothing was shared.</p>
           <p className="mt-1 text-base text-muted">
             Neither person learned the other was asked. You can try again another time.
           </p>
         </section>
       ) : (
-        <section className="rounded-card border border-line bg-card p-5">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-muted">How it works</h2>
-          <ol className="flex flex-col gap-3">
+        <section className="rounded-card border border-line bg-card p-4">
+          <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">How it works</h2>
+          <ol className="flex flex-col gap-2">
             {["You suggest the intro", "Each of them is asked separately", "Only if both say yes, they're connected"].map((step, i) => {
               const done = existing ? i < 2 : i < 1;
               return (
                 <li key={step} className="flex items-center gap-3 text-base">
-                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${done ? "bg-brand text-white" : "bg-[#C9CED8] text-ink"}`}>
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${done ? "bg-brand text-white" : "bg-[#C9CED8] text-ink"}`}>
                     {i + 1}
                   </span>
                   {step}
@@ -127,8 +127,8 @@ function IntroScreen() {
         </section>
       )}
 
-      <section className="rounded-card border border-line bg-card p-5">
-        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">What they&apos;ll read</h2>
+      <section className="rounded-card border border-line bg-card p-4">
+        <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">What they&apos;ll read</h2>
         {editing && !existing ? (
           <textarea
             value={message}
@@ -140,7 +140,7 @@ function IntroScreen() {
             className={inputClass}
           />
         ) : (
-          <p className="text-lg leading-snug">&ldquo;{message}&rdquo;</p>
+          <p className="text-base leading-snug">&ldquo;{message}&rdquo;</p>
         )}
         {existing && (
           <div className="mt-3 flex flex-wrap gap-2">
@@ -150,10 +150,10 @@ function IntroScreen() {
         )}
       </section>
 
-      <section className="flex items-center gap-4 rounded-card bg-ink p-5 text-white">
-        <span className="font-heading text-5xl font-bold text-[#5ED1BE]">{intros.stats.people}</span>
+      <section className="flex items-center gap-4 rounded-card bg-ink px-4 py-3 text-white">
+        <span className="font-heading text-[40px] font-bold leading-none text-[#5ED1BE]">{intros.stats.people}</span>
         <span>
-          <span className="block text-lg">people you&apos;ve connected this semester</span>
+          <span className="block text-base leading-snug">people you&apos;ve connected this semester</span>
           <span className="block text-sm text-[#A9B2C3]">
             {intros.stats.accepted} {intros.stats.accepted === 1 ? "intro" : "intros"} accepted · {intros.stats.waiting} waiting
           </span>
@@ -170,14 +170,14 @@ function IntroScreen() {
             type="button"
             onClick={send}
             disabled={sending || !message.trim()}
-            className="inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+            className="inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
           >
             Send to both
           </button>
           <button
             type="button"
             onClick={() => setEditing((e) => !e)}
-            className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+            className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
           >
             {editing ? "Done" : "Edit text"}
           </button>

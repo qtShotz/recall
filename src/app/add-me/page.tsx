@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Copy, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState } from "react";
+import { Avatar } from "@/components/Avatar";
 import { toast } from "@/components/Toast";
 import { relativePast } from "@/domain/dates";
 import { displayLink, sharedSummary } from "@/domain/selfAdd";
@@ -17,11 +18,12 @@ function Row({ id, name, detail }: { id: string; name: string; detail: string })
     <li>
       <Link
         href={`/people/${id}`}
-        className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-card px-4 py-3 hover:border-muted"
+        className="flex min-h-13 items-center gap-3 rounded-card border border-line bg-card px-4 py-2.5 hover:border-muted"
       >
-        <span className="min-w-0 flex-1 text-base">
-          <span className="font-heading font-bold">{name}</span>
-          <span className="text-ink"> · {detail}</span>
+        <Avatar name={name} size="sm" />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-heading text-base font-bold">{name}</span>
+          <span className="block truncate text-sm text-muted">{detail}</span>
         </span>
         <span className="inline-flex items-center gap-0.5 font-bold text-brand">
           View
@@ -73,23 +75,23 @@ export default function AddMePage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href="/" aria-label="Back to People" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Add me</h1>
+        <h1 className="text-[28px]">Add me</h1>
       </header>
-      <p className="text-lg leading-snug text-muted">
-        Show this code and let people add themselves. They fill in their own details, you add private notes
-        afterward.
+      <p className="text-sm leading-snug text-muted">
+        Show this code and let people add themselves: their name, plus interests, a short bio and links if they
+        want. You add private notes afterward.
       </p>
 
-      <section className="flex flex-col items-center gap-3 rounded-card border border-line bg-card p-5">
+      <section className="flex flex-col items-center gap-2 rounded-card border border-line bg-card p-4">
         {link ? (
           <QRCodeSVG
             value={link}
-            size={208}
+            size={160}
             level="M"
             fgColor="#111827"
             bgColor="#FFFFFF"
@@ -98,9 +100,9 @@ export default function AddMePage() {
             role="img"
           />
         ) : (
-          <div className="size-[208px] animate-pulse rounded-2xl bg-background" aria-busy="true" />
+          <div className="size-[160px] animate-pulse rounded-2xl bg-background" aria-busy="true" />
         )}
-        <p className="font-heading text-2xl font-bold">{ME.name}</p>
+        <p className="mt-1 font-heading text-xl font-bold">{ME.name}</p>
         <div className="flex max-w-full items-center gap-2">
           <code className="truncate text-base text-muted">{link ? displayLink(link) : "…"}</code>
           <MockBadge what="a local link; there is no hosted page" />
@@ -116,27 +118,19 @@ export default function AddMePage() {
         </div>
       </section>
 
-      <section className="rounded-card border border-line bg-card p-4">
-        <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-muted">They fill in</h2>
-        <p className="text-lg leading-snug">
-          Their name (required). Optional: interests, a short bio, and links or contact such as LinkedIn,
-          TikTok, Snapchat or a phone number.
-        </p>
-      </section>
-
       <div className="flex gap-2">
         <button
           type="button"
           onClick={share}
           disabled={!link}
-          className="inline-flex min-h-14 flex-[1.2] items-center justify-center gap-2 rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+          className="inline-flex min-h-13 flex-[1.2] items-center justify-center gap-2 rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
         >
           <Share2 aria-hidden className="size-5" />
           Share link
         </button>
         <Link
           href={`/add/${ME.handle}`}
-          className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
         >
           See their view
         </Link>
@@ -145,7 +139,7 @@ export default function AddMePage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Added themselves today</h2>
         {loaded && today.length === 0 ? (
-          <p className="rounded-card border border-dashed border-line px-4 py-4 text-center text-sm text-muted">
+          <p className="rounded-card border border-dashed border-line px-4 py-3 text-center text-sm text-muted">
             No one yet today. Try &ldquo;See their view&rdquo; to see what they get.
           </p>
         ) : (

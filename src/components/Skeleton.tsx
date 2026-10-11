@@ -5,7 +5,7 @@
 export function Skeleton({ kind = "page" }: { kind?: "page" | "profile" | "list" }) {
   const block = "animate-pulse rounded-card bg-line/70";
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-6" aria-busy="true" aria-label="Loading">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4" aria-busy="true" aria-label="Loading">
       {kind === "profile" ? (
         <>
           <div className={`${block} mx-auto mt-10 size-[84px] rounded-full`} />

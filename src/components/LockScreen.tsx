@@ -34,7 +34,7 @@ export function LockScreen() {
         type="button"
         onClick={unlock}
         autoFocus
-        className="inline-flex min-h-14 w-full max-w-xs items-center justify-center rounded-full bg-white text-lg font-bold text-ink"
+        className="inline-flex min-h-13 w-full max-w-xs items-center justify-center rounded-full bg-white text-base font-bold text-ink"
       >
         Unlock
       </button>

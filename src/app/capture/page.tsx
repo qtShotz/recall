@@ -136,7 +136,7 @@ function CaptureScreen({
   const first = values.name.trim().split(" ")[0];
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center justify-between">
         <Link
           href="/"
@@ -151,10 +151,11 @@ function CaptureScreen({
         </Link>
       </header>
 
-      <section className="flex flex-col items-center gap-4 rounded-card border border-line bg-card p-5">
-        <p className="text-base text-muted">Just met someone? Say it out loud.</p>
+      <section className="flex flex-col items-center gap-2 rounded-card border border-line bg-card px-4 py-3">
+        <p className="text-sm text-muted">Just met someone? Say it out loud.</p>
         {voiceSupported ? (
           <MicButton
+            size="md"
             onInterim={setInterim}
             onFinal={(text) => {
               setInterim("");
@@ -173,15 +174,15 @@ function CaptureScreen({
           id="cap-transcript"
           value={interim ? `${transcript} ${interim}`.trim() : transcript}
           onChange={(e) => setTranscript(e.target.value)}
-          rows={4}
+          rows={2}
           placeholder="Describe who you just met"
-          className="w-full rounded-2xl bg-background px-4 py-3 text-base leading-snug text-ink placeholder:text-muted"
+          className="w-full rounded-2xl bg-background px-4 py-2.5 text-base leading-snug text-ink placeholder:text-muted"
         />
         {!transcript && (
           <button
             type="button"
             onClick={() => setTranscript(EXAMPLE)}
-            className="min-h-11 text-sm font-medium text-brand"
+            className="-my-2.5 ml-auto min-h-11 px-1 text-sm font-medium text-brand"
           >
             Try an example
           </button>
@@ -206,7 +207,7 @@ function CaptureScreen({
         type="button"
         onClick={save}
         disabled={!values.name.trim() || saving}
-        className="mt-2 inline-flex min-h-14 items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
       >
         {first ? `Save ${first}` : "Save"}
       </button>

@@ -10,7 +10,7 @@ const SIZES = {
   sm: "size-9 text-sm",
   md: "size-11 text-base",
   lg: "size-14 text-xl",
-  xl: "size-[84px] text-3xl",
+  xl: "size-[72px] text-[26px]",
 };
 
 export function initials(name: string): string {

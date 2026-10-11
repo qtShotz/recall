@@ -41,9 +41,9 @@ export default function PeoplePage() {
   const filtering = query.trim() !== "" || chip !== "all";
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-6">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4">
       <header className="reveal flex items-center justify-between gap-2" style={at(0)}>
-        <h1 className="text-4xl">People</h1>
+        <h1 className="text-[34px]">People</h1>
         <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
           {people.length > 0 && (
@@ -95,7 +95,7 @@ export default function PeoplePage() {
             />
           </label>
 
-          <div className="reveal -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" style={at(2)}>
+          <div className="reveal fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" style={at(2)}>
             {chips.map((c) => (
               <Chip key={c.id} label={c.label} active={chip === c.id} onClick={() => setChip(c.id)} />
             ))}

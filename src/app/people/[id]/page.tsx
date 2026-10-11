@@ -76,25 +76,25 @@ function PersonScreen() {
   const firstName = person.name.split(" ")[0];
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <Link
         href="/"
         aria-label="Back to People"
-        className="-ml-2 flex size-11 items-center justify-center rounded-full text-ink hover:bg-card"
+        className="-mb-2 -ml-2 flex size-11 items-center justify-center rounded-full text-ink hover:bg-card"
       >
         <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
       </Link>
 
-      <header className="flex flex-col items-center gap-3 text-center">
+      <header className="flex flex-col items-center gap-2 text-center">
         <Avatar name={person.name} size="xl" />
         <div>
-          <h1 className="text-[32px] leading-tight">{person.name}</h1>
+          <h1 className="text-[28px] leading-tight">{person.name}</h1>
           {selfAdded ? (
             <p className="mt-2 inline-block rounded-full bg-brand-tint px-3 py-1 text-sm font-bold text-brand-dark">
               {metLine}
             </p>
           ) : (
-            <p className="mt-1 text-base text-muted">{metLine}</p>
+            <p className="mt-0.5 text-base text-muted">{metLine}</p>
           )}
         </div>
       </header>

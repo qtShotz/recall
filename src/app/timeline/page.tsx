@@ -41,8 +41,8 @@ function TimelineScreen() {
   );
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-6">
-      <h1 className="text-4xl">Timeline</h1>
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4">
+      <h1 className="text-[34px]">Timeline</h1>
 
       <div role="radiogroup" aria-label="Range" className="flex rounded-2xl bg-[#E8EBF1] p-1">
         {RANGES.map((r) => (

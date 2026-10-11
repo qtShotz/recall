@@ -40,7 +40,7 @@ export function Splash() {
       <span className="splash-icon flex size-[92px] items-center justify-center rounded-[26px] bg-white text-brand">
         <NotebookPen aria-hidden className="size-11" strokeWidth={2} />
       </span>
-      <span className="splash-wordmark font-heading text-[32px] font-bold tracking-tight">{APP_NAME}</span>
+      <span className="splash-wordmark font-heading text-[28px] font-bold tracking-tight">{APP_NAME}</span>
       <span className="splash-tagline text-sm text-brand-tint">{APP_TAGLINE}</span>
     </div>
   );

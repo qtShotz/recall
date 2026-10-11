@@ -66,9 +66,9 @@ export default function MixerPage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center justify-between">
-        <h1 className="text-[32px]">Mixer mode</h1>
+        <h1 className="text-[28px]">Mixer mode</h1>
         <span className="rounded-full bg-brand px-3 py-1.5 text-sm font-bold text-white">
           LIVE · {elapsed}
         </span>
@@ -80,14 +80,14 @@ export default function MixerPage() {
           <p className="text-sm text-muted">{session.place.label} · place and time added to everyone</p>
         </div>
         <div className="text-center">
-          <div className="font-heading text-4xl font-bold leading-none text-brand">{captured}</div>
+          <div className="font-heading text-[34px] font-bold leading-none text-brand">{captured}</div>
           <div className="text-sm text-muted">captured</div>
         </div>
       </section>
 
-      <section className="flex flex-col items-center gap-3 py-2">
+      <section className="flex flex-col items-center gap-3 py-1">
         {services.voice.isSupported && (
-          <MicButton size="xl" label='Hold and say: "Name, one thing"' onFinal={(t) => void m.capture(t)} />
+          <MicButton size="lg" label='Hold and say: "Name, one thing"' onFinal={(t) => void m.capture(t)} />
         )}
         <p className="text-base text-muted">Example: &ldquo;Dana, drums in band&rdquo;</p>
         {/* Typed fallback is always available: no mic, noisy room, or desktop demo. */}
@@ -171,11 +171,11 @@ export default function MixerPage() {
           <Link
             href="/mixer/review"
             aria-disabled={session.queue.length === 0}
-            className={`inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white ${session.queue.length === 0 ? "pointer-events-none opacity-40" : ""}`}
+            className={`inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white ${session.queue.length === 0 ? "pointer-events-none opacity-40" : ""}`}
           >
             Finish now
           </Link>
-          <button type="button" onClick={endEvent} className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold">
+          <button type="button" onClick={endEvent} className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold">
             End event
           </button>
         </div>

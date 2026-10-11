@@ -26,8 +26,8 @@ export const LINK_KINDS: {
   { kind: "other", label: "Other link", placeholder: "https://…", inputMode: "url" },
 ];
 
-/** Shown by default; the rest are added with "+ TikTok" etc. */
-export const DEFAULT_LINK_KINDS: LinkKind[] = ["linkedin", "snapchat"];
+/** Rows shown before the person adds any. Empty: they add "+ LinkedIn" etc. only if they want to. */
+export const DEFAULT_LINK_KINDS: LinkKind[] = [];
 
 export const linkLabel = (kind: LinkKind) => LINK_KINDS.find((k) => k.kind === kind)?.label ?? "Link";
 
