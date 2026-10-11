@@ -122,4 +122,10 @@ describe("MockAiService.suggestGuests", () => {
     expect(guests.map((g) => g.person.id)).toContain("p_amir");
     expect(guests.map((g) => g.person.id)).not.toContain("p_priya");
   });
+
+  it("does not suggest a close friend for an unrelated plan", async () => {
+    const guests = await ai.suggestGuests("Film night Friday", people);
+    expect(guests.map((g) => g.person.id)).not.toContain("p_dana"); // close, but band/boba
+    expect(guests.map((g) => g.person.id).sort()).toEqual(["p_marcus", "p_priya"]);
+  });
 });

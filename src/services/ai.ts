@@ -230,7 +230,9 @@ export class MockAiService implements AiService {
           score += hits.length;
           reasons.push(`Notes mention ${hits.slice(0, 2).join(", ")}`);
         }
-        if (person.closeness === "close") score += 1;
+        // A close friend edges ahead of an equal match, but closeness alone
+        // is not a reason to suggest someone for an unrelated plan.
+        if (score > 0 && person.closeness === "close") score += 1;
         return { person, score, reasons };
       })
       .filter((g) => g.score > 0)
