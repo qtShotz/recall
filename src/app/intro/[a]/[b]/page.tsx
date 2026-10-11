@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Check, ChevronLeft, FlaskConical } from "lucide-react";
 import { Suspense, useState } from "react";
+import { Skeleton } from "@/components/Skeleton";
 import { Avatar } from "@/components/Avatar";
 import { inputClass } from "@/components/BottomSheet";
 import { toast } from "@/components/Toast";
@@ -35,7 +36,7 @@ function IntroScreen() {
   const [draft, setDraft] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
 
-  if (!intros.loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!intros.loaded) return <Skeleton kind="page" />;
   if (!a || !b) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">

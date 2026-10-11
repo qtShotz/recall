@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { BottomSheet, inputClass, primaryButton } from "@/components/BottomSheet";
 import { Switch } from "@/components/Switch";
+import { Skeleton } from "@/components/Skeleton";
 import { toast } from "@/components/Toast";
 import { cadenceLabel } from "@/domain/dates";
 import { previewNudge } from "@/domain/nudges";
@@ -39,7 +40,7 @@ export default function ReminderSettingsPage() {
     setCustomOpen(true);
   };
 
-  if (!loaded) return <main className="flex-1" aria-busy="true" />;
+  if (!loaded) return <Skeleton kind="page" />;
 
   const isPreset = DEFAULT_CHOICES.some((c) => c.days === settings.defaultCadenceDays);
   const sample = due[0] ?? people[0];

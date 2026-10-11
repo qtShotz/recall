@@ -29,18 +29,25 @@ export function paletteIndex(name: string): number {
   return h % PALETTE.length;
 }
 
+/**
+ * Initials in a pastel circle. Decorative by default (the name is usually
+ * right next to it); pass `labelled` when the avatar stands alone, e.g. in
+ * an AvatarStack, so screen readers get the name.
+ */
 export function Avatar({
   name,
   size = "md",
+  labelled = false,
   className = "",
 }: {
   name: string;
   size?: keyof typeof SIZES;
+  labelled?: boolean;
   className?: string;
 }) {
   return (
     <span
-      aria-hidden
+      {...(labelled ? { role: "img", "aria-label": name } : { "aria-hidden": true })}
       className={`inline-flex shrink-0 items-center justify-center rounded-full font-heading font-bold ${PALETTE[paletteIndex(name)]} ${SIZES[size]} ${className}`}
     >
       {initials(name)}

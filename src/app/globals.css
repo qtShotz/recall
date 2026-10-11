@@ -64,3 +64,20 @@ h3 {
   outline-offset: 2px;
   border-radius: 10px;
 }
+
+/* On dark surfaces (ink cards, the lock screen) a teal ring vanishes; use white. */
+:where(.bg-ink, .bg-brand) :where(a, button, [tabindex]):focus-visible {
+  outline-color: #fff;
+}
+
+/* Honour the OS "reduce motion" setting: no sliding, pulsing or fading. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

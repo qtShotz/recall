@@ -105,7 +105,14 @@ export class LocalStore implements ChangeSource, Seedable {
 
   async seed() {
     if (this.doc.seeded) return;
+    // Someone may have added themselves via the public page before the
+    // owner ever opened the app: keep what's there and add the demo data.
+    const existing = this.doc.people;
     await this.reset();
+    if (existing.length) {
+      this.doc.people.push(...existing);
+      this.commit();
+    }
   }
 
   async reset() {

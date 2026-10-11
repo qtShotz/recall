@@ -1,74 +1,220 @@
 # Recall
 
-A private notebook for the people you meet — capture someone right after meeting them, then see them on a map and timeline, get reminders to reach out, and discover how your friends connect.
+**A private notebook for the people you meet.** Capture someone right after you meet them, then see them on a map and timeline, get nudged to reach out with something worth saying, discover how your friends connect, and make introductions only when both sides say yes.
 
-**Status: work in progress.** This is a clickable prototype running on seeded demo data.
+> **Prototype status.** This is a clickable demo running on seeded, simulated data. There is no backend: everything lives in your browser's `localStorage`, "AI" suggestions are rule-based, and messages are never actually sent. Every simulated feature is labelled with a `MOCK:` comment in code and can be badged in the UI from the demo menu. See [Integration points](#integration-points) for what a real deployment would swap in.
 
-## Develop
+**Live demo:** _coming soon (add the Vercel URL here after the first deploy)_
+
+## Screenshots
+
+| People | Profile | Capture | Nudge |
+| :-: | :-: | :-: | :-: |
+| ![People](docs/screenshots/people.png) | ![Profile](docs/screenshots/profile.png) | ![Capture](docs/screenshots/capture.png) | ![Nudge](docs/screenshots/nudge.png) |
+
+| Map | Timeline | Network | Intro |
+| :-: | :-: | :-: | :-: |
+| ![Map](docs/screenshots/map.png) | ![Timeline](docs/screenshots/timeline.png) | ![Network](docs/screenshots/network.png) | ![Intro](docs/screenshots/intro.png) |
+
+| Heads up | Gather | Add me | Privacy |
+| :-: | :-: | :-: | :-: |
+| ![Heads up](docs/screenshots/recap.png) | ![Gather](docs/screenshots/gather.png) | ![Add me](docs/screenshots/add-me.png) | ![Privacy](docs/screenshots/privacy.png) |
+
+Regenerate with `npm run screenshots` (Playwright, 390×844 at 2×).
+
+## Features
+
+- **Capture by voice or text.** Say "Met Jake at the Student Union, Priya introduced us, he's into robotics" and the form fills itself: name, when, where, how, who introduced you, interests, notes.
+- **Mixer mode** for events: a running timer and a "Name, one thing" queue you clean up later.
+- **Map** of everyone you've met, grouped into place pins, with Last 30 days / Same day / By interest filters.
+- **Timeline** by week, month or semester, grouped by day and place.
+- **Nudges**: reminders on a cadence you choose (per person or by closeness), with suggested openers drawn from their interests and what's going on for them. "Give first" when they have an interview or a big day coming up.
+- **Network** graph of how your people connect, with suggested introductions for people who've never met.
+- **Double opt-in intros**: both people are asked separately; nothing is shared unless both say yes.
+- **Heads up** recap before you run into someone: what they want to do, open loops, easy openers.
+- **Gather**: "boba after class Thursday" → the people who'd click, grouped across circles, with a message to paste.
+- **Add me** QR code: the other person shares only what they choose, and can edit or remove it later.
+- **Privacy** first: only you see your notes, nobody is told you added them, export or delete everything, optional face lock.
+- **Installable** (PWA) with the shell cached for offline opening.
+
+## Quick start
+
+Prerequisites: **Node 20+** and npm.
 
 ```bash
+git clone https://github.com/qtShotz/startup.git
+cd startup
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. On desktop the app renders inside a phone-shaped frame.
+Open <http://localhost:3000>. On desktop the app renders inside a phone-shaped frame; on a phone it fills the screen.
 
-## Commands
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript (`tsc --noEmit`) |
+| `npm test` | Unit tests (Vitest) |
+| `npm run build` | Production build |
+| `npm run test:e2e` | Playwright smoke tests against the production build (run `npm run build` first; `npx playwright install chromium` once) |
+| `npm run screenshots` | Regenerate `docs/screenshots/` |
+| `npm run icons` | Regenerate the PWA icons from `public/icons/icon.svg` |
 
-| Command             | What it does                 |
-| ------------------- | ---------------------------- |
-| `npm run dev`       | Start the dev server         |
-| `npm run lint`      | ESLint                       |
-| `npm run typecheck` | TypeScript (`tsc --noEmit`)  |
-| `npm test`          | Unit tests (Vitest)          |
-| `npm run build`     | Production build             |
+## Demo script (3 minutes)
 
-## Routes
-
-| Route          | Screen                                                                   |
-| -------------- | ------------------------------------------------------------------------ |
-| `/`            | People (home): search, chips, reach-out banner, heads-up, recently met   |
-| `/map`         | Leaflet/OpenStreetMap of everyone you've met, grouped into place pins; search, Last 30 days / Same day / By interest, locate me, place sheet |
-| `/capture`     | New person: voice or typed capture, AI-filled form, save → profile (full screen) |
-| `/mixer`       | Mixer mode: event session, live timer, quick "Name, one thing" queue (full screen) |
-| `/mixer/review` | Walks the mixer queue one person at a time and saves each (full screen) |
-| `/timeline`    | Week / Month / Semester timeline grouped by day and place; `?place=` pre-filters (linked from the map) |
-| `/network`     | d3-force SVG graph: You in the centre, people coloured by cluster, met/connected edges, dashed "never met" suggestions, possible-intro card |
-| `/intro/[a]/[b]` | Double opt-in intro: why, how it works, editable message, Send to both, status pills, connected / passed states; demo-only "Simulate replies" (full screen) |
-| `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
-| `/people/[id]/nudge` | Reach out: suggested messages (or give-first help for an upcoming life event), Send in Messages / Snooze / Done (full screen) |
-| `/notifications` | Bell list: due reach-outs, upcoming and recent life events, general reminders |
-| `/settings/reminders` | Default cadence, cadence by closeness (reschedules everyone), idea/digest/quiet-hours toggles, live preview |
-| `/recap`       | "Heads up" before you run into someone: demo event (MOCK), quick recap, open loops, easy openers, also-likely-there, and the Show recaps setting |
-| `/gather`      | Plan something: prompt → people who'd click (AI-ranked with reasons), Mixes N circles, group size, Send N invites → shareable message (MOCK, full screen) |
-| `/add-me`      | My side: QR code + link (copy / Web Share), what they fill in, See their view, Added themselves today (full screen) |
-| `/add/[handle]` | The other person's public page (no app chrome): name, interests, 160-char bio, links/contact with light validation, privacy box, Share with Abe → confirmation with Edit my info / Remove me (MOCK: saves to the local notebook) |
-| `/privacy`     | Dark promise card + four checks, Lock with Face ID (MOCK: lock screen with Unlock on reopen), Export all my data (downloads JSON), Delete a person or everything (type DELETE). Reachable from the People gear and the profile "..." sheet (full screen) |
-
-The bottom tab bar is hidden on full-screen flows; the list is `FULL_SCREEN_ROUTES` in `src/config.ts`.
-
-### Demo menu
-
-The gear on People opens Settings (Privacy, Reminders) and a **Demo** section: Reset demo data, Load empty account, Simulate intro replies (every pending side says yes), Jump to "Heads up", Replay welcome, and a **Show MOCK badges** toggle that puts an amber "Mock" pill next to every simulated feature (AI fill, suggested messages, the demo calendar event, intro replies, invites, the add-me link, Face ID, the padded "met" count).
-
-A four-card welcome (what Recall is, capture, reminders, privacy) shows on first open and is replayable from the demo menu. Neither the welcome nor the lock screen appears on the other person's `/add/[handle]` page.
-
-## Configuration
-
-Copy `.env.example` to `.env.local`. The app name lives in `src/config.ts`.
-
-`NEXT_PUBLIC_DATA_MODE` selects the service implementations (default `local`). Only `local` exists today: seeded demo data in `localStorage` under the key `recall.v1`, with mock AI, in-app reminders, a local share link and a browser-download backup (`BackupService`).
+1. **People** (`/`). "This is my notebook. 47 people I've met this semester. Two are due a reach-out; the card at the top says Jake is likely at robotics club in ten minutes."
+2. Tap the **+** and **capture** someone: tap the mic (or type) *"Met Lena at the library, she's into chess and film"*. Watch the form fill in. Save. "Ten seconds, and I'll never forget her name."
+3. Open **Jake** → **Reach out**. "Three drafted openers from his interests and his sister starting college. One tap sends it in Messages; Done pushes the next reminder out by his cadence."
+4. **Map** tab. "Everyone, by where we met. Tap the Student Union pin." Then **Timeline**: "Same people, by when."
+5. **Network** tab. "Priya and Marcus both love film analysis and have never met." Tap **Suggest an intro** → **Send to both**. Use the demo box to simulate both saying yes. "Nothing is shared until both agree."
+6. Back on People, tap the **Heads up** card. "Before I walk into robotics club: what Jake wants to do, the link I promised him, and an opener."
+7. Tap **Plan something**: type *boba Thursday* → "the people who'd click, across three circles, and a message to paste in the group chat."
+8. Tap the **QR** icon. "Someone I meet scans this and adds themselves, sharing only what they want. Here's their side." Open **See their view**.
+9. Gear → **Privacy**. "Only I see my notes. Export everything as JSON. Delete anyone in two taps."
+10. Gear → **Show MOCK badges**. "Everything amber is simulated today, and each one has an interface ready for the real service."
 
 ## Architecture
 
-| Folder                  | What lives there                                                                                                     |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `src/domain/`           | Types (`Person`, `Intro`, `Gathering`, `Settings`, `NudgeSuggestion`) and pure logic such as due-date helpers        |
-| `src/services/`         | One interface per concern (repositories, location, voice, AI, notifications, share, messaging, backup) plus today's implementations |
-| `src/services/index.ts` | The composition root. The only place that picks implementations; future `supabase` / `claude` backends register here |
-| `src/hooks/`            | `usePeople`, `usePerson`, `useSettings`, `useNudges`, `useIntros`, `useDemo` — a zustand cache that re-renders on any write |
-| `src/components/`       | Small UI pieces; `src/app/` holds one file per screen                                                                |
+```
+src/
+  app/          one file per screen (Next.js App Router)
+  components/   small UI pieces (sheets, cards, map, graph, forms)
+  hooks/        zustand cache + one hook per concern
+  domain/       types and pure logic, unit-tested
+  services/     interfaces + implementations; index.ts picks them
+  config.ts     APP_NAME, full-screen routes, phone size
+public/         manifest, icons, service worker
+e2e/            Playwright smoke tests and screenshot capture
+docs/           ARCHITECTURE.md, screenshots
+```
 
-Screens never call browser APIs or storage directly. Simulated behaviour is marked with a `MOCK:` comment. See `src/services/README.md` for the full table.
+```mermaid
+flowchart LR
+  subgraph Screens["src/app (screens)"]
+    People["/"]
+    Profile["/people/[id]"]
+    Capture["/capture"]
+    Map["/map"]
+    Network["/network"]
+    Intro["/intro/[a]/[b]"]
+    Other["…"]
+  end
 
-Design references live in `design/`.
+  subgraph Hooks["src/hooks"]
+    Store["useDataStore (zustand cache)"]
+    usePeople
+    usePerson
+    useIntros
+    useDemo
+  end
+
+  subgraph Services["src/services (interfaces)"]
+    Repos["Repositories"]
+    Loc["LocationService"]
+    Voice["VoiceService"]
+    AI["AiService"]
+    Notif["NotificationService"]
+    Share["ShareService"]
+    Backup["BackupService"]
+  end
+
+  subgraph Impl["Implementations (NEXT_PUBLIC_DATA_MODE)"]
+    Local["local: LocalStore → localStorage"]
+    Geo["navigator.geolocation + demo campus"]
+    Speech["Web Speech API"]
+    Mock["MockAiService (rules)"]
+    InApp["In-app reminders"]
+    LocalShare["/add/[handle] (local)"]
+    Future["future: Supabase · Anthropic API · Web Push"]
+  end
+
+  Screens --> Hooks
+  Hooks --> Store
+  Hooks --> Services
+  Store -. subscribes .-> Repos
+  Repos --> Local
+  Loc --> Geo
+  Voice --> Speech
+  AI --> Mock
+  Notif --> InApp
+  Share --> LocalShare
+  Services -. swap in index.ts .-> Future
+```
+
+Screens never call browser APIs or storage directly: they call hooks, hooks call `services.*`, and `src/services/index.ts` is the only file that decides which implementation backs each interface. The longer version is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Routes
+
+| Route | Screen |
+| --- | --- |
+| `/` | People: search, chips, reach-out banner, heads-up card, recently met, gear (settings + demo menu) |
+| `/people/[id]` | Profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
+| `/people/[id]/nudge` | Reach out: suggested messages or give-first help, Send in Messages / Snooze / Done |
+| `/capture` | New person by voice or text with AI-filled form |
+| `/mixer`, `/mixer/review` | Event session with a quick-capture queue, then review one at a time |
+| `/map` | OpenStreetMap of everyone, grouped into place pins, filters, locate me |
+| `/timeline` | Week / Month / Semester, grouped by day and place |
+| `/network` | Force-directed graph with clusters, connections and suggested intros |
+| `/intro/[a]/[b]` | Double opt-in intro with an editable message and status per person |
+| `/notifications`, `/settings/reminders` | Due reach-outs and life events; cadence defaults, by-closeness rules, quiet hours |
+| `/recap` | Heads up before an event: recap, open loops, easy openers |
+| `/gather` | Plan something: AI-ranked guests across circles, shareable invite |
+| `/add-me`, `/add/[handle]` | Your QR code, and the public page the other person fills in |
+| `/privacy` | Promises, face lock, export, delete a person or everything |
+
+## Integration points
+
+Every external capability is an interface in `src/services/` with a local or mock implementation today. `NEXT_PUBLIC_DATA_MODE` (in `.env.local`, default `local`) selects the set in `src/services/index.ts`; adding `"supabase"` there is the only code change needed to point the whole app at a real backend.
+
+| Interface | Today (`local`) | Real service it stands in for |
+| --- | --- | --- |
+| Repositories (`People`, `Intro`, `Gathering`, `Settings`, `Mixer`, `Reminder`) | `LocalStore`: one JSON document in `localStorage` (`recall.v1`) | Supabase (Postgres with row-level security) or any API |
+| `LocationService` | `navigator.geolocation`, falling back to the demo campus; MOCK reverse-geocode | Mapbox / Google geocoding for place labels |
+| `VoiceService` | Web Speech API | Hosted speech-to-text (Deepgram, Whisper) |
+| `AiService` | MOCK rule-based parsing, openers, intro reasons, guest ranking | Anthropic API (Claude) via a server route; key in `ANTHROPIC_API_KEY` |
+| `NotificationService` | MOCK in-app reminders derived from `nextReachOutAt` | Web Push (service worker) + a scheduler |
+| `ShareService` | MOCK local `/add/<handle>` link writing to the same store | Hosted public page with signed, expiring links |
+| `MessagingService` | `sms:` links, clipboard, Web Share | Unchanged (device capabilities) |
+| `BackupService` | JSON export as a browser download | Unchanged, or server-side export |
+| `PwaService` | Registers `public/sw.js` in production | Unchanged |
+
+Placeholders for the future keys are in `.env.example`. Never commit real keys.
+
+## Deploy
+
+The app is a static-friendly Next.js build with no secrets in `local` mode, so it deploys to Vercel as-is:
+
+1. Push to GitHub, then in Vercel: **Add New → Project → Import** this repository → **Deploy**. Framework preset: Next.js; no build settings to change.
+2. Every merge to `main` deploys to production; every pull request gets a preview URL in its checks.
+3. Set `NEXT_PUBLIC_DATA_MODE=local` in Project → Settings → Environment Variables (it is also the default, so this is optional).
+4. Open the production URL on a phone and use the browser's **Add to Home Screen**: the manifest and icons make it install as an app, and the service worker caches the shell so it opens offline.
+
+## Roadmap
+
+From the "Later" plan:
+
+- Real backend (Supabase) with sign-in, so a notebook follows you across devices.
+- Claude-powered capture parsing, openers and intro reasons, behind a server route.
+- Web Push reminders with quiet hours honoured server-side.
+- Calendar integration so "Heads up" uses your real events instead of the demo one.
+- Hosted add-me links that expire, and a real share sheet for gather invites.
+- Import from contacts and photos of business cards.
+- Multi-notebook (school, work) and export to CSV.
+
+## Privacy principles
+
+- **Only you see your notes.** People you add never see what you wrote about them.
+- **No one is told you added them**, unless they added themselves with your QR code.
+- **Intros need two yeses.** Nothing is shared between friends without both agreeing.
+- **You dictate your own notes.** Recall never records other people's conversations.
+- **Your data is yours.** Export everything as JSON, delete a person in two taps, or delete everything. Deleted means gone, not hidden.
+
+## Contributing
+
+Branch from `main` (`feat/<name>`), keep commits small, make lint / typecheck / tests / build / e2e pass, and open a pull request with `gh pr create`. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © Abraham Ly

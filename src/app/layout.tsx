@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { APP_NAME, APP_TAGLINE } from "@/config";
 import { AppShell } from "@/components/AppShell";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
 const heading = Bricolage_Grotesque({
@@ -21,12 +22,24 @@ const body = DM_Sans({
 export const metadata: Metadata = {
   title: APP_NAME,
   description: APP_TAGLINE,
+  applicationName: APP_NAME,
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  // iOS has no manifest support for standalone mode; these make "Add to Home Screen" behave.
+  appleWebApp: { capable: true, statusBarStyle: "default", title: APP_NAME },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F6FA",
+  themeColor: "#0B7A6B",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -36,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <PhoneFrame>
           <AppShell>{children}</AppShell>
         </PhoneFrame>
+        <PwaRegister />
       </body>
     </html>
   );
