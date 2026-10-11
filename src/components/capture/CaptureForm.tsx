@@ -5,6 +5,7 @@ import { useState } from "react";
 import { BottomSheet, inputClass, primaryButton } from "@/components/BottomSheet";
 import { Avatar } from "@/components/Avatar";
 import { formatMetAt } from "@/domain/mixer";
+import { CADENCE_OPTIONS, cadenceOption } from "@/domain/profile";
 import type { ISODate, Person, Place } from "@/domain/types";
 
 export interface CaptureValues {
@@ -20,14 +21,11 @@ export interface CaptureValues {
   notes: string;
 }
 
-const CADENCES: { days: number; label: string }[] = [
-  { days: 7, label: "Every week" },
-  { days: 14, label: "Every 2 weeks" },
-  { days: 30, label: "Every month" },
-];
+/** Quick presets for a new person; the full list lives in domain/profile. */
+const CADENCES = CADENCE_OPTIONS.filter((o) => [7, 14, 30].includes(o.days));
 
 export function cadenceText(days: number) {
-  return CADENCES.find((c) => c.days === days)?.label ?? `Every ${days} days`;
+  return cadenceOption(days)?.label ?? `Every ${days} days`;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -69,8 +67,9 @@ export function CaptureForm({
   onChange: (patch: Partial<CaptureValues>) => void;
   people: Person[];
   now: Date;
-  onUseLocation: () => void;
-  locating: boolean;
+  /** Omit to hide the "use my location" button (e.g. place comes from an event). */
+  onUseLocation?: () => void;
+  locating?: boolean;
   /** e.g. "Location permission denied — using Student Union". */
   locationNote?: string;
   autoFilled: boolean;
@@ -140,15 +139,19 @@ export function CaptureForm({
               placeholder="Where you met"
               className={`${rowInput} min-w-0 flex-1`}
             />
-            <button
-              type="button"
-              onClick={onUseLocation}
-              aria-label="Use my location"
-              disabled={locating}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand disabled:opacity-50"
-            >
-              <LocateFixed aria-hidden className={`size-4 ${locating ? "animate-pulse" : ""}`} />
-            </button>
+            {onUseLocation && (
+              <button
+                type="button"
+                onClick={onUseLocation}
+                aria-label="Use my location"
+                disabled={locating}
+                className="-my-1 flex size-11 shrink-0 items-center justify-center rounded-full text-brand disabled:opacity-50"
+              >
+                <span className="flex size-9 items-center justify-center rounded-full bg-brand-tint">
+                  <LocateFixed aria-hidden className={`size-4 ${locating ? "animate-pulse" : ""}`} />
+                </span>
+              </button>
+            )}
           </div>
         </Row>
         <Row label="How" htmlFor="cap-how">
@@ -186,7 +189,7 @@ export function CaptureForm({
                 type="button"
                 aria-label={`Remove ${i}`}
                 onClick={() => onChange({ interests: values.interests.filter((x) => x !== i) })}
-                className="flex size-7 items-center justify-center rounded-full hover:bg-brand/15"
+                className="-my-2 -mr-2 flex size-11 items-center justify-center rounded-full hover:bg-brand/15"
               >
                 <X aria-hidden className="size-3.5" />
               </button>

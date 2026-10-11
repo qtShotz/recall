@@ -77,4 +77,7 @@ export function ensureStarted() {
     await refresh();
   })();
   services.changes.subscribe(() => void refresh());
+  // Keep "now" moving while the app sits open so Due states roll over
+  // without needing a write to trigger a refresh.
+  setInterval(() => useDataStore.setState({ now: new Date() }), 60_000);
 }

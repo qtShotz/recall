@@ -30,7 +30,7 @@ export function MessageOption({
         type="button"
         onClick={onSelect}
         aria-pressed={selected}
-        className={`mb-1 block min-h-6 w-full text-left text-xs font-bold uppercase tracking-wider ${
+        className={`-mt-2 block min-h-11 w-full text-left text-xs font-bold uppercase tracking-wider ${
           selected ? "text-brand" : "text-muted"
         }`}
       >

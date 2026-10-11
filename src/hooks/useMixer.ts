@@ -15,7 +15,7 @@ export function useMixer() {
   const now = useDataStore((s) => s.now);
 
   const save = (next: MixerSession) => services.mixer.save(next);
-  const require = () => {
+  const current = () => {
     if (!session) throw new Error("No mixer session");
     return session;
   };
@@ -45,11 +45,11 @@ export function useMixer() {
       return created;
     },
 
-    rename: (title: string) => save({ ...require(), title }),
+    rename: (title: string) => save({ ...current(), title }),
 
     /** Adds one utterance ("Dana, drums in band") to the queue. */
     capture: (transcript: string) => {
-      const s = require();
+      const s = current();
       const { name, fact } = parseUtterance(transcript);
       const item: MixerQueueItem = {
         id: newId(),
@@ -62,7 +62,7 @@ export function useMixer() {
     },
 
     updateItem: (id: string, patch: Partial<Pick<MixerQueueItem, "name" | "fact">>) => {
-      const s = require();
+      const s = current();
       return save({
         ...s,
         queue: s.queue.map((q) =>
@@ -72,13 +72,13 @@ export function useMixer() {
     },
 
     removeItem: (id: string) => {
-      const s = require();
+      const s = current();
       return save({ ...s, queue: s.queue.filter((q) => q.id !== id) });
     },
 
     /** Called by review after a queue item becomes a saved person. */
     markSaved: (id: string) => {
-      const s = require();
+      const s = current();
       return save({
         ...s,
         queue: s.queue.filter((q) => q.id !== id),
@@ -86,6 +86,10 @@ export function useMixer() {
       });
     },
 
-    end: () => services.mixer.clear(),
+    /** Ends the session and drops its "finish your notes" reminder. */
+    end: async () => {
+      await services.mixer.clear();
+      await services.notifications.dismissWhere((r) => r.href === "/mixer/review");
+    },
   };
 }

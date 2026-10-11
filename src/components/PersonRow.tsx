@@ -8,9 +8,13 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function PersonRow({ person, now }: { person: Person; now: Date }) {
   const status = rowStatus(person, now);
-  const subtitle = [formatShortDate(person.metAt), person.place.label, person.interests[0]]
+  const interest = person.interests[0];
+  const subtitle = [
+    formatShortDate(person.metAt),
+    person.place.label,
+    interest ? capitalize(interest) : undefined,
+  ]
     .filter(Boolean)
-    .map((s, i) => (i === 2 ? capitalize(s!) : s))
     .join(" · ");
 
   return (

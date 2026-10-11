@@ -6,7 +6,7 @@ import { ArrowLeft, PartyPopper } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CaptureForm, type CaptureValues } from "@/components/capture/CaptureForm";
 import { toast } from "@/components/Toast";
-import { addDays } from "@/domain/dates";
+import { newPersonFromCapture } from "@/domain/person";
 import type { MixerQueueItem } from "@/domain/types";
 import { useMixer, usePeople, useSettings } from "@/hooks";
 import { services } from "@/services";
@@ -82,19 +82,9 @@ export default function MixerReviewPage() {
   const save = async () => {
     if (!current || !values || !values.name.trim()) return;
     setSaving(true);
-    await services.people.create({
-      name: values.name.trim(),
-      metAt: values.metAt,
-      place: values.place,
-      howMet: values.howMet.trim() || session.title,
-      introducedById: values.introducedById,
-      interests: values.interests,
-      notes: values.notes.trim(),
-      source: "me",
-      closeness: "new",
-      cadenceDays: values.cadenceDays,
-      nextReachOutAt: addDays(new Date(), values.cadenceDays).toISOString(),
-    });
+    await services.people.create(
+      newPersonFromCapture({ ...values, howMet: values.howMet.trim() || session.title }, new Date()),
+    );
     await m.markSaved(current.id);
     toast(`Saved ${values.name.trim().split(" ")[0]}`);
     setSaved((n) => n + 1);
@@ -153,12 +143,11 @@ export default function MixerReviewPage() {
 
       {values && (
         <CaptureForm
+          key={current.id}
           values={values}
           onChange={(patch) => setValues((v) => (v ? { ...v, ...patch } : v))}
           people={people}
           now={now}
-          onUseLocation={() => undefined}
-          locating={false}
           autoFilled
         />
       )}

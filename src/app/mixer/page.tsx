@@ -30,10 +30,14 @@ export default function MixerPage() {
     if (!needsSession || starting.current) return;
     starting.current = true;
     void (async () => {
-      const pos = await services.location.getCurrentPosition();
-      const label = await services.location.reverseLabel(pos.lat, pos.lng);
-      await start("Mixer", { label, lat: pos.lat, lng: pos.lng });
-      starting.current = false;
+      try {
+        const pos = await services.location.getCurrentPosition();
+        const label = await services.location.reverseLabel(pos.lat, pos.lng);
+        await start("Mixer", { label, lat: pos.lat, lng: pos.lng });
+      } finally {
+        // Allow a retry on the next render if anything above threw.
+        starting.current = false;
+      }
     })();
   }, [needsSession, start]);
 
@@ -71,15 +75,7 @@ export default function MixerPage() {
 
       <section className="flex items-center gap-3 rounded-card border border-line bg-card p-4">
         <div className="min-w-0 flex-1">
-          <label htmlFor="mixer-title" className="sr-only">
-            Event name
-          </label>
-          <input
-            id="mixer-title"
-            value={session.title}
-            onChange={(e) => void m.rename(e.target.value)}
-            className="w-full bg-transparent font-heading text-xl font-bold text-ink focus-visible:outline-none"
-          />
+          <EventTitle key={session.id} title={session.title} onCommit={(t) => void m.rename(t)} />
           <p className="text-sm text-muted">{session.place.label} · place and time added to everyone</p>
         </div>
         <div className="text-center">
@@ -184,6 +180,37 @@ export default function MixerPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+/**
+ * Editable event name. Keeps its own draft while typing and commits on blur
+ * or Enter — binding the input straight to the async store would reset the
+ * caret and drop keystrokes.
+ */
+function EventTitle({ title, onCommit }: { title: string; onCommit: (title: string) => void }) {
+  const [draft, setDraft] = useState(title);
+  const commit = () => {
+    const t = draft.trim() || "Mixer";
+    setDraft(t);
+    if (t !== title) onCommit(t);
+  };
+  return (
+    <>
+      <label htmlFor="mixer-title" className="sr-only">
+        Event name
+      </label>
+      <input
+        id="mixer-title"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        }}
+        className="w-full bg-transparent font-heading text-xl font-bold text-ink focus-visible:outline-none"
+      />
+    </>
   );
 }
 
