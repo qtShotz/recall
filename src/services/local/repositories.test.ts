@@ -20,6 +20,26 @@ describe("LocalStore seeding", () => {
     expect(await again.people.list()).toEqual([]);
   });
 
+  it("keeps people captured before the first seed (e.g. a self-add via the public page)", async () => {
+    const { store } = make();
+    const noor = await store.people.create({
+      name: "Noor Haddad",
+      metAt: now.toISOString(),
+      place: { label: "Dorm mixer" },
+      howMet: "Added themselves via my link",
+      interests: ["tennis"],
+      notes: "",
+      source: "self-added",
+      closeness: "new",
+      cadenceDays: 21,
+      nextReachOutAt: now.toISOString(),
+    });
+    await store.seed();
+    const ids = (await store.people.list()).map((p) => p.id);
+    expect(ids).toContain(noor.id);
+    expect(ids).toContain("p_jake");
+  });
+
   it("treats a pre-`seeded` document with people as already seeded", async () => {
     const storage = new MemoryStorage();
     storage.set(STORAGE_KEY, JSON.stringify({ people: [{ id: "x", name: "X" }] }));
