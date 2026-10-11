@@ -28,11 +28,11 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | Route          | Screen                                                                   |
 | -------------- | ------------------------------------------------------------------------ |
 | `/`            | People (home): search, chips, reach-out banner, heads-up, recently met   |
-| `/map`         | Map — placeholder                                                        |
+| `/map`         | Leaflet/OpenStreetMap of everyone you've met, grouped into place pins; search, Last 30 days / Same day / By interest, locate me, place sheet |
 | `/capture`     | New person: voice or typed capture, AI-filled form, save → profile (full screen) |
 | `/mixer`       | Mixer mode: event session, live timer, quick "Name, one thing" queue (full screen) |
 | `/mixer/review` | Walks the mixer queue one person at a time and saves each (full screen) |
-| `/timeline`    | Timeline — placeholder                                                   |
+| `/timeline`    | Week / Month / Semester timeline grouped by day and place; `?place=` pre-filters (linked from the map) |
 | `/network`     | Network — placeholder                                                    |
 | `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
 | `/people/[id]/nudge` | Reach out: suggested messages (or give-first help for an upcoming life event), Send in Messages / Snooze / Done (full screen) |
