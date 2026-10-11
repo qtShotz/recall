@@ -25,6 +25,11 @@ export function isFullScreenRoute(pathname: string): boolean {
   return FULL_SCREEN_ROUTES.some((re) => re.test(pathname));
 }
 
+/** Pages the other person opens on their own device: no owner-only overlays (lock, welcome). */
+export function isPublicRoute(pathname: string): boolean {
+  return /^\/add\//.test(pathname);
+}
+
 /** Phone viewport the UI is designed for (and framed to on desktop). */
 export const PHONE_WIDTH = 390;
 export const PHONE_HEIGHT = 844;

@@ -27,8 +27,8 @@ export function useDemo() {
       await services.settings.update({ welcomeSeenAt: new Date().toISOString() });
     },
     setShowMockBadges: (showMockBadges: boolean) => services.settings.update({ showMockBadges }),
-    resetDemoData: () => services.demo?.reset(),
-    loadEmptyAccount: () => services.demo?.clear(),
+    resetDemoData: async () => services.demo?.reset(),
+    loadEmptyAccount: async () => services.demo?.clear(),
     /** MOCK: every pending side says yes. Returns how many intros changed. */
     simulateIntroReplies: async () => {
       const patches = simulatedReplies(await services.intros.list());
@@ -40,7 +40,7 @@ export function useDemo() {
       const settings = await services.settings.get();
       if (settings.recapMode === "never") await services.settings.update({ recapMode: "before-events" });
     },
-    deleteEverything: () => services.demo?.clear(),
+    deleteEverything: async () => services.demo?.clear(),
     exportData: () => services.backup.download(),
   };
 }

@@ -121,7 +121,12 @@ function PersonScreen() {
       <AlsoConnected connections={p.connected} />
 
       <AddNoteSheet open={sheet === "note"} onClose={close} onSave={p.addNote} />
-      <MoreSheet open={sheet === "more"} onClose={close} onPick={setSheet} />
+      <MoreSheet
+        open={sheet === "more"}
+        onClose={close}
+        onPick={setSheet}
+        privacyHref={`/privacy?from=${encodeURIComponent(`/people/${person.id}`)}`}
+      />
       {sheet === "edit" && (
         <EditPersonSheet open person={person} onClose={close} onSave={p.update} />
       )}
