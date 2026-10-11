@@ -10,12 +10,15 @@ export function usePeople() {
   useEffect(ensureStarted, []);
   const people = useDataStore((s) => s.people);
   const loaded = useDataStore((s) => s.loaded);
+  const now = useDataStore((s) => s.now);
 
-  const due = useMemo(() => sortByDue(people.filter((p) => isDue(p))), [people]);
+  const due = useMemo(() => sortByDue(people.filter((p) => isDue(p, now))), [people, now]);
 
   return {
     people,
     loaded,
+    /** Client-side "now"; pass to date helpers instead of calling new Date(). */
+    now,
     due,
     create: (input: NewPerson) => services.people.create(input),
     update: (id: string, patch: Patch<Person>) => services.people.update(id, patch),
