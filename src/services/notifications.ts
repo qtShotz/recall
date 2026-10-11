@@ -1,6 +1,6 @@
 import { isDue, nextReachOutAfterContact } from "@/domain/dates";
-import type { ISODate, Person } from "@/domain/types";
-import type { PeopleRepository } from "./repositories";
+import type { AppReminder, ISODate, Person } from "@/domain/types";
+import type { PeopleRepository, ReminderRepository } from "./repositories";
 
 export interface Reminder {
   personId: string;
@@ -11,19 +11,25 @@ export interface Reminder {
 export interface NotificationService {
   /** Remind me to reach out to `personId` on `date`. */
   schedule(personId: string, date: ISODate): Promise<void>;
-  /** All upcoming and overdue reminders, soonest first. */
+  /** All upcoming and overdue per-person reminders, soonest first. */
   list(): Promise<Reminder[]>;
   /** Contact happened: push the next reminder out by the person's cadence. */
   markDone(personId: string): Promise<Person>;
+  /** A general reminder, e.g. "Finish your mixer notes" at 9 PM. */
+  remind(title: string, at: ISODate, href?: string): Promise<AppReminder>;
+  listReminders(): Promise<AppReminder[]>;
+  dismissReminder(id: string): Promise<void>;
 }
 
 /**
- * MOCK: in-app only. There is no real push/OS notification; reminders are
- * derived from each person's nextReachOutAt so the data stays in one place.
+ * MOCK: in-app only. There is no real push/OS notification; per-person
+ * reminders are derived from nextReachOutAt and general reminders live in
+ * the local repository and show as a banner on the People screen.
  */
 export class InAppNotificationService implements NotificationService {
   constructor(
     private people: PeopleRepository,
+    private reminders: ReminderRepository,
     private now: () => Date = () => new Date(),
   ) {}
 
@@ -45,5 +51,21 @@ export class InAppNotificationService implements NotificationService {
     return this.people.update(personId, {
       nextReachOutAt: nextReachOutAfterContact(person, this.now()),
     });
+  }
+
+  async remind(title: string, at: ISODate, href?: string) {
+    // One reminder per title: re-scheduling replaces the old one.
+    for (const r of await this.reminders.list()) {
+      if (r.title === title) await this.reminders.delete(r.id);
+    }
+    return this.reminders.create({ title, at, href });
+  }
+
+  listReminders() {
+    return this.reminders.list();
+  }
+
+  dismissReminder(id: string) {
+    return this.reminders.delete(id);
   }
 }

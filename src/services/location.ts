@@ -4,6 +4,8 @@ import { DEMO_PLACES } from "./seed";
 export interface Position {
   lat: number;
   lng: number;
+  /** "device" when geolocation answered; "fallback" when denied/unavailable. */
+  source?: "device" | "fallback";
 }
 
 export interface LocationService {
@@ -18,6 +20,7 @@ export interface LocationService {
 export const DEMO_POSITION: Position = {
   lat: DEMO_PLACES.studentUnion.lat,
   lng: DEMO_PLACES.studentUnion.lng,
+  source: "fallback",
 };
 
 const KNOWN_PLACES: Place[] = Object.values(DEMO_PLACES);
@@ -42,7 +45,8 @@ export class BrowserLocationService implements LocationService {
     if (typeof navigator === "undefined" || !navigator.geolocation) return DEMO_POSITION;
     return new Promise((resolve) => {
       navigator.geolocation.getCurrentPosition(
-        (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+        (pos) =>
+          resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, source: "device" }),
         // MOCK: permission denied or unavailable → pretend we're at the Student Union.
         () => resolve(DEMO_POSITION),
         { timeout: 5000, maximumAge: 60_000 },
