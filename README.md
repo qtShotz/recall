@@ -29,7 +29,9 @@ Open http://localhost:3000. On desktop the app renders inside a phone-shaped fra
 | -------------- | ------------------------------------------------------------------------ |
 | `/`            | People (home): search, chips, reach-out banner, heads-up, recently met   |
 | `/map`         | Map — placeholder                                                        |
-| `/capture`     | Capture someone (full screen, no tab bar) — placeholder                  |
+| `/capture`     | New person: voice or typed capture, AI-filled form, save → profile (full screen) |
+| `/mixer`       | Mixer mode: event session, live timer, quick "Name, one thing" queue (full screen) |
+| `/mixer/review` | Walks the mixer queue one person at a time and saves each (full screen) |
 | `/timeline`    | Timeline — placeholder                                                   |
 | `/network`     | Network — placeholder                                                    |
 | `/people/[id]` | Person profile: reach-out card, how you met, interests, private notes, self-added bio and links, add note / edit / cadence / life event / delete |
