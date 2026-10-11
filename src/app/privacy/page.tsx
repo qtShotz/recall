@@ -37,9 +37,12 @@ function PrivacyScreen() {
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Where "back" goes: the profile that opened us, else People. Same-origin paths only.
+  // Where "back" goes: the profile that opened us, else People. Same-origin
+  // paths only, and not a profile that was deleted from this screen.
   const from = params.get("from");
-  const back = from && from.startsWith("/") && !from.startsWith("//") ? from : "/";
+  const fromPersonId = from?.match(/^\/people\/([^/?#]+)/)?.[1];
+  const fromExists = !fromPersonId || people.some((p) => p.id === fromPersonId);
+  const back = from && from.startsWith("/") && !from.startsWith("//") && fromExists ? from : "/";
 
   if (!loaded) return <main className="flex-1" aria-busy="true" />;
 

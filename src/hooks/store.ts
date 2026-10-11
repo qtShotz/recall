@@ -83,10 +83,11 @@ export function ensureStarted() {
   const { refresh } = useDataStore.getState();
   void (async () => {
     await services.demo?.seed();
-    await refresh();
-    // Decided once per open, not on every refresh.
-    const { settings } = useDataStore.getState();
+    // Decided once per open, not on every refresh, and before any content
+    // renders so a locked notebook never flashes.
+    const settings = await services.settings.get();
     useDataStore.setState({ locked: settings.faceLock, welcomeOpen: !settings.welcomeSeenAt });
+    await refresh();
   })();
   services.changes.subscribe(() => void refresh());
   // Keep "now" moving while the app sits open so Due states roll over
