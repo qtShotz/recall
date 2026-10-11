@@ -31,6 +31,8 @@ export interface PeopleRepository {
   get(id: string): Promise<Person | undefined>;
   create(input: NewPerson): Promise<Person>;
   update(id: string, patch: Patch<Person>): Promise<Person>;
+  /** Several updates in one write (one change notification). */
+  updateMany(updates: { id: string; patch: Patch<Person> }[]): Promise<void>;
   delete(id: string): Promise<void>;
   search(query: string, filters?: PeopleSearchFilters): Promise<Person[]>;
 }

@@ -29,6 +29,8 @@ import { defaultStorage, type KeyValueStorage } from "./storage";
 export const STORAGE_KEY = "recall.v1";
 
 interface Document {
+  /** True once demo data has been loaded; an emptied notebook stays empty. */
+  seeded: boolean;
   people: Person[];
   intros: Intro[];
   gatherings: Gathering[];
@@ -39,6 +41,7 @@ interface Document {
 
 function emptyDocument(): Document {
   return {
+    seeded: false,
     people: [],
     intros: [],
     gatherings: [],
@@ -73,10 +76,12 @@ export class LocalStore implements ChangeSource, Seedable {
     if (!raw) return emptyDocument();
     try {
       const parsed = JSON.parse(raw) as Partial<Document>;
-      // New settings keys get their defaults when loading an older document.
+      // New keys get their defaults when loading an older document. A
+      // document written before `seeded` existed counts as seeded if it has people.
       return {
         ...emptyDocument(),
         ...parsed,
+        seeded: parsed.seeded ?? (parsed.people?.length ?? 0) > 0,
         settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
       };
     } catch {
@@ -99,13 +104,14 @@ export class LocalStore implements ChangeSource, Seedable {
   // --- demo data ---------------------------------------------------------
 
   async seed() {
-    if (this.doc.people.length > 0) return;
+    if (this.doc.seeded) return;
     await this.reset();
   }
 
   async reset() {
     const now = this.now();
     this.doc = {
+      seeded: true,
       people: seedPeople(now),
       intros: seedIntros(now),
       gatherings: seedGatherings(now),
@@ -133,8 +139,18 @@ export class LocalStore implements ChangeSource, Seedable {
       this.commit();
       return updated;
     },
+    updateMany: async (updates) => {
+      for (const { id, patch } of updates) {
+        const idx = this.indexOf(this.doc.people, id, "Person");
+        this.doc.people[idx] = { ...this.doc.people[idx], ...patch, id };
+      }
+      if (updates.length > 0) this.commit();
+    },
     delete: async (id) => {
-      this.doc.people = this.doc.people.filter((p) => p.id !== id);
+      this.doc.people = this.doc.people
+        .filter((p) => p.id !== id)
+        // Nobody can be "introduced by" someone who no longer exists.
+        .map((p) => (p.introducedById === id ? { ...p, introducedById: undefined } : p));
       this.doc.intros = this.doc.intros.filter((i) => i.personAId !== id && i.personBId !== id);
       this.doc.gatherings = this.doc.gatherings.map((g) => ({
         ...g,

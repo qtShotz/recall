@@ -22,7 +22,7 @@ export function useSettings() {
       const next = await services.settings.update(patch);
       const people = await services.people.list();
       const updates = applyCadenceRules(people, next);
-      for (const u of updates) await services.people.update(u.id, u.patch);
+      await services.people.updateMany(updates);
       return updates.length;
     },
   };
