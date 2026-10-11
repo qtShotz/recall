@@ -16,7 +16,7 @@ export function PersonRow({ person, now }: { person: Person; now: Date }) {
   return (
     <li>
       <Link
-        href={`/person/${person.id}`}
+        href={`/people/${person.id}`}
         className="flex min-h-11 items-center gap-3.5 px-4 py-3.5 hover:bg-background/60"
       >
         <Avatar name={person.name} size="md" />
