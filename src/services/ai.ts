@@ -1,5 +1,5 @@
 import { daysUntil } from "@/domain/dates";
-import type { Intro, Me, NudgeKind, NudgeSuggestion, Person } from "@/domain/types";
+import type { Intro, LifeEvent, Me, NudgeKind, NudgeSuggestion, Person } from "@/domain/types";
 
 /** What parseNote() can pull out of a free-text capture. */
 export interface PersonDraft {
@@ -21,7 +21,10 @@ export interface GuestSuggestion {
 
 export interface AiService {
   parseNote(text: string): Promise<PersonDraft>;
+  /** Up to three ready-to-send openers built from their interests and notes. */
   suggestNudges(person: Person, me: Me): Promise<NudgeSuggestion[]>;
+  /** "Give-first" messages for an upcoming life event: good luck, offer help, follow up. */
+  suggestGiveFirst(person: Person, event: LifeEvent): Promise<NudgeSuggestion[]>;
   /** Pairs of people who don't know each other but share something. */
   suggestIntro(people: Person[]): Promise<IntroCandidate[]>;
   /** Ranks `people` by fit for a gathering described by `prompt`. */
@@ -96,6 +99,7 @@ export class MockAiService implements AiService {
     const out: NudgeSuggestion[] = [];
     const first = person.name.split(" ")[0];
     const shared = person.interests.filter((i) => me.interests.includes(i));
+    const place = person.place.label.replace(/^the /i, "");
     const push = (kind: NudgeKind, label: string, text: string) =>
       out.push({ id: `n_${person.id}_${out.length + 1}`, personId: person.id, kind, label, text });
 
@@ -104,43 +108,78 @@ export class MockAiService implements AiService {
       /\bwants? to (?:start|build|launch|make|run|open)?\s*(?:a|an|the)?\s*([^.;,\n]+)/i,
     );
     if (intent) {
-      push("generic", "Ask about it", `Ask how the ${intent[1].trim()} is going.`);
-    }
-
-    const now = this.now();
-    for (const ev of person.lifeEvents ?? []) {
-      const d = daysUntil(ev.date, now);
-      if (d >= 0 && d <= 7) {
-        push("life-event", "Coming up", `Wish ${first} luck — ${ev.text.toLowerCase()}.`);
-      } else if (d < 0 && d >= -21) {
-        push("life-event", "Follow up", `Ask ${first} how it went: ${ev.text.toLowerCase()}.`);
-      }
-    }
-
-    if (person.interests.includes("podcasts")) {
+      const thing = intent[1].trim();
+      const noun = thing.split(/\s+/).at(-1) ?? "project";
       push(
-        "podcast",
-        "Send an episode",
-        `Send ${first} a podcast episode about ${person.interests.find((i) => i !== "podcasts") ?? "startups"}.`,
+        "generic",
+        `Ask about the ${noun}`,
+        `Hey ${first}! Did you ever start that ${thing}? I'd love to hear how it's going.`,
       );
     }
+
+    // A recent life event is worth a follow-up before any interest talk.
+    const now = this.now();
+    const past = (person.lifeEvents ?? [])
+      .map((e) => ({ e, d: daysUntil(e.date, now) }))
+      .find(({ d }) => d < 0 && d >= -7);
+    if (past) {
+      push("life-event", "Follow up", `How did the ${past.e.text.toLowerCase()} go? Been thinking about it.`);
+    }
+
+    if (person.interests.includes("boba")) {
+      push("activity", "Boba invite", `Boba after class Thursday? I know a spot near the ${place}.`);
+    }
     if (shared.includes("tennis")) {
-      push("activity", "Play tennis", `Ask ${first} to hit at the courts this weekend.`);
+      push(
+        "activity",
+        "Shared interest: tennis",
+        "Want to hit some balls this weekend? Courts are free Saturday morning.",
+      );
     }
-    if (shared.includes("boba") || person.interests.includes("boba")) {
-      push("activity", "Grab boba", `Invite ${first} for boba near the Student Union.`);
+    if (person.interests.includes("podcasts") && !intent) {
+      push("podcast", "Podcast swap", "Heard any good episodes lately? I need something for the walk to class.");
     }
-    if (person.interests.includes("film analysis")) {
-      push("activity", "Film night", `See if ${first} wants to catch a film this week.`);
+    if (person.interests.includes("film analysis") || person.interests.includes("film club")) {
+      push("activity", "Film night", "Film club this week? I still owe you a hot take on the last one.");
     }
     if (person.interests.includes("hiking")) {
-      push("activity", "Go hiking", `Plan a Saturday hike with ${first}.`);
+      push("activity", "Hike", "Up for a Saturday hike? Weather looks good this weekend.");
+    }
+    for (const i of person.interests) {
+      if (out.length >= 3) break;
+      if (["boba", "tennis", "podcasts", "film analysis", "film club", "hiking"].includes(i)) continue;
+      push("generic", `Ask about ${i}`, `How's the ${i} stuff going? Still want to hear more about it.`);
     }
 
     if (out.length === 0) {
-      push("generic", "Check in", `Ask ${first} how ${person.interests[0] ?? "things"} is going.`);
+      push("generic", "Check in", `Hey ${first}, it's been a while — how have things been since ${place}?`);
     }
-    return out.slice(0, 4);
+    return out.slice(0, 3);
+  }
+
+  async suggestGiveFirst(person: Person, event: LifeEvent): Promise<NudgeSuggestion[]> {
+    const first = person.name.split(" ")[0];
+    const dayLong = new Date(event.date).toLocaleDateString("en-US", { weekday: "long" });
+    const isInterview = /interview/i.test(event.text);
+    const topic = person.interests.find((i) => ["fintech", "investing", "robotics", "startups"].includes(i));
+    const mk = (n: number, label: string, text: string): NudgeSuggestion => ({
+      id: `g_${person.id}_${n}`,
+      personId: person.id,
+      kind: "life-event",
+      label,
+      text,
+    });
+    return [
+      mk(1, "Good luck", `Thinking of you for ${dayLong}. You've got this, ${first}.`),
+      mk(
+        2,
+        isInterview ? "Offer practice" : "Offer help",
+        isInterview
+          ? `Want to run through a few ${topic ? `${topic} ` : ""}questions before ${dayLong}? I'm free tomorrow after class.`
+          : `Anything I can do to help before ${dayLong}? Happy to lend a hand.`,
+      ),
+      mk(3, "Follow up after", "Tell me how it goes. Coffee's on me after."),
+    ];
   }
 
   async suggestIntro(people: Person[]): Promise<IntroCandidate[]> {

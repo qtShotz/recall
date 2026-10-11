@@ -79,6 +79,7 @@ export interface Settings {
   weeklyDigest: boolean;
   /** 24h "HH:MM" local times. */
   quietHours: { start: string; end: string };
+  quietHoursEnabled: boolean;
   faceLock: boolean;
   recapMode: RecapMode;
 }

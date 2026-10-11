@@ -2,6 +2,8 @@ export { usePeople } from "./usePeople";
 export { usePerson } from "./usePerson";
 export { useSettings } from "./useSettings";
 export { useNudges } from "./useNudges";
+export { useGiveFirst } from "./useGiveFirst";
+export { useNotifications } from "./useNotifications";
 export { useIntros } from "./useIntros";
 export { useMixer } from "./useMixer";
 export { useReminders } from "./useReminders";

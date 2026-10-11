@@ -22,6 +22,7 @@
 import { MockAiService, type AiService } from "./ai";
 import { LocalStore } from "./local/repositories";
 import { BrowserLocationService, type LocationService } from "./location";
+import { BrowserMessagingService, type MessagingService } from "./messaging";
 import { InAppNotificationService, type NotificationService } from "./notifications";
 import type {
   ChangeSource,
@@ -56,6 +57,7 @@ export interface Services {
   ai: AiService;
   notifications: NotificationService;
   share: ShareService;
+  messaging: MessagingService;
 }
 
 function resolveMode(): DataMode {
@@ -85,6 +87,7 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         ai: new MockAiService(),
         notifications: new InAppNotificationService(store.people, store.reminders),
         share: new LocalShareService(store.people),
+        messaging: new BrowserMessagingService(),
       };
     }
   }
@@ -96,6 +99,7 @@ export const services: Services = createServices();
 export { ME };
 export type * from "./ai";
 export type * from "./location";
+export type * from "./messaging";
 export type * from "./notifications";
 export type * from "./repositories";
 export type * from "./share";
