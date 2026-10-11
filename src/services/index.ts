@@ -26,6 +26,7 @@ import { LocalStore } from "./local/repositories";
 import { BrowserLocationService, type LocationService } from "./location";
 import { BrowserMessagingService, type MessagingService } from "./messaging";
 import { InAppNotificationService, type NotificationService } from "./notifications";
+import { BrowserPwaService, type PwaService } from "./pwa";
 import type {
   ChangeSource,
   GatheringRepository,
@@ -61,6 +62,7 @@ export interface Services {
   share: ShareService;
   messaging: MessagingService;
   backup: BackupService;
+  pwa: PwaService;
 }
 
 function resolveMode(): DataMode {
@@ -93,6 +95,7 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         share: new LocalShareService(store.people, location),
         messaging: new BrowserMessagingService(),
         backup: new BrowserBackupService({ me: ME, ...store }),
+        pwa: new BrowserPwaService(),
       };
     }
   }
@@ -107,6 +110,7 @@ export type * from "./backup";
 export type * from "./location";
 export type * from "./messaging";
 export type * from "./notifications";
+export type * from "./pwa";
 export type * from "./repositories";
 export type * from "./share";
 export type * from "./voice";

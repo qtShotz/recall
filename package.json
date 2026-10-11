@@ -9,7 +9,10 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --project=smoke",
+    "screenshots": "playwright test --project=screenshots",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "d3-force": "^3.0.0",
@@ -39,5 +42,8 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
