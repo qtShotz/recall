@@ -97,13 +97,10 @@ export interface TimelineDay {
 
 /** "Today", "Yesterday", or "Sat, Oct 4". */
 export function dayLabel(iso: string, now: Date): string {
-  const d = daysSince(iso, now);
-  const same = dayKey(iso) === dayKey(now.toISOString());
-  if (same) return "Today";
+  if (dayKey(iso) === dayKey(now.toISOString())) return "Today";
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
   if (dayKey(iso) === dayKey(yesterday.toISOString())) return "Yesterday";
-  void d;
   return formatLongDate(iso);
 }
 
@@ -124,18 +121,19 @@ export function timelineDays(
     if (d < 0 || d > limit) return false;
     return !placeFilter || placeKey(p.place.label) === placeKey(placeFilter);
   });
-  const days = new Map<string, Map<string, Person[]>>();
+  // Day key → place key → people. Sorted by a real timestamp, not by
+  // parsing the toDateString() key (which not every engine accepts).
+  const days = new Map<string, { at: number; byPlace: Map<string, Person[]> }>();
   for (const p of inRange) {
     const dk = dayKey(p.metAt);
-    const byPlace = days.get(dk) ?? new Map<string, Person[]>();
-    const list = byPlace.get(placeKey(p.place.label)) ?? [];
-    list.push(p);
-    byPlace.set(placeKey(p.place.label), list);
-    days.set(dk, byPlace);
+    const day = days.get(dk) ?? { at: new Date(p.metAt).getTime(), byPlace: new Map() };
+    const pk = placeKey(p.place.label);
+    day.byPlace.set(pk, [...(day.byPlace.get(pk) ?? []), p]);
+    days.set(dk, day);
   }
   return [...days.entries()]
-    .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime())
-    .map(([dk, byPlace]) => {
+    .sort((a, b) => b[1].at - a[1].at)
+    .map(([dk, { byPlace }]) => {
       const entries: TimelineEntry[] = [...byPlace.values()].map((group) => {
         const first = group[0];
         const via = first.introducedById ? byName(first.introducedById) : undefined;
