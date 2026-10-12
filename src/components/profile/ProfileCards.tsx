@@ -68,10 +68,10 @@ export function NextReachOutCard({
   const when = dueLabel(person, now).replace(/^Due /, "").replace(/^Due today$/i, "today");
   return (
     <section className="rounded-card bg-amber-tint p-4">
-      <div className="mb-1 flex items-baseline justify-between gap-3 text-xs font-bold uppercase tracking-wider text-amber-text">
-        <span className="whitespace-nowrap">Next reach-out</span>
-        <span className="text-right">
-          {when} · {cadenceLabel(person.cadenceDays)}
+      <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-amber-text">
+        <span className="truncate">Next reach-out</span>
+        <span className="shrink-0 rounded-full bg-amber px-2 py-0.5 text-[11px]" title={cadenceLabel(person.cadenceDays)}>
+          {when}
         </span>
       </div>
       <p className="text-base leading-snug">
@@ -125,7 +125,7 @@ export function InterestsCard({ person, shared }: { person: Person; shared: stri
         {sorted.map((i) => (
           <li
             key={i}
-            className={`rounded-full px-4 py-2 text-sm font-medium ${
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${
               isShared(i) ? "bg-brand text-white" : "bg-background text-ink"
             }`}
           >

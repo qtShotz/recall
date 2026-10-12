@@ -19,9 +19,9 @@ export default function NetworkPage() {
   const top = suggestions[0];
 
   return (
-    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-6">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-4">
       <header className="flex items-baseline justify-between gap-3">
-        <h1 className="text-4xl">Network</h1>
+        <h1 className="text-[34px]">Network</h1>
         <ul className="flex items-center gap-3 text-sm text-muted" aria-label="Clusters">
           {CLUSTERS.map((c) => (
             <li key={c.key} className="flex items-center gap-1.5">
@@ -32,7 +32,7 @@ export default function NetworkPage() {
         </ul>
       </header>
 
-      <div className="relative -mx-2 flex-1" aria-busy={!loaded}>
+      <div className="relative -mx-2 flex flex-1 items-center justify-center" aria-busy={!loaded}>
         {loaded && people.length === 0 ? (
           <p className="px-6 py-16 text-center text-sm text-muted">
             Capture a few people and your network appears here.
@@ -74,32 +74,32 @@ export default function NetworkPage() {
       </div>
 
       {top ? (
-        <section className="rounded-card border border-line bg-card p-5">
+        <section className="rounded-card border border-line bg-card p-4">
           <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-text">
             <Sparkles aria-hidden className="size-4" />
             Possible intro
           </h2>
-          <p className="mt-2 text-lg leading-snug">
+          <p className="mt-1.5 text-base leading-snug">
             <strong>{firstName(top.a.name)}</strong> ({placeLabel(top.a.place.label)}) and{" "}
             <strong>{firstName(top.b.name)}</strong> ({placeLabel(top.b.place.label)}) both love{" "}
             {top.interest}, and they have never met.
           </p>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-3 flex gap-2">
             <Link
               href={`/intro/${top.a.id}/${top.b.id}`}
-              className="inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white"
+              className="inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white"
             >
               Suggest an intro
             </Link>
             <button
               type="button"
               onClick={() => void dismiss(top.a.id, top.b.id).then(() => toast("Hidden. You can suggest it from a profile later."))}
-              className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
             >
               Not now
             </button>
           </div>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-2 text-sm text-muted">
             Both are asked first. Nothing is shared unless they say yes.
           </p>
         </section>

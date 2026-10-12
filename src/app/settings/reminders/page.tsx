@@ -62,19 +62,19 @@ export default function ReminderSettingsPage() {
     (next: boolean) => void update({ [key]: next });
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href="/notifications" aria-label="Back" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Reminders</h1>
+        <h1 className="text-[28px]">Reminders</h1>
       </header>
-      <p className="text-base text-muted">
+      <p className="text-sm text-muted">
         How often should Recall nudge you to reach out? Set a default, then change it for anyone.
       </p>
 
-      <section className="rounded-card border border-line bg-card p-4">
-        <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-muted">Default for new people</h2>
+      <section className="rounded-card border border-line bg-card px-4 py-3">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Default for new people</h2>
         <div role="radiogroup" aria-label="Default cadence" className="flex rounded-2xl bg-[#E8EBF1] p-1">
           {DEFAULT_CHOICES.map((c) => {
             const active = c.days === "custom" ? !isPreset : settings.defaultCadenceDays === c.days;
@@ -97,14 +97,14 @@ export default function ReminderSettingsPage() {
       </section>
 
       <section className="rounded-card border border-line bg-card">
-        <h2 className="px-4 pt-4 text-xs font-bold uppercase tracking-wider text-muted">By closeness</h2>
+        <h2 className="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-muted">By closeness</h2>
         <ul className="divide-y divide-line">
           {CLOSENESS.map((c) => (
             <li key={c.key}>
               <button
                 type="button"
                 onClick={() => setClosenessSheet(c.key)}
-                className="flex min-h-14 w-full items-center justify-between px-4 text-base"
+                className="flex min-h-12 w-full items-center justify-between px-4 text-base"
               >
                 <span>{c.label}</span>
                 <span className="inline-flex items-center gap-1 font-bold">
@@ -120,7 +120,7 @@ export default function ReminderSettingsPage() {
 
       <section className="divide-y divide-line rounded-card border border-line bg-card">
         <ToggleRow
-          title="Suggest ideas from their interests"
+          title="Ideas from their interests"
           detail="Boba, concerts, club events, shared hobbies"
           checked={settings.aiIdeasEnabled}
           onChange={toggle("aiIdeasEnabled")}
@@ -139,9 +139,9 @@ export default function ReminderSettingsPage() {
         />
       </section>
 
-      <section className="rounded-card bg-amber-tint p-4" aria-live="polite">
+      <section className="rounded-card bg-amber-tint px-4 py-3" aria-live="polite">
         <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-amber-text">Preview</h2>
-        <p className="text-base leading-snug">
+        <p className="text-sm leading-snug">
           <strong>Recall:</strong> {previewNudge(sample, settings).replace(/^Recall: /, "")}
         </p>
       </section>
@@ -221,7 +221,7 @@ function ToggleRow({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-3">
+    <div className="flex items-center justify-between gap-3 px-4 py-2">
       <div className="min-w-0">
         <p className="font-heading text-base font-bold">{title}</p>
         <p className="text-sm text-muted">{detail}</p>

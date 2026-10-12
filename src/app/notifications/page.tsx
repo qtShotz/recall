@@ -19,12 +19,12 @@ export default function NotificationsPage() {
   const nameOf = (id?: string) => people.find((p) => p.id === id)?.name;
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center justify-between">
         <Link href="/" aria-label="Back to People" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-2xl">Notifications</h1>
+        <h1 className="text-[28px]">Notifications</h1>
         <Link
           href="/settings/reminders"
           aria-label="Reminder settings"

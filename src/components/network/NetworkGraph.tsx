@@ -16,7 +16,7 @@ type SimNode = GraphNode & SimulationNodeDatum;
 type SimLink = SimulationLinkDatum<SimNode> & { kind: GraphLink["kind"]; reason?: string };
 
 const W = 390;
-const H = 460;
+const H = 430;
 const R = { you: 30, person: 24 };
 
 const clusterStyle = (c: GraphNode["cluster"]) =>

@@ -71,12 +71,12 @@ export default function GatherPage() {
 
   if (sent) {
     return (
-      <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+      <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
         <header className="flex items-center gap-2">
           <Link href="/" aria-label="Back to People" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
             <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
           </Link>
-          <h1 className="text-[32px]">Gather</h1>
+          <h1 className="text-[28px]">Gather</h1>
         </header>
         <section className="rounded-card bg-brand p-5 text-white">
           <p className="flex items-center gap-2 font-heading text-xl font-bold">
@@ -112,21 +112,21 @@ export default function GatherPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href="/" aria-label="Back to People" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Gather</h1>
+        <h1 className="text-[28px]">Gather</h1>
       </header>
 
       <label className="block">
-        <span className="mb-2 block font-heading text-lg font-bold">What do you want to do?</span>
+        <span className="mb-1.5 block font-heading text-base font-bold">What do you want to do?</span>
         <input
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Boba after class, Thursday"
-          className="h-14 w-full rounded-card border border-line bg-card px-4 text-lg text-ink placeholder:text-muted"
+          className="h-12 w-full rounded-card border border-line bg-card px-4 text-base text-ink placeholder:text-muted"
         />
       </label>
 
@@ -152,7 +152,7 @@ export default function GatherPage() {
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => toggle(g.person.id)}
-                  className="flex min-h-14 w-full items-center gap-3.5 px-4 py-3 text-left hover:bg-background/60"
+                  className="flex min-h-13 w-full items-center gap-3.5 px-4 py-2 text-left hover:bg-background/60"
                 >
                   <Avatar name={g.person.name} size="md" />
                   <span className="min-w-0 flex-1">
@@ -174,8 +174,8 @@ export default function GatherPage() {
         </ul>
       )}
 
-      <section className="flex items-center justify-between rounded-card border border-line bg-card px-4 py-3">
-        <span className="text-lg">Group size</span>
+      <section className="flex items-center justify-between rounded-card border border-line bg-card px-4 py-2">
+        <span className="text-base">Group size</span>
         <div role="radiogroup" aria-label="Group size" className="flex gap-2">
           {GROUP_SIZES.map((n) => (
             <button
@@ -194,12 +194,12 @@ export default function GatherPage() {
         </div>
       </section>
 
-      <div className="mt-auto flex flex-col gap-3 pt-2">
+      <div className="mt-auto flex flex-col gap-2 pt-1">
         <button
           type="button"
           onClick={send}
           disabled={chosen.length === 0 || !prompt.trim()}
-          className="inline-flex min-h-14 items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+          className="inline-flex min-h-13 items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
         >
           Send {chosen.length} {chosen.length === 1 ? "invite" : "invites"}
         </button>

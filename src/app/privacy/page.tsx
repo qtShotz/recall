@@ -82,29 +82,27 @@ function PrivacyScreen() {
     }
   };
 
-  const rowClass = "flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-lg font-bold";
+  const rowClass = "flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-base font-bold";
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-8 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <header className="flex items-center gap-2">
         <Link href={back} aria-label="Back" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-card">
           <ChevronLeft aria-hidden className="size-7" strokeWidth={2.25} />
         </Link>
-        <h1 className="text-[32px]">Privacy</h1>
+        <h1 className="text-[28px]">Privacy</h1>
       </header>
 
-      <section className="rounded-card bg-ink p-5 text-white">
-        <Lock aria-hidden className="size-9 text-[#5ED1BE]" strokeWidth={1.75} />
-        <h2 className="mt-4 text-[30px] leading-tight text-white">A private notebook for your social life</h2>
-        <p className="mt-3 text-lg leading-snug text-[#A9B2C3]">
-          No feed. No followers. No public profile. Nobody sees what you write.
-        </p>
+      <section className="rounded-card bg-ink p-4 text-white">
+        <Lock aria-hidden className="size-8 text-[#5ED1BE]" strokeWidth={1.75} />
+        <h2 className="mt-3 text-2xl leading-tight text-white">A private notebook for your social life</h2>
+        <p className="mt-1.5 text-base leading-snug text-[#A9B2C3]">No feed, no followers, no public profile.</p>
       </section>
 
       <ul className="divide-y divide-line rounded-card border border-line bg-card px-4">
         {PRIVACY_PROMISES.map((p) => (
-          <li key={p.lead} className="flex gap-3 py-4 text-lg leading-snug">
-            <Check aria-hidden className="mt-1 size-5 shrink-0 text-brand" strokeWidth={2.5} />
+          <li key={p.lead} className="flex gap-3 py-2 text-[15px] leading-snug">
+            <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={2.5} />
             <p>
               <strong className="font-bold">{p.lead}</strong> {p.rest}
             </p>
@@ -113,12 +111,12 @@ function PrivacyScreen() {
       </ul>
 
       <section className="divide-y divide-line rounded-card border border-line bg-card">
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 px-4 py-2">
           <div className="min-w-0">
-            <p className="font-heading text-lg font-bold">
+            <p className="font-heading text-base font-bold">
               Lock with Face ID <MockBadge what="Face ID; a lock screen with an Unlock button" />
             </p>
-            <p className="text-base text-muted">Ask each time {APP_NAME} opens</p>
+            <p className="text-sm text-muted">Ask each time {APP_NAME} opens</p>
           </div>
           <Switch checked={settings.faceLock} onChange={(next) => void setFaceLock(next)} label="Lock with Face ID" />
         </div>
@@ -132,7 +130,7 @@ function PrivacyScreen() {
         </button>
       </section>
 
-      <p className="mt-auto px-2 pt-6 text-center text-base leading-snug text-muted">
+      <p className="mt-auto px-2 pt-2 text-center text-sm leading-snug text-muted">
         If someone asks to be removed, delete them in two taps. Deleted means gone from your account, not hidden.
       </p>
 

@@ -70,6 +70,11 @@ h3 {
   outline-color: #fff;
 }
 
+/* Horizontal scrollers fade out at the right edge instead of clipping. */
+.fade-x {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
 /* --- Opening animation (cold open only; see components/Splash.tsx) ---------
    The splash: icon pops, wordmark and tagline rise, then the teal sweeps up.
    While the frame carries [data-opening], `.reveal` children stagger in by

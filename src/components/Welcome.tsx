@@ -81,7 +81,7 @@ export function Welcome() {
         <button
           type="button"
           onClick={() => (last ? done() : setIndex(index + 1))}
-          className="inline-flex min-h-14 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ink px-8 text-lg font-bold text-white"
+          className="inline-flex min-h-13 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-ink px-8 text-base font-bold text-white"
         >
           {last ? "Get started" : "Next"}
         </button>

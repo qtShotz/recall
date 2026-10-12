@@ -107,7 +107,7 @@ function NudgeScreen() {
   };
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-6 pt-4">
+    <main className="flex flex-1 flex-col gap-3 px-5 pb-6 pt-3">
       <Link
         href={`/people/${person.id}`}
         aria-label={`Back to ${person.name}`}
@@ -117,11 +117,11 @@ function NudgeScreen() {
       </Link>
 
       {give.event ? (
-        <section className="rounded-card bg-brand p-5 text-white">
+        <section className="rounded-card bg-brand p-4 text-white">
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#BDEBE1]">A nudge that gives</p>
           <div className="flex items-start gap-4">
             <Avatar name={person.name} size="lg" />
-            <h1 className="text-[28px] leading-tight text-white">
+            <h1 className="text-2xl leading-tight text-white">
               {first} has {/interview/i.test(give.event.text) ? "an interview" : "something on"}{" "}
               {new Date(give.event.date).toLocaleDateString("en-US", { weekday: "long" })}
             </h1>
@@ -132,17 +132,17 @@ function NudgeScreen() {
           </p>
         </section>
       ) : (
-        <section className="rounded-card bg-amber p-5">
+        <section className="rounded-card bg-amber p-4">
           <div className="flex items-start gap-4">
             <Avatar name={person.name} size="lg" />
             <div className="min-w-0">
-              <h1 className="text-[28px] leading-tight">Time to reach out to {first}</h1>
+              <h1 className="text-2xl leading-tight">Time to reach out to {first}</h1>
               <p className="mt-1 text-base text-amber-text">
                 You met {relativePast(person.metAt, p.now)} at the {person.place.label}
               </p>
             </div>
           </div>
-          <p className="mt-3 text-lg leading-snug">{heroBlurb(person)}</p>
+          <p className="mt-3 text-base leading-snug">{heroBlurb(person)}</p>
         </section>
       )}
 
@@ -154,7 +154,7 @@ function NudgeScreen() {
       {options.length === 0 ? (
         <p className="text-sm text-muted">Thinking of something to say…</p>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {options.map((n, i) => (
             <MessageOption
               key={n.id}
@@ -178,46 +178,41 @@ function NudgeScreen() {
         </div>
       )}
 
-      <div className="mt-2 flex gap-2">
+      <div className="mt-auto flex gap-2 pt-1">
         <button
           type="button"
           onClick={send}
           disabled={!current}
-          className="inline-flex min-h-14 flex-[1.6] items-center justify-center rounded-full bg-ink text-lg font-bold text-white disabled:opacity-40"
+          className="inline-flex min-h-13 flex-[1.6] items-center justify-center rounded-full bg-ink text-base font-bold text-white disabled:opacity-40"
         >
           Send in Messages
         </button>
         <button
           type="button"
           onClick={snooze}
-          className="inline-flex min-h-14 flex-1 items-center justify-center rounded-full border border-line bg-card text-lg font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
         >
           {give.event ? "Snooze" : "Snooze 3d"}
         </button>
       </div>
-      <button
-        type="button"
-        onClick={done}
-        className="min-h-11 text-base font-bold text-brand"
-      >
-        Done — reset to every {person.cadenceDays} days
-      </button>
-
-      {give.event ? (
-        <p className="text-center text-sm text-muted">
-          Add events like &ldquo;interview Thursday&rdquo; to anyone&apos;s profile and Recall will remember them.
-        </p>
-      ) : (
-        next && (
-          <Link
-            href={next.href}
-            className="inline-flex min-h-11 items-center justify-center gap-1 text-base font-bold text-brand"
-          >
-            Next up: {next.title.replace(/^Reach out to |^Ask /, "")} · {next.subtitle}
-            <ChevronRight aria-hidden className="size-4" />
-          </Link>
-        )
-      )}
+      <div className="flex items-center justify-between gap-3">
+        <button type="button" onClick={done} className="min-h-11 shrink-0 text-base font-bold text-brand">
+          Done · every {person.cadenceDays} days
+        </button>
+        {give.event ? (
+          <p className="min-w-0 truncate text-right text-sm text-muted">Add events to anyone&apos;s profile</p>
+        ) : (
+          next && (
+            <Link
+              href={next.href}
+              className="inline-flex min-h-11 min-w-0 items-center justify-end gap-1 text-right text-sm font-bold text-muted hover:text-ink"
+            >
+              <span className="truncate">Next: {next.title.replace(/^Reach out to |^Ask /, "")}</span>
+              <ChevronRight aria-hidden className="size-4 shrink-0" />
+            </Link>
+          )
+        )}
+      </div>
     </main>
   );
 }

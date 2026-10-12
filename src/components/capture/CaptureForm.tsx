@@ -42,7 +42,7 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-14 items-center gap-3 px-4">
+    <div className="flex min-h-12 items-center gap-3 px-4">
       <label htmlFor={htmlFor} className="min-w-20 shrink-0 whitespace-nowrap text-base text-muted">
         {label}
       </label>
@@ -98,7 +98,7 @@ export function CaptureForm({
     .slice(0, 16);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {autoFilled && (
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
           <Sparkles aria-hidden className="size-4 text-brand" />
@@ -181,7 +181,8 @@ export function CaptureForm({
         </p>
       )}
 
-      <ul className="flex flex-wrap gap-2" aria-label="Interests">
+      <ul className="flex flex-wrap items-center gap-2" aria-label="Interests">
+        <li className="mr-1 text-sm font-medium text-muted">Interests</li>
         {values.interests.map((i) => (
           <li key={i}>
             <span className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand-tint pl-4 pr-2 text-base font-medium text-brand-dark">
@@ -228,10 +229,10 @@ export function CaptureForm({
       <button
         type="button"
         onClick={() => setCadence(true)}
-        className="flex min-h-14 items-center justify-between gap-3 rounded-card bg-amber-tint px-4 text-base"
+        className="flex min-h-12 items-center justify-between gap-3 rounded-card bg-amber-tint px-4 text-base"
       >
-        <span className="text-left">Remind me to reach out</span>
-        <span className="inline-flex items-center gap-1 font-bold text-amber-text">
+        <span className="truncate text-left">Remind me</span>
+        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-amber-text">
           {cadenceText(values.cadenceDays)}
           <ChevronRight aria-hidden className="size-4" />
         </span>

@@ -72,9 +72,9 @@ export function SelfAddForm({
   const addLink = (kind: LinkKind) => set({ links: [...values.links, { kind, value: "" }] });
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <div>
-        <label htmlFor="sa-name" className="mb-2 block font-heading text-lg font-bold">
+        <label htmlFor="sa-name" className="mb-2 block font-heading text-base font-bold">
           Your name
         </label>
         <input
@@ -84,13 +84,13 @@ export function SelfAddForm({
           required
           autoComplete="name"
           placeholder="First and last"
-          className={`${inputClass} text-lg`}
+          className={inputClass}
         />
       </div>
 
       <div>
-        <p className="mb-2 font-heading text-lg font-bold">
-          What are you into? <span className="font-sans text-base font-normal text-muted">(optional)</span>
+        <p className="mb-2 font-heading text-base font-bold">
+          What are you into? <span className="font-sans text-sm font-normal text-muted">(optional)</span>
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Interests">
           {chips.map((i) => {
@@ -144,10 +144,10 @@ export function SelfAddForm({
 
       <div>
         <div className="mb-2 flex items-baseline justify-between">
-          <label htmlFor="sa-bio" className="font-heading text-lg font-bold">
-            About you <span className="font-sans text-base font-normal text-muted">(optional)</span>
+          <label htmlFor="sa-bio" className="font-heading text-base font-bold">
+            About you <span className="font-sans text-sm font-normal text-muted">(optional)</span>
           </label>
-          <span className="text-base text-muted" aria-live="polite">
+          <span className="text-sm text-muted" aria-live="polite">
             {values.bio.length} / {BIO_MAX}
           </span>
         </div>
@@ -156,16 +156,16 @@ export function SelfAddForm({
           value={values.bio}
           onChange={(e) => set({ bio: e.target.value.slice(0, BIO_MAX) })}
           maxLength={BIO_MAX}
-          rows={3}
+          rows={2}
           placeholder="A line or two in your own words"
-          className={`${inputClass} text-lg`}
+          className={inputClass}
         />
       </div>
 
       <div>
-        <p className="mb-2 font-heading text-lg font-bold">
+        <p className="mb-2 font-heading text-base font-bold">
           Links and contact{" "}
-          <span className="font-sans text-base font-normal text-muted">
+          <span className="font-sans text-sm font-normal text-muted">
             (optional · add only what you want to share)
           </span>
         </p>
@@ -190,7 +190,7 @@ export function SelfAddForm({
                     onChange={(e) => setLink(idx, e.target.value)}
                     placeholder={meta.placeholder}
                     aria-describedby={hint ? `${id}-hint` : undefined}
-                    className="min-h-11 min-w-0 flex-1 bg-transparent text-lg text-ink placeholder:text-muted focus-visible:outline-none"
+                    className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-muted focus-visible:outline-none"
                   />
                   <button
                     type="button"

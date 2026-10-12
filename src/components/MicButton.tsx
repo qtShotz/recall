@@ -19,7 +19,7 @@ export function MicButton({
   onInterim?: (text: string) => void;
   onFinal: (text: string) => void;
   onListeningChange?: (listening: boolean) => void;
-  size?: "lg" | "xl";
+  size?: "md" | "lg" | "xl";
   label?: string;
 }) {
   const [listening, setListening] = useState(false);
@@ -73,11 +73,12 @@ export function MicButton({
     }
   };
 
-  const dim = size === "xl" ? "size-[184px]" : "size-[144px]";
-  const inner = size === "xl" ? "size-[160px]" : "size-[124px]";
+  const dim = size === "xl" ? "size-[184px]" : size === "lg" ? "size-[144px]" : "size-[96px]";
+  const inner = size === "xl" ? "size-[160px]" : size === "lg" ? "size-[124px]" : "size-[80px]";
+  const icon = size === "md" ? "size-10" : "size-12";
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-2">
       <div
         className={`flex items-center justify-center rounded-full ${dim} ${listening ? "bg-amber-tint" : "bg-brand-tint"}`}
       >
@@ -97,7 +98,7 @@ export function MicButton({
           {listening ? (
             <Square aria-hidden className="size-10 fill-current" />
           ) : (
-            <Mic aria-hidden className="size-12" strokeWidth={1.75} />
+            <Mic aria-hidden className={icon} strokeWidth={1.75} />
           )}
         </button>
       </div>
