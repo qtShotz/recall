@@ -78,7 +78,7 @@ function TimelineScreen() {
       )}
 
       {loaded && days.length === 0 ? (
-        <p className="rounded-card border border-dashed border-line px-4 py-8 text-center text-sm text-muted">
+        <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-8 text-center text-sm text-muted">
           No one met {place ? `at ${place}` : ""} in the last {RANGE_DAYS[range]} days.
         </p>
       ) : (
@@ -102,7 +102,7 @@ function TimelineScreen() {
                     <Link
                       key={entry.place + entry.people[0].id}
                       href={`/people/${entry.people[0].id}`}
-                      className="flex min-h-14 items-center gap-3.5 rounded-card border border-line bg-card px-4 py-3.5 hover:border-muted"
+                      className="flex min-h-14 items-center gap-3.5 rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3.5 hover:border-muted"
                     >
                       <Avatar name={entry.people[0].name} size="lg" />
                       <span className="min-w-0">
@@ -115,7 +115,7 @@ function TimelineScreen() {
                   ) : (
                     <div
                       key={entry.place + entry.people[0].id}
-                      className="rounded-card border border-line bg-card px-4 py-3.5"
+                      className="rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3.5"
                     >
                       <div className="flex items-center gap-3.5">
                         <AvatarStack names={entry.people.map((p) => p.name)} size="lg" />

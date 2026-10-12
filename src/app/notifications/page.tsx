@@ -41,7 +41,7 @@ export default function NotificationsPage() {
           <p className="text-sm text-muted">Nobody is due and nothing is coming up.</p>
         </div>
       ) : (
-        <ul className="divide-y divide-line rounded-card border border-line bg-card">
+        <ul className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
           {items.map((item) => {
             const Icon = ICON[item.kind];
             const name = nameOf(item.personId);

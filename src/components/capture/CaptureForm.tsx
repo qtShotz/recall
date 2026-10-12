@@ -106,7 +106,7 @@ export function CaptureForm({
         </p>
       )}
 
-      <div className="divide-y divide-line rounded-card border border-line bg-card">
+      <div className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
         <Row label="Name" htmlFor="cap-name">
           <input
             id="cap-name"
@@ -217,7 +217,7 @@ export function CaptureForm({
             <button
               type="button"
               onClick={() => setAddingInterest(true)}
-              className="inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-muted px-4 text-base font-medium text-muted hover:border-ink hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card ring-1 ring-line text-muted shadow-card px-4 text-base font-medium text-muted hover:border-ink hover:text-ink"
             >
               <Plus aria-hidden className="size-4" />
               Add
@@ -248,7 +248,7 @@ export function CaptureForm({
           autoFocus
           className={`${inputClass} mb-3`}
         />
-        <ul className="max-h-72 divide-y divide-line overflow-y-auto">
+        <ul className="max-h-72 divide-y divide-line/70 overflow-y-auto">
           <li>
             <button
               type="button"

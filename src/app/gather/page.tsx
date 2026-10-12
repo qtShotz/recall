@@ -87,7 +87,7 @@ export default function GatherPage() {
             {sent.count} {sent.count === 1 ? "person" : "people"} for &ldquo;{sent.prompt}&rdquo;. Paste this into your group chat.
           </p>
         </section>
-        <section className="rounded-card border border-line bg-card p-4">
+        <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
           <p className="text-lg leading-snug">&ldquo;{sent.message}&rdquo;</p>
           <button
             type="button"
@@ -101,7 +101,7 @@ export default function GatherPage() {
             Copy message
           </button>
         </section>
-        <Link href="/" className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-card text-base font-medium">
+        <Link href="/" className="inline-flex min-h-12 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-medium">
           Done
         </Link>
         <p className="mt-auto text-center text-sm text-muted">
@@ -126,7 +126,7 @@ export default function GatherPage() {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Boba after class, Thursday"
-          className="h-12 w-full rounded-card border border-line bg-card px-4 text-base text-ink placeholder:text-muted"
+          className="h-12 w-full rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 text-base text-ink placeholder:text-muted"
         />
       </label>
 
@@ -142,7 +142,7 @@ export default function GatherPage() {
       {!guests || guests.forPrompt !== prompt ? (
         <p className="text-sm text-muted" aria-live="polite">Thinking about who&apos;d click…</p>
       ) : (
-        <ul className="divide-y divide-line rounded-card border border-line bg-card">
+        <ul className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
           {list.map((g) => {
             const on = selected?.has(g.person.id) ?? false;
             return (
@@ -174,7 +174,7 @@ export default function GatherPage() {
         </ul>
       )}
 
-      <section className="flex items-center justify-between rounded-card border border-line bg-card px-4 py-2">
+      <section className="flex items-center justify-between rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-2">
         <span className="text-base">Group size</span>
         <div role="radiogroup" aria-label="Group size" className="flex gap-2">
           {GROUP_SIZES.map((n) => (

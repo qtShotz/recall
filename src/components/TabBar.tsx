@@ -46,7 +46,7 @@ export function TabBar() {
     <nav
       aria-label="Main"
       style={{ "--i": 8 } as CSSProperties}
-      className="reveal sticky bottom-0 z-10 flex items-end border-t border-line bg-card px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2"
+      className="reveal sticky bottom-0 z-10 flex items-end border-t border-line/70 bg-card/92 px-2 pb-[max(env(safe-area-inset-bottom),12px)] pt-2 shadow-float backdrop-blur-md"
     >
       <TabLink {...people} active={isActive(people.href)} />
       <TabLink {...map} active={isActive(map.href)} />

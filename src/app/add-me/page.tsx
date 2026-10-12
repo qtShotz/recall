@@ -18,7 +18,7 @@ function Row({ id, name, detail }: { id: string; name: string; detail: string })
     <li>
       <Link
         href={`/people/${id}`}
-        className="flex min-h-13 items-center gap-3 rounded-card border border-line bg-card px-4 py-2.5 hover:border-muted"
+        className="flex min-h-13 items-center gap-3 rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-2.5 hover:border-muted"
       >
         <Avatar name={name} size="sm" />
         <span className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export default function AddMePage() {
         want. You add private notes afterward.
       </p>
 
-      <section className="flex flex-col items-center gap-2 rounded-card border border-line bg-card p-4">
+      <section className="flex flex-col items-center gap-2 rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
         {link ? (
           <QRCodeSVG
             value={link}
@@ -130,7 +130,7 @@ export default function AddMePage() {
         </button>
         <Link
           href={`/add/${ME.handle}`}
-          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
         >
           See their view
         </Link>
@@ -139,7 +139,7 @@ export default function AddMePage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Added themselves today</h2>
         {loaded && today.length === 0 ? (
-          <p className="rounded-card border border-dashed border-line px-4 py-3 text-center text-sm text-muted">
+          <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-3 text-center text-sm text-muted">
             No one yet today. Try &ldquo;See their view&rdquo; to see what they get.
           </p>
         ) : (

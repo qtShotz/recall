@@ -45,7 +45,7 @@ export default function NetworkPage() {
           <div
             role="dialog"
             aria-label={picked.name}
-            className="absolute inset-x-2 bottom-2 flex items-center gap-3 rounded-card border border-line bg-card p-3 shadow-lg"
+            className="absolute inset-x-2 bottom-2 flex items-center gap-3 rounded-card bg-card shadow-card ring-1 ring-line/60 p-3 shadow-lg"
           >
             <Avatar name={picked.name} size="md" />
             <span className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export default function NetworkPage() {
       </div>
 
       {top ? (
-        <section className="rounded-card border border-line bg-card p-4">
+        <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
           <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-text">
             <Sparkles aria-hidden className="size-4" />
             Possible intro
@@ -94,7 +94,7 @@ export default function NetworkPage() {
             <button
               type="button"
               onClick={() => void dismiss(top.a.id, top.b.id).then(() => toast("Hidden. You can suggest it from a profile later."))}
-              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
             >
               Not now
             </button>
@@ -105,7 +105,7 @@ export default function NetworkPage() {
         </section>
       ) : (
         loaded && (
-          <p className="rounded-card border border-dashed border-line px-4 py-5 text-center text-sm text-muted">
+          <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-5 text-center text-sm text-muted">
             No new intros to suggest right now.
           </p>
         )

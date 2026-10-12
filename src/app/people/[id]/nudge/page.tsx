@@ -190,7 +190,7 @@ function NudgeScreen() {
         <button
           type="button"
           onClick={snooze}
-          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
         >
           {give.event ? "Snooze" : "Snooze 3d"}
         </button>

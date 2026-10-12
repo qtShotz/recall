@@ -48,7 +48,7 @@ export function Avatar({
   return (
     <span
       {...(labelled ? { role: "img", "aria-label": name } : { "aria-hidden": true })}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-heading font-bold ${PALETTE[paletteIndex(name)]} ${SIZES[size]} ${className}`}
+      className={`avatar inline-flex shrink-0 items-center justify-center rounded-full font-heading font-bold ${PALETTE[paletteIndex(name)]} ${SIZES[size]} ${className}`}
     >
       {initials(name)}
     </span>

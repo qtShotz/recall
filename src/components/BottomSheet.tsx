@@ -65,7 +65,7 @@ export function BottomSheet({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 bg-ink/40"
+        className="sheet-scrim absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
       />
       <div
         ref={panel}
@@ -73,7 +73,7 @@ export function BottomSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative max-h-[85%] focus:outline-none overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-[0_-10px_40px_-10px_rgba(17,24,39,0.3)]"
+        className="sheet-panel relative max-h-[85%] overflow-y-auto rounded-t-[28px] bg-card px-5 pb-[max(env(safe-area-inset-bottom),20px)] pt-3 shadow-float focus:outline-none"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden />
         <div className="mb-4 flex items-center justify-between">
@@ -102,4 +102,4 @@ export const primaryButton =
 /** Same pill, red. Tailwind keeps whichever `bg-*` comes last in the stylesheet, so this replaces rather than appends. */
 export const dangerButton = primaryButton.replace("bg-ink", "bg-[#B42318]");
 export const secondaryButton =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-full border border-line bg-card px-5 text-base font-medium text-ink";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card px-5 text-base font-medium text-ink";

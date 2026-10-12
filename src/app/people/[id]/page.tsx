@@ -109,7 +109,7 @@ function PersonScreen() {
         <button
           type="button"
           onClick={() => setSheet("note")}
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line bg-card px-5 text-base font-medium text-ink"
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card px-5 text-base font-medium text-ink"
         >
           Add note
         </button>
@@ -117,7 +117,7 @@ function PersonScreen() {
           type="button"
           aria-label="More actions"
           onClick={() => setSheet("more")}
-          className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-ink"
         >
           <MoreHorizontal aria-hidden className="size-5" />
         </button>

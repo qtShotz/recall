@@ -32,7 +32,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         </button>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 text-sm font-medium"
+          className="inline-flex min-h-11 items-center rounded-full bg-card ring-1 ring-line/70 shadow-card px-5 text-sm font-medium"
         >
           Back to People
         </Link>

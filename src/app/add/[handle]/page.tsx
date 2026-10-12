@@ -72,7 +72,7 @@ function PublicScreen() {
         <button
           type="button"
           onClick={() => setStage({ kind: "form" })}
-          className="mt-2 inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 text-sm font-medium"
+          className="mt-2 inline-flex min-h-11 items-center rounded-full bg-card ring-1 ring-line/70 shadow-card px-5 text-sm font-medium"
         >
           Start over
         </button>
@@ -97,7 +97,7 @@ function PublicScreen() {
             else.
           </p>
         </section>
-        <section className="rounded-card border border-line bg-card p-4">
+        <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
           <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-muted">What you shared</h2>
           <p className="font-heading text-lg font-bold">{p.name}</p>
           {p.bio && <p className="mt-1 text-base">{p.bio}</p>}
@@ -116,7 +116,7 @@ function PublicScreen() {
           <button
             type="button"
             onClick={remove}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-card text-base font-medium text-[#B42318]"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-medium text-[#B42318]"
           >
             Remove me
           </button>

@@ -73,7 +73,7 @@ function IntroScreen() {
         <h1 className="text-[28px]">Introduce friends</h1>
       </header>
 
-      <section className="flex flex-col items-center rounded-card border border-line bg-card p-4 text-center">
+      <section className="flex flex-col items-center rounded-card bg-card shadow-card ring-1 ring-line/60 p-4 text-center">
         <div className="flex items-center gap-3">
           <Avatar name={a.name} size="lg" />
           <span aria-hidden className={`h-1 w-14 rounded-full ${connected ? "bg-brand" : "border-t-4 border-dashed border-amber"}`} />
@@ -109,7 +109,7 @@ function IntroScreen() {
           </p>
         </section>
       ) : (
-        <section className="rounded-card border border-line bg-card p-4">
+        <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
           <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">How it works</h2>
           <ol className="flex flex-col gap-2">
             {["You suggest the intro", "Each of them is asked separately", "Only if both say yes, they're connected"].map((step, i) => {
@@ -127,7 +127,7 @@ function IntroScreen() {
         </section>
       )}
 
-      <section className="rounded-card border border-line bg-card p-4">
+      <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
         <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">What they&apos;ll read</h2>
         {editing && !existing ? (
           <textarea
@@ -177,7 +177,7 @@ function IntroScreen() {
           <button
             type="button"
             onClick={() => setEditing((e) => !e)}
-            className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+            className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
           >
             {editing ? "Done" : "Edit text"}
           </button>
@@ -217,7 +217,7 @@ function SimulateReplies({
   b: Person;
   onReply: (id: string, side: "A" | "B", status: IntroStatus) => Promise<unknown>;
 }) {
-  const btn = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-line bg-card text-sm font-medium disabled:opacity-40";
+  const btn = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-sm font-medium disabled:opacity-40";
   const row = (side: "A" | "B", person: Person, status: IntroStatus) => (
     <div className="flex items-center gap-2">
       <span className="w-16 shrink-0 text-sm font-medium">{firstName(person.name)}</span>
@@ -230,7 +230,7 @@ function SimulateReplies({
     </div>
   );
   return (
-    <section className="rounded-card border border-dashed border-amber bg-amber-tint/40 p-4">
+    <section className="rounded-card bg-amber-tint/50 ring-1 ring-amber/40 p-4">
       <h2 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-text">
         <FlaskConical aria-hidden className="size-4" />
         Simulate replies · demo only <MockBadge what="no messages go out; replies are simulated" />

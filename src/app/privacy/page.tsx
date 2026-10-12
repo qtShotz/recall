@@ -99,7 +99,7 @@ function PrivacyScreen() {
         <p className="mt-1.5 text-base leading-snug text-[#A9B2C3]">No feed, no followers, no public profile.</p>
       </section>
 
-      <ul className="divide-y divide-line rounded-card border border-line bg-card px-4">
+      <ul className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60 px-4">
         {PRIVACY_PROMISES.map((p) => (
           <li key={p.lead} className="flex gap-3 py-2 text-[15px] leading-snug">
             <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={2.5} />
@@ -110,7 +110,7 @@ function PrivacyScreen() {
         ))}
       </ul>
 
-      <section className="divide-y divide-line rounded-card border border-line bg-card">
+      <section className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
         <div className="flex items-center justify-between gap-3 px-4 py-2">
           <div className="min-w-0">
             <p className="font-heading text-base font-bold">

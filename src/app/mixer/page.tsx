@@ -74,7 +74,7 @@ export default function MixerPage() {
         </span>
       </header>
 
-      <section className="flex items-center gap-3 rounded-card border border-line bg-card p-4">
+      <section className="flex items-center gap-3 rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
         <div className="min-w-0 flex-1">
           <EventTitle key={session.id} title={session.title} onCommit={(t) => void m.rename(t)} />
           <p className="text-sm text-muted">{session.place.label} · place and time added to everyone</p>
@@ -106,7 +106,7 @@ export default function MixerPage() {
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             placeholder={services.voice.isSupported ? "or type: Name, one thing" : 'Type: "Name, one thing"'}
-            className="min-h-12 min-w-0 flex-1 rounded-full border border-line bg-card px-4 text-base"
+            className="min-h-12 min-w-0 flex-1 rounded-full bg-card ring-1 ring-line/70 shadow-card px-4 text-base"
           />
           <button type="submit" disabled={!typed.trim()} className="min-h-12 rounded-full bg-ink px-5 text-base font-medium text-white disabled:opacity-40">
             Add
@@ -117,11 +117,11 @@ export default function MixerPage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Queue · finish tonight</h2>
         {session.queue.length === 0 ? (
-          <p className="rounded-card border border-dashed border-line px-4 py-6 text-center text-sm text-muted">
+          <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-6 text-center text-sm text-muted">
             Nothing captured yet. Hold the mic and say a name and one thing.
           </p>
         ) : (
-          <ul className="divide-y divide-line rounded-card border border-line bg-card">
+          <ul className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
             {queue.map((item) =>
               editing === item.id ? (
                 <QueueEditor key={item.id} item={item} onDone={(patch) => { void m.updateItem(item.id, patch); setEditing(null); }} onRemove={() => { void m.removeItem(item.id); setEditing(null); }} />
@@ -175,7 +175,7 @@ export default function MixerPage() {
           >
             Finish now
           </Link>
-          <button type="button" onClick={endEvent} className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold">
+          <button type="button" onClick={endEvent} className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold">
             End event
           </button>
         </div>
