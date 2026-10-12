@@ -35,7 +35,9 @@ export function useDemo() {
     },
     signOut: async () => {
       await services.auth.signOut();
-      useDataStore.setState({ signedIn: false, welcomeOpen: true });
+      const { faceLock } = await services.settings.get();
+      // Next sign-in is a fresh open: the lock (if on) asks again.
+      useDataStore.setState({ signedIn: false, welcomeOpen: true, locked: faceLock });
     },
     setLaunchFlow: (launchFlow: boolean) => services.settings.update({ launchFlow }),
     setShowMockBadges: (showMockBadges: boolean) => services.settings.update({ showMockBadges }),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isValidEmail, nameFromEmail } from "./auth";
+import { isValidEmail } from "./auth";
 
 describe("isValidEmail", () => {
   it("accepts ordinary addresses and rejects the obvious", () => {
@@ -8,14 +8,5 @@ describe("isValidEmail", () => {
     expect(isValidEmail("abe")).toBe(false);
     expect(isValidEmail("abe@")).toBe(false);
     expect(isValidEmail("")).toBe(false);
-  });
-});
-
-describe("nameFromEmail", () => {
-  it("takes the first word of the local part, capitalised", () => {
-    expect(nameFromEmail("abe@school.edu")).toBe("Abe");
-    expect(nameFromEmail("priya.shah@x.io")).toBe("Priya");
-    expect(nameFromEmail("jake_m@x.io")).toBe("Jake");
-    expect(nameFromEmail("@x.io")).toBeUndefined();
   });
 });

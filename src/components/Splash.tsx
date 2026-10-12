@@ -1,7 +1,7 @@
 "use client";
 
 import { NotebookPen } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APP_NAME, APP_TAGLINE } from "@/config";
 
 /** How long the frame keeps [data-opening] so the reveal cascade can finish. */
@@ -14,10 +14,17 @@ const OPENING_MS = 2600;
  * globals.css. Reduced motion zeroes the durations and delays, so this is
  * over before it paints.
  */
+/** Once per page load: coming back from the public page must not replay it. */
+let played = false;
+
 export function Splash() {
-  const [done, setDone] = useState(false);
+  // Snapshot at mount: a later mount (back from the public page) skips everything.
+  const skip = useRef(played);
+  const [done, setDone] = useState(() => skip.current);
 
   useEffect(() => {
+    if (skip.current) return;
+    played = true;
     const frame = document.querySelector("[data-phone-frame]");
     frame?.setAttribute("data-opening", "");
     const t = setTimeout(() => frame?.removeAttribute("data-opening"), OPENING_MS);

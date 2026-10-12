@@ -41,8 +41,11 @@ export function LoginScreen() {
 
   const withProvider = async (provider: SignInProvider) => {
     setBusy(provider);
+    setError(null);
     try {
       await signIn({ kind: "provider", provider });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't sign in");
     } finally {
       setBusy(null);
     }
