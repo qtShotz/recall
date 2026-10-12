@@ -24,7 +24,7 @@ export function Welcome() {
   const Icon = ICONS[card.key];
   const done = () => {
     setIndex(0);
-    void finishWelcome();
+    finishWelcome();
   };
 
   return (

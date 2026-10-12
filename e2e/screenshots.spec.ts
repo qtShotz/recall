@@ -23,7 +23,12 @@ const SHOTS: { name: string; path: string; prepare?: (page: Page) => Promise<voi
   { name: "mixer", path: "/mixer" },
   { name: "welcome", path: "/", prepare: async (p) => {
       await p.getByRole("button", { name: "Settings and demo menu" }).click();
-      await p.getByRole("button", { name: "Replay welcome" }).click();
+      await p.getByRole("button", { name: "Replay intro and sign-in" }).click();
+    } },
+  { name: "login", path: "/", prepare: async (p) => {
+      await p.getByRole("button", { name: "Settings and demo menu" }).click();
+      await p.getByRole("button", { name: "Replay intro and sign-in" }).click();
+      await p.getByRole("button", { name: "Skip" }).click();
     } },
 ];
 

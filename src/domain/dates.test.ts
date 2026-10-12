@@ -23,6 +23,7 @@ const settings: Settings = {
   recapMode: "before-events",
   dismissedIntroPairs: [],
   showMockBadges: false,
+  launchFlow: true,
 };
 
 describe("due-date logic", () => {

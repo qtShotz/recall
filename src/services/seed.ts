@@ -33,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   recapMode: "before-events",
   dismissedIntroPairs: [],
   showMockBadges: false,
+  launchFlow: true,
 };
 
 export function seedPeople(now: Date = new Date()): Person[] {

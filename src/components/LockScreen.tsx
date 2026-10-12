@@ -10,8 +10,8 @@ import { MockBadge } from "./MockBadge";
  * the Unlock button stands in for Face ID.
  */
 export function LockScreen() {
-  const { locked, unlock } = useDemo();
-  if (!locked) return null;
+  const { locked, signedIn, unlock } = useDemo();
+  if (!locked || !signedIn) return null;
   return (
     <div
       role="dialog"

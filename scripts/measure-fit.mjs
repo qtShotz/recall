@@ -15,7 +15,7 @@ const browser = await chromium.launch({ channel: "chromium" });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });
 const page = await ctx.newPage();
 await page.addInitScript(() =>
-  localStorage.setItem("recall.v1", JSON.stringify({ seeded: false, settings: { welcomeSeenAt: "2026-01-01T00:00:00.000Z" } })),
+  localStorage.setItem("recall.v1", JSON.stringify({ seeded: false, settings: { launchFlow: false } })),
 );
 const rows = [];
 for (const route of ROUTES) {

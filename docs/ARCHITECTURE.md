@@ -52,6 +52,7 @@ screen ──► hook ──► services.<name>.<method>()
 | `MessagingService` | `messaging.ts` | `sms:` links, clipboard, Web Share | Unchanged; these are device capabilities. |
 | `BackupService` | `backup.ts` | Assembles one JSON document from the repositories and downloads it | Unchanged, or a server-side export for large notebooks. |
 | `PwaService` | `pwa.ts` | Registers `public/sw.js` (shell caching) in production | Unchanged. |
+| `AuthService` | `auth.ts` | MOCK: any email/password or provider signs in as the demo owner; session in memory, so every launch asks again | Supabase Auth, Clerk or Auth.js with Apple and Google providers. |
 
 ## Switching implementations
 
@@ -65,7 +66,7 @@ Nothing in `src/app/`, `src/components/` or `src/hooks/` changes.
 
 ## Demo layer
 
-The demo menu (`src/components/SettingsSheet.tsx`, `src/hooks/useDemo.ts`) is ordinary UI over `services.demo` (the `Seedable` interface) and `services.settings`. The MOCK badge toggle, the first-run welcome and the (mock) face lock all persist through `Settings`, so they survive "Reset demo data" but behave like real settings everywhere else.
+The demo menu (`src/components/SettingsSheet.tsx`, `src/hooks/useDemo.ts`) is ordinary UI over `services.demo` (the `Seedable` interface), `services.auth` and `services.settings`. The MOCK badge toggle, the launch-flow toggle (intro cards + sign-in on every launch) and the (mock) face lock all persist through `Settings`, so they survive "Reset demo data" but behave like real settings everywhere else.
 
 ## Testing
 

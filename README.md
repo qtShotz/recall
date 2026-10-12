@@ -36,6 +36,7 @@ Regenerate with `npm run screenshots` (Playwright, 390×844 at 2×).
 - **Add me** QR code: the other person shares only what they choose, and can edit or remove it later.
 - **Privacy** first: only you see your notes, nobody is told you added them, export or delete everything, optional face lock.
 - **Installable** (PWA) with the shell cached for offline opening.
+- **Launch flow** every time: splash, four intro cards, then a mock sign-in (any password, or Apple / Google). Turn it off or replay it from the demo menu behind the gear on People.
 
 ## Quick start
 
@@ -64,16 +65,17 @@ Open <http://localhost:3000>. On desktop the app renders inside a phone-shaped f
 
 ## Demo script (3 minutes)
 
-1. **People** (`/`). "This is my notebook. 47 people I've met this semester. Two are due a reach-out; the card at the top says Jake is likely at robotics club in ten minutes."
-2. Tap the **+** and **capture** someone: tap the mic (or type) *"Met Lena at the library, she's into chess and film"*. Watch the form fill in. Save. "Ten seconds, and I'll never forget her name."
-3. Open **Jake** → **Reach out**. "Three drafted openers from his interests and his sister starting college. One tap sends it in Messages; Done pushes the next reminder out by his cadence."
-4. **Map** tab. "Everyone, by where we met. Tap the Student Union pin." Then **Timeline**: "Same people, by when."
-5. **Network** tab. "Priya and Marcus both love film analysis and have never met." Tap **Suggest an intro** → **Send to both**. Use the demo box to simulate both saying yes. "Nothing is shared until both agree."
-6. Back on People, tap the **Heads up** card. "Before I walk into robotics club: what Jake wants to do, the link I promised him, and an opener."
-7. Tap **Plan something**: type *boba Thursday* → "the people who'd click, across three circles, and a message to paste in the group chat."
-8. Tap the **QR** icon. "Someone I meet scans this and adds themselves, sharing only what they want. Here's their side." Open **See their view**.
-9. Gear → **Privacy**. "Only I see my notes. Export everything as JSON. Delete anyone in two taps."
-10. Gear → **Show MOCK badges**. "Everything amber is simulated today, and each one has an interface ready for the real service."
+1. **Launch.** Intro cards, then the sign-in. "Any password works, it's a demo." Sign in.
+2. **People** (`/`). "This is my notebook. 47 people I've met this semester. Two are due a reach-out; the card at the top says Jake is likely at robotics club in ten minutes."
+3. Tap the **+** and **capture** someone: tap the mic (or type) *"Met Lena at the library, she's into chess and film"*. Watch the form fill in. Save. "Ten seconds, and I'll never forget her name."
+4. Open **Jake** → **Reach out**. "Three drafted openers from his interests and his sister starting college. One tap sends it in Messages; Done pushes the next reminder out by his cadence."
+5. **Map** tab. "Everyone, by where we met. Tap the Student Union pin." Then **Timeline**: "Same people, by when."
+6. **Network** tab. "Priya and Marcus both love film analysis and have never met." Tap **Suggest an intro** → **Send to both**. Use the demo box to simulate both saying yes. "Nothing is shared until both agree."
+7. Back on People, tap the **Heads up** card. "Before I walk into robotics club: what Jake wants to do, the link I promised him, and an opener."
+8. Tap **Plan something**: type *boba Thursday* → "the people who'd click, across three circles, and a message to paste in the group chat."
+9. Tap the **QR** icon. "Someone I meet scans this and adds themselves, sharing only what they want. Here's their side." Open **See their view**.
+10. Gear → **Privacy**. "Only I see my notes. Export everything as JSON. Delete anyone in two taps."
+11. Gear → **Show MOCK badges**. "Everything amber is simulated today, and each one has an interface ready for the real service."
 
 ## Architecture
 
@@ -179,6 +181,7 @@ Every external capability is an interface in `src/services/` with a local or moc
 | `MessagingService` | `sms:` links, clipboard, Web Share | Unchanged (device capabilities) |
 | `BackupService` | JSON export as a browser download | Unchanged, or server-side export |
 | `PwaService` | Registers `public/sw.js` in production | Unchanged |
+| `AuthService` | MOCK sign-in: any credentials or provider button sign in as the demo owner; session in memory, so every launch asks again | Supabase Auth, Clerk or Auth.js with Apple and Google |
 
 Placeholders for the future keys are in `.env.example`. Never commit real keys.
 
