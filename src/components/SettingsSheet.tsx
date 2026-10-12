@@ -107,7 +107,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
       </ul>
 
       {demo.available && (
-        <section className="-mx-2 mt-4 rounded-2xl border border-dashed border-amber bg-amber-tint/40 p-2">
+        <section className="-mx-2 mt-4 rounded-2xl bg-amber-tint/50 ring-1 ring-amber/40 p-2">
           <h3 className="flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider text-amber-text">
             <FlaskConical aria-hidden className="size-4" />
             Demo

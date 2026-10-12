@@ -146,7 +146,7 @@ function NudgeScreen() {
         </section>
       )}
 
-      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
+      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">
         <Sparkles aria-hidden className="size-4 text-brand" />
         {give.event ? "Ways to help" : "Suggested messages"} <MockBadge what="templated suggestions stand in for AI" />
       </h2>
@@ -190,7 +190,7 @@ function NudgeScreen() {
         <button
           type="button"
           onClick={snooze}
-          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
         >
           {give.event ? "Snooze" : "Snooze 3d"}
         </button>

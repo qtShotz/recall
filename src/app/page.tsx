@@ -22,7 +22,7 @@ import { useNotifications, usePeople, useRecap, useReminders } from "@/hooks";
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const iconButton =
-  "flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-muted";
+  "flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-ink shadow-card ring-1 ring-line/60 hover:ring-line";
 
 export default function PeoplePage() {
   const { people, due, loaded, now } = usePeople();
@@ -47,7 +47,7 @@ export default function PeoplePage() {
         <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
           {people.length > 0 && (
-            <span className="whitespace-nowrap text-sm text-muted">
+            <span className="whitespace-nowrap rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-dark">
               {people.length + DEMO_MET_OFFSET} met <MockBadge compact what="the count is padded" />
             </span>
           )}
@@ -84,14 +84,14 @@ export default function PeoplePage() {
             <span className="sr-only">Search people</span>
             <Search
               aria-hidden
-              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-brand"
             />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a name, place or interest"
-              className="h-12 w-full rounded-full border border-line bg-card pl-12 pr-4 text-base text-ink placeholder:text-muted"
+              className="h-12 w-full rounded-full bg-card pl-12 pr-4 shadow-card ring-1 ring-line/60 text-base text-ink placeholder:text-muted"
             />
           </label>
 
@@ -119,7 +119,7 @@ export default function PeoplePage() {
           )}
 
           <section className="reveal flex flex-col gap-2" style={at(6)}>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-brand-dark/80">
               {filtering ? `${visible.length} ${visible.length === 1 ? "match" : "matches"}` : "Recently met"}
             </h2>
             {visible.length === 0 ? (
@@ -131,7 +131,7 @@ export default function PeoplePage() {
                 }}
               />
             ) : (
-              <ul className="divide-y divide-line rounded-card border border-line bg-card">
+              <ul className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
                 {visible.map((p) => (
                   <PersonRow key={p.id} person={p} now={now} />
                 ))}

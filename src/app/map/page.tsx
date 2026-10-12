@@ -91,7 +91,7 @@ export default function MapPage() {
               setSelected(null);
             }}
             placeholder="Search places or people"
-            className="h-12 w-full rounded-full border border-line bg-card pl-12 pr-4 text-base text-ink shadow-md placeholder:text-muted"
+            className="h-12 w-full rounded-full bg-card pl-12 pr-4 shadow-card ring-1 ring-line/60 text-base text-ink shadow-md placeholder:text-muted"
           />
         </label>
         <div className="pointer-events-auto -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
@@ -110,7 +110,7 @@ export default function MapPage() {
                 setInterest(undefined);
               }}
               aria-label="Clear interest filter"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-muted"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-muted"
             >
               <X aria-hidden className="size-4" />
             </button>
@@ -123,7 +123,7 @@ export default function MapPage() {
         onClick={locateMe}
         disabled={locating}
         aria-label="Center on my location"
-        className={`absolute right-4 z-[500] flex size-12 items-center justify-center rounded-full border border-line bg-card text-brand shadow-md disabled:opacity-60 ${
+        className={`absolute right-4 z-[500] flex size-12 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-brand shadow-md disabled:opacity-60 ${
           selectedPin ? "bottom-44" : "bottom-4"
         }`}
       >

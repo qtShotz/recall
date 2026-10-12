@@ -69,8 +69,8 @@ export default function RecapPage() {
             </div>
           </section>
 
-          <section className="rounded-card border border-line bg-card px-4 py-3">
-            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">Quick recap</h2>
+          <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3">
+            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-brand-dark/80">Quick recap</h2>
             <ul className="flex flex-col gap-1.5">
               {recapBullets(
                 current.person,
@@ -93,7 +93,7 @@ export default function RecapPage() {
           ))}
 
           <section>
-            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">Easy openers</h2>
+            <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-brand-dark/80">Easy openers</h2>
             <ul className="fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none]">
               {easyOpeners(current.person, ME.interests, now).map((o) => (
                 <li key={o}>
@@ -113,7 +113,7 @@ export default function RecapPage() {
           </section>
 
           {others.length > 0 && (
-            <section className="flex items-center gap-3 rounded-card border border-line bg-card py-1.5 pl-4 pr-3">
+            <section className="flex items-center gap-3 rounded-card bg-card shadow-card ring-1 ring-line/60 py-1.5 pl-4 pr-3">
               <AvatarStack names={others.map((p) => p.name)} max={2} size="sm" />
               <p className="min-w-0 flex-1 text-base text-muted">
                 Also likely there: {joinNames(others.map((p) => firstName(p.name)))}
@@ -135,7 +135,7 @@ export default function RecapPage() {
             <button
               type="button"
               onClick={next}
-              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+              className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
             >
               Got it
             </button>

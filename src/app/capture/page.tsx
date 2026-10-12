@@ -151,7 +151,7 @@ function CaptureScreen({
         </Link>
       </header>
 
-      <section className="flex flex-col items-center gap-2 rounded-card border border-line bg-card px-4 py-3">
+      <section className="flex flex-col items-center gap-2 rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3">
         <p className="text-sm text-muted">Just met someone? Say it out loud.</p>
         {voiceSupported ? (
           <MicButton

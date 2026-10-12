@@ -8,13 +8,13 @@ import { Avatar } from "../Avatar";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-card border border-line bg-card p-4 ${className}`}>{children}</section>
+    <section className={`rounded-card bg-card shadow-card ring-1 ring-line/60 p-4 ${className}`}>{children}</section>
   );
 }
 
 function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={`mb-2 text-xs font-bold uppercase tracking-wider text-muted ${className}`}>
+    <h2 className={`mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80 ${className}`}>
       {children}
     </h2>
   );
@@ -168,7 +168,7 @@ export function FindThemCard({ name, links }: { name: string; links: PersonLink[
   return (
     <Card className="p-0">
       <Label className="px-4 pt-4">Find them · shared by {first}</Label>
-      <ul className="divide-y divide-line">
+      <ul className="divide-y divide-line/70">
         {links.map((l, idx) => {
           const r = resolveLink(l);
           return (

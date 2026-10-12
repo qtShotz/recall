@@ -132,7 +132,7 @@ export function SelfAddForm({
               <button
                 type="button"
                 onClick={() => setAdding(true)}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-muted px-4 text-base font-medium text-muted"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card ring-1 ring-line text-muted shadow-card px-4 text-base font-medium text-muted"
               >
                 <Plus aria-hidden className="size-4" />
                 Add
@@ -217,7 +217,7 @@ export function SelfAddForm({
                 <button
                   type="button"
                   onClick={() => addLink(k.kind)}
-                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-dashed border-muted px-4 text-base font-medium text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card ring-1 ring-line text-muted shadow-card px-4 text-base font-medium text-ink"
                 >
                   <Plus aria-hidden className="size-4" />
                   {k.label}

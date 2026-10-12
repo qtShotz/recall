@@ -73,8 +73,8 @@ export default function ReminderSettingsPage() {
         How often should Recall nudge you to reach out? Set a default, then change it for anyone.
       </p>
 
-      <section className="rounded-card border border-line bg-card px-4 py-3">
-        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Default for new people</h2>
+      <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3">
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">Default for new people</h2>
         <div role="radiogroup" aria-label="Default cadence" className="flex rounded-2xl bg-[#E8EBF1] p-1">
           {DEFAULT_CHOICES.map((c) => {
             const active = c.days === "custom" ? !isPreset : settings.defaultCadenceDays === c.days;
@@ -96,9 +96,9 @@ export default function ReminderSettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-card border border-line bg-card">
-        <h2 className="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-muted">By closeness</h2>
-        <ul className="divide-y divide-line">
+      <section className="rounded-card bg-card shadow-card ring-1 ring-line/60">
+        <h2 className="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-brand-dark/80">By closeness</h2>
+        <ul className="divide-y divide-line/70">
           {CLOSENESS.map((c) => (
             <li key={c.key}>
               <button
@@ -118,7 +118,7 @@ export default function ReminderSettingsPage() {
         </ul>
       </section>
 
-      <section className="divide-y divide-line rounded-card border border-line bg-card">
+      <section className="divide-y divide-line/70 rounded-card bg-card shadow-card ring-1 ring-line/60">
         <ToggleRow
           title="Ideas from their interests"
           detail="Boba, concerts, club events, shared hobbies"

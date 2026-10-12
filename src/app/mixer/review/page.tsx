@@ -116,7 +116,7 @@ export default function MixerReviewPage() {
             Done
           </button>
           {skipped.length > 0 && (
-            <Link href="/mixer" className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-card text-base font-medium">
+            <Link href="/mixer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-medium">
               Back to mixer
             </Link>
           )}
@@ -165,7 +165,7 @@ export default function MixerReviewPage() {
         <button
           type="button"
           onClick={() => setSkipped((s) => [...s, current.id])}
-          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full border border-line bg-card text-base font-bold"
+          className="inline-flex min-h-13 flex-1 items-center justify-center rounded-full bg-card ring-1 ring-line/70 shadow-card text-base font-bold"
         >
           Skip
         </button>

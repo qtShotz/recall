@@ -41,7 +41,7 @@ export function ReminderBanner({
 }) {
   const when = new Date(reminder.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
   return (
-    <div className="flex items-center gap-3 rounded-card border border-line bg-card p-3 pl-4">
+    <div className="flex items-center gap-3 rounded-card bg-card shadow-card ring-1 ring-line/60 p-3 pl-4">
       <Clock aria-hidden className="size-5 shrink-0 text-brand" />
       <Link href={reminder.href ?? "/"} className="min-w-0 flex-1 text-sm">
         <span className="font-bold">{reminder.title}</span>
@@ -71,7 +71,7 @@ export function HeadsUpCard({
   return (
     <Link
       href="/recap"
-      className="flex items-center gap-4 rounded-card bg-ink p-4 text-white hover:bg-[#1b2435]"
+      className="flex items-center gap-4 rounded-card bg-ink p-4 text-white hover:brightness-110"
     >
       <Avatar name={person.name} size="lg" />
       <span className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export function PlanSomethingCard() {
   return (
     <Link
       href="/gather"
-      className="flex items-center gap-4 rounded-card border border-line bg-card p-4 hover:border-muted"
+      className="flex items-center gap-4 rounded-card bg-card shadow-card ring-1 ring-line/60 p-4 hover:border-muted"
     >
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-tint text-brand">
         <Plus aria-hidden className="size-6" />

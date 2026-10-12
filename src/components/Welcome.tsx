@@ -47,7 +47,7 @@ export function Welcome() {
 
       <section
         key={card.key}
-        className="mt-6 flex flex-1 flex-col justify-center gap-5 rounded-card border border-line bg-card p-6 text-center"
+        className="mt-6 flex flex-1 flex-col justify-center gap-5 rounded-card bg-card shadow-card ring-1 ring-line/60 p-6 text-center"
         aria-live="polite"
       >
         <span className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-brand-tint text-brand">
