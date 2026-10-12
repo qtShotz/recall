@@ -100,7 +100,7 @@ export function CaptureForm({
   return (
     <div className="flex flex-col gap-3">
       {autoFilled && (
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">
           <Sparkles aria-hidden className="size-4 text-brand" />
           Filled in for you · tap to edit <MockBadge what="rule-based parsing stands in for AI" />
         </p>

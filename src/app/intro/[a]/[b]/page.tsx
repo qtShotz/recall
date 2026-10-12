@@ -110,7 +110,7 @@ function IntroScreen() {
         </section>
       ) : (
         <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
-          <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">How it works</h2>
+          <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">How it works</h2>
           <ol className="flex flex-col gap-2">
             {["You suggest the intro", "Each of them is asked separately", "Only if both say yes, they're connected"].map((step, i) => {
               const done = existing ? i < 2 : i < 1;
@@ -128,7 +128,7 @@ function IntroScreen() {
       )}
 
       <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
-        <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-muted">What they&apos;ll read</h2>
+        <h2 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-brand-dark/80">What they&apos;ll read</h2>
         {editing && !existing ? (
           <textarea
             value={message}

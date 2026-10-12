@@ -137,7 +137,7 @@ export default function AddMePage() {
       </div>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Added themselves today</h2>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-brand-dark/80">Added themselves today</h2>
         {loaded && today.length === 0 ? (
           <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-3 text-center text-sm text-muted">
             No one yet today. Try &ldquo;See their view&rdquo; to see what they get.
@@ -151,7 +151,7 @@ export default function AddMePage() {
         )}
         {earlier.length > 0 && (
           <>
-            <h3 className="mt-2 text-xs font-bold uppercase tracking-wider text-muted">Earlier</h3>
+            <h3 className="mt-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">Earlier</h3>
             <ul className="flex flex-col gap-2">
               {earlier.map((p) => (
                 <Row

@@ -47,7 +47,7 @@ export default function PeoplePage() {
         <div className="flex items-center gap-2">
           {/* MOCK: offset added so the demo reads like an established notebook. */}
           {people.length > 0 && (
-            <span className="whitespace-nowrap text-sm text-muted">
+            <span className="whitespace-nowrap rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-dark">
               {people.length + DEMO_MET_OFFSET} met <MockBadge compact what="the count is padded" />
             </span>
           )}
@@ -84,7 +84,7 @@ export default function PeoplePage() {
             <span className="sr-only">Search people</span>
             <Search
               aria-hidden
-              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-brand"
             />
             <input
               type="search"
@@ -119,7 +119,7 @@ export default function PeoplePage() {
           )}
 
           <section className="reveal flex flex-col gap-2" style={at(6)}>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-brand-dark/80">
               {filtering ? `${visible.length} ${visible.length === 1 ? "match" : "matches"}` : "Recently met"}
             </h2>
             {visible.length === 0 ? (

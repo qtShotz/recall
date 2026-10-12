@@ -74,7 +74,7 @@ export default function ReminderSettingsPage() {
       </p>
 
       <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 px-4 py-3">
-        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Default for new people</h2>
+        <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">Default for new people</h2>
         <div role="radiogroup" aria-label="Default cadence" className="flex rounded-2xl bg-[#E8EBF1] p-1">
           {DEFAULT_CHOICES.map((c) => {
             const active = c.days === "custom" ? !isPreset : settings.defaultCadenceDays === c.days;
@@ -97,7 +97,7 @@ export default function ReminderSettingsPage() {
       </section>
 
       <section className="rounded-card bg-card shadow-card ring-1 ring-line/60">
-        <h2 className="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-muted">By closeness</h2>
+        <h2 className="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-brand-dark/80">By closeness</h2>
         <ul className="divide-y divide-line/70">
           {CLOSENESS.map((c) => (
             <li key={c.key}>

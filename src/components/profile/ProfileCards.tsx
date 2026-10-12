@@ -14,7 +14,7 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 
 function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={`mb-2 text-xs font-bold uppercase tracking-wider text-muted ${className}`}>
+    <h2 className={`mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80 ${className}`}>
       {children}
     </h2>
   );

@@ -131,7 +131,7 @@ export default function GatherPage() {
       </label>
 
       <div className="flex items-center justify-between">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-muted">People who&apos;d click</h2>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-brand-dark/80">People who&apos;d click</h2>
         {chosen.length > 0 && (
           <span className="rounded-full bg-brand-tint px-3 py-1 text-sm font-bold text-brand-dark">
             Mixes {circles} {circles === 1 ? "circle" : "circles"}

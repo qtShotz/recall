@@ -98,7 +98,7 @@ function PublicScreen() {
           </p>
         </section>
         <section className="rounded-card bg-card shadow-card ring-1 ring-line/60 p-4">
-          <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-muted">What you shared</h2>
+          <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-brand-dark/80">What you shared</h2>
           <p className="font-heading text-lg font-bold">{p.name}</p>
           {p.bio && <p className="mt-1 text-base">{p.bio}</p>}
           {p.interests.length > 0 && (

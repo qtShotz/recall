@@ -14,7 +14,7 @@ export function Chip({
       aria-pressed={active}
       className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
         active
-          ? "border-ink bg-ink text-white"
+          ? "border-brand bg-brand text-white shadow-[0_6px_14px_-8px_rgba(11,122,107,0.7)]"
           : "border-line bg-card text-ink hover:border-muted"
       }`}
     >

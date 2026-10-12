@@ -115,7 +115,7 @@ export default function MixerPage() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-muted">Queue · finish tonight</h2>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-brand-dark/80">Queue · finish tonight</h2>
         {session.queue.length === 0 ? (
           <p className="rounded-card bg-card/70 ring-1 ring-line/50 px-4 py-6 text-center text-sm text-muted">
             Nothing captured yet. Hold the mic and say a name and one thing.
@@ -229,7 +229,7 @@ function QueueEditor({
   const cls = "min-h-11 w-full rounded-xl border border-line bg-background px-3 text-base";
   return (
     <li className="flex flex-col gap-2 px-4 py-3">
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">
         <Pencil aria-hidden className="size-3.5" /> Edit
       </div>
       <label className="sr-only" htmlFor={`q-name-${item.id}`}>Name</label>

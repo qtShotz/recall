@@ -137,7 +137,7 @@ function PrivacyScreen() {
       <BottomSheet open={stage === "pick"} title="Delete" onClose={() => setStage(null)}>
         {people.length > 0 ? (
           <>
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">A person</h3>
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-dark/80">A person</h3>
             <ul className="-mx-2 mb-4 max-h-64 overflow-y-auto">
               {people.map((p) => (
                 <li key={p.id}>
