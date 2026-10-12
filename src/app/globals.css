@@ -100,7 +100,7 @@ h3 {
     box-shadow 150ms ease,
     opacity 150ms ease;
 }
-:where(button, a[href]):active:not(:disabled) {
+:where(button, a[href]):active:not(:disabled, .sheet-scrim, .absolute) {
   transform: scale(0.98);
 }
 
