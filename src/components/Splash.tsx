@@ -1,7 +1,7 @@
 "use client";
 
 import { NotebookPen } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { APP_NAME, APP_TAGLINE } from "@/config";
 
 /** How long the frame keeps [data-opening] so the reveal cascade can finish. */
@@ -19,11 +19,11 @@ let played = false;
 
 export function Splash() {
   // Snapshot at mount: a later mount (back from the public page) skips everything.
-  const skip = useRef(played);
-  const [done, setDone] = useState(() => skip.current);
+  const [skip] = useState(() => played);
+  const [done, setDone] = useState(skip);
 
   useEffect(() => {
-    if (skip.current) return;
+    if (skip) return;
     played = true;
     const frame = document.querySelector("[data-phone-frame]");
     frame?.setAttribute("data-opening", "");
@@ -32,7 +32,7 @@ export function Splash() {
       clearTimeout(t);
       frame?.removeAttribute("data-opening");
     };
-  }, []);
+  }, [skip]);
 
   if (done) return null;
 
