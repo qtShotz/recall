@@ -51,7 +51,7 @@ describe("LocalStore seeding", () => {
   it("clear() empties the notebook, keeps it empty on reload and keeps demo prefs", async () => {
     const { storage, store } = make();
     await store.seed();
-    await store.settings.update({ showMockBadges: true, welcomeSeenAt: now.toISOString(), faceLock: true });
+    await store.settings.update({ showMockBadges: true, launchFlow: false, faceLock: true });
     await store.clear();
     expect(await store.people.list()).toEqual([]);
     expect(await store.intros.list()).toEqual([]);
@@ -61,7 +61,7 @@ describe("LocalStore seeding", () => {
     expect(await again.people.list()).toEqual([]);
     const settings = await again.settings.get();
     expect(settings.showMockBadges).toBe(true);
-    expect(settings.welcomeSeenAt).toBe(now.toISOString());
+    expect(settings.launchFlow).toBe(false);
     expect(settings.faceLock).toBe(false); // data-ish settings go back to defaults
   });
 

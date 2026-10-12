@@ -6,6 +6,7 @@ import {
   BellRing,
   FlaskConical,
   Lock,
+  LogOut,
   MailCheck,
   Play,
   RotateCcw,
@@ -80,11 +81,11 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
     },
     {
       icon: Play,
-      label: "Replay welcome",
-      detail: "The four first-run cards",
+      label: "Replay intro and sign-in",
+      detail: "What a fresh launch shows",
       onClick: () => {
         onClose();
-        demo.replayWelcome();
+        demo.replayLaunch();
       },
     },
   ];
@@ -103,6 +104,19 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
             <BellRing aria-hidden className="size-5" />
             Reminders
           </Link>
+        </li>
+        <li>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              void demo.signOut();
+            }}
+            className={row}
+          >
+            <LogOut aria-hidden className="size-5" />
+            Sign out
+          </button>
         </li>
       </ul>
 
@@ -124,6 +138,13 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
                 </button>
               </li>
             ))}
+            <li className="flex min-h-12 items-center justify-between gap-3 px-3">
+              <span className="min-w-0">
+                <span className="block text-base font-medium">Intro and sign-in on launch</span>
+                <span className="block text-sm text-muted">Off skips straight to People</span>
+              </span>
+              <Switch checked={demo.launchFlow} onChange={(next) => void demo.setLaunchFlow(next)} label="Intro and sign-in on launch" />
+            </li>
             <li className="flex min-h-12 items-center justify-between gap-3 px-3">
               <span className="min-w-0">
                 <span className="block text-base font-medium">Show MOCK badges</span>

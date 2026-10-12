@@ -135,8 +135,8 @@ export class LocalStore implements ChangeSource, Seedable {
 
   /** Defaults, keeping the demo preferences that aren't "data". */
   private freshSettings(): Settings {
-    const { showMockBadges, welcomeSeenAt } = this.doc.settings;
-    return { ...DEFAULT_SETTINGS, showMockBadges, welcomeSeenAt };
+    const { showMockBadges, launchFlow } = this.doc.settings;
+    return { ...DEFAULT_SETTINGS, showMockBadges, launchFlow };
   }
 
   // --- repositories ------------------------------------------------------

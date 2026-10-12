@@ -98,8 +98,8 @@ export interface Settings {
   dismissedIntroPairs: string[];
   /** Demo: label simulated features in the UI. */
   showMockBadges: boolean;
-  /** Set once the first-run welcome has been seen or skipped. */
-  welcomeSeenAt?: ISODate;
+  /** Demo: show the intro cards and the (mock) sign-in on every launch. */
+  launchFlow: boolean;
 }
 
 /** Everything the owner can export; see services/backup.ts. */

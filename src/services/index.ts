@@ -14,6 +14,7 @@
  *     notifications = new PushNotificationService(store.people)
  *     share         = new HostedShareService(store.people)
  *     backup        = new BrowserBackupService({ me, ...store })        // repository-agnostic
+ *     auth          = new SupabaseAuthService(client)                  // src/services/supabase/
  *     ...
  *
  * Each implementation must satisfy the interfaces in repositories.ts,
@@ -21,6 +22,7 @@
  */
 
 import { MockAiService, type AiService } from "./ai";
+import { MockAuthService, type AuthService } from "./auth";
 import { BrowserBackupService, type BackupService } from "./backup";
 import { LocalStore } from "./local/repositories";
 import { BrowserLocationService, type LocationService } from "./location";
@@ -63,6 +65,7 @@ export interface Services {
   messaging: MessagingService;
   backup: BackupService;
   pwa: PwaService;
+  auth: AuthService;
 }
 
 function resolveMode(): DataMode {
@@ -96,6 +99,7 @@ export function createServices(mode: DataMode = resolveMode()): Services {
         messaging: new BrowserMessagingService(),
         backup: new BrowserBackupService({ me: ME, ...store }),
         pwa: new BrowserPwaService(),
+        auth: new MockAuthService(ME),
       };
     }
   }
@@ -106,6 +110,7 @@ export const services: Services = createServices();
 
 export { ME };
 export type * from "./ai";
+export type * from "./auth";
 export type * from "./backup";
 export type * from "./location";
 export type * from "./messaging";

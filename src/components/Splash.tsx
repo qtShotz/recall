@@ -14,10 +14,17 @@ const OPENING_MS = 2600;
  * globals.css. Reduced motion zeroes the durations and delays, so this is
  * over before it paints.
  */
+/** Once per page load: coming back from the public page must not replay it. */
+let played = false;
+
 export function Splash() {
-  const [done, setDone] = useState(false);
+  // Snapshot at mount: a later mount (back from the public page) skips everything.
+  const [skip] = useState(() => played);
+  const [done, setDone] = useState(skip);
 
   useEffect(() => {
+    if (skip) return;
+    played = true;
     const frame = document.querySelector("[data-phone-frame]");
     frame?.setAttribute("data-opening", "");
     const t = setTimeout(() => frame?.removeAttribute("data-opening"), OPENING_MS);
@@ -25,7 +32,7 @@ export function Splash() {
       clearTimeout(t);
       frame?.removeAttribute("data-opening");
     };
-  }, []);
+  }, [skip]);
 
   if (done) return null;
 
